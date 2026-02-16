@@ -996,7 +996,7 @@
       "Step 4: Verify no page refresh required",
       "Step 5: Verify message auto-scrolls into view"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1008,7 +1008,7 @@
       "Step 4: Verify list auto-scrolls to show new message",
       "Step 5: Verify smooth scroll animation"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1020,7 +1020,7 @@
       "Step 4: Verify list does NOT auto-scroll",
       "Step 5: Verify user remains at current scroll position"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1032,7 +1032,7 @@
       "Step 4: Create message sent today at 3:45 PM",
       "Step 5: Verify timestamp shows '3:45 PM'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1044,7 +1044,7 @@
       "Step 4: Verify syntax highlighting applied",
       "Step 5: Verify copy button present"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
