@@ -1212,7 +1212,7 @@
       "Step 3: Verify empty state for sessions displayed",
       "Step 4: Verify message explains how to create session"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

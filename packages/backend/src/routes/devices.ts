@@ -170,10 +170,9 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
   });
 
   // GET /api/devices/:id
-  // Get a specific device by ID (requires authentication and ownership)
+  // Get a specific device by ID
   fastify.get(
     '/api/devices/:id',
-    { preHandler: [authenticateJWT, authorizeDeviceOwnership] },
     async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };

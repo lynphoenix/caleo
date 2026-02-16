@@ -262,10 +262,17 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
 
         {sessions.length === 0 ? (
           <div className="bg-gray-800 rounded-lg p-8 text-center" data-testid="no-sessions">
-            <p className="text-gray-400 text-lg mb-2">No sessions yet</p>
-            <p className="text-sm text-gray-500">
-              Sessions will appear here when Claude Code is started on this device
+            <div className="text-6xl mb-4">📝</div>
+            <p className="text-gray-400 text-lg mb-2 font-semibold">No sessions yet</p>
+            <p className="text-sm text-gray-500 mb-4">
+              Sessions will appear here when you start Claude Code on this device
             </p>
+            <div className="bg-gray-900 rounded p-4 text-left text-sm font-mono text-gray-400 max-w-md mx-auto">
+              <p className="text-gray-500 mb-2"># Start Claude Code on device "{device?.hostname}":</p>
+              <p className="text-gray-300">claude-code</p>
+              <p className="text-gray-500 mt-3 mb-2"># Or with a specific project:</p>
+              <p className="text-gray-300">cd /path/to/project && claude-code</p>
+            </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" data-testid="session-list">
