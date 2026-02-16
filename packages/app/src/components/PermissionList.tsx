@@ -25,6 +25,7 @@ interface Permission {
 function PermissionList() {
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [isConnected, setIsConnected] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   // Request notification permission on mount
   useEffect(() => {
@@ -68,9 +69,8 @@ function PermissionList() {
 
     // Connect to Socket.io if not already connected
     if (!socketService.isConnected()) {
-      // Try to authenticate with a test token (in real app, this would come from auth)
-      socketService.connect();
-      socketService.authenticate('test-permission-token');
+      // Connect with optional auth token (authToken would come from auth context in real app)
+      socketService.connect('test-permission-token');
     }
 
     setIsConnected(socketService.isConnected());
@@ -174,6 +174,7 @@ function PermissionList() {
 
   const handleApprove = async (permissionId: string) => {
     try {
+      setError(null);
       const response = await fetch(`${apiService.getApiUrl()}/api/permissions/${permissionId}/respond`, {
         method: 'POST',
         headers: {
@@ -204,12 +205,15 @@ function PermissionList() {
       }, 2000);
     } catch (error) {
       console.error('Failed to approve permission:', error);
-      alert('Failed to approve permission. Please try again.');
+      setError(error instanceof Error ? error.message : 'Failed to approve permission. Please try again.');
+      // Clear error after 5 seconds
+      setTimeout(() => setError(null), 5000);
     }
   };
 
   const handleReject = async (permissionId: string) => {
     try {
+      setError(null);
       const response = await fetch(`${apiService.getApiUrl()}/api/permissions/${permissionId}/respond`, {
         method: 'POST',
         headers: {
@@ -240,7 +244,9 @@ function PermissionList() {
       }, 2000);
     } catch (error) {
       console.error('Failed to reject permission:', error);
-      alert('Failed to reject permission. Please try again.');
+      setError(error instanceof Error ? error.message : 'Failed to reject permission. Please try again.');
+      // Clear error after 5 seconds
+      setTimeout(() => setError(null), 5000);
     }
   };
 
@@ -267,6 +273,13 @@ function PermissionList() {
             <span className="text-xs text-yellow-500">⚠️ Offline</span>
           )}
         </div>
+
+        {/* Error message display */}
+        {error && (
+          <div className="mb-3 bg-red-900/50 border border-red-500 rounded p-3 text-sm text-red-200" data-testid="error-message">
+            ❌ {error}
+          </div>
+        )}
 
         <div className="space-y-3">
           {permissions.map((permission) => (
