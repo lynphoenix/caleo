@@ -1,0 +1,57 @@
+{
+  "name": "caleo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Device Claude Code Remote Management System",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "dev:frontend": "npm run dev --workspace=packages/app",
+    "dev:cli": "npm run dev --workspace=packages/cli",
+    "build": "npm run build --workspaces --if-present",
+    "build:backend": "npm run build --workspace=packages/backend",
+    "build:frontend": "npm run build --workspace=packages/app",
+    "build:cli": "npm run build --workspace=packages/cli",
+    "test": "npm run test --workspaces --if-present",
+    "test:backend": "npm run test --workspace=packages/backend",
+    "test:frontend": "npm run test --workspace=packages/app",
+    "test:e2e": "playwright test",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=packages/backend",
+    "db:generate": "npm run db:generate --workspace=packages/backend",
+    "db:studio": "npm run db:studio --workspace=packages/backend",
+    "db:seed": "npm run db:seed --workspace=packages/backend",
+    "clean": "npm run clean --workspaces --if-present && rimraf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/caleo"
+  },
+  "keywords": [
+    "claude-code",
+    "remote-management",
+    "websocket",
+    "real-time",
+    "session-management"
+  ],
+  "author": "Claude Agent",
+  "license": "MIT"
+}

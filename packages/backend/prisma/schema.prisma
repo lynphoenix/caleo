@@ -1,0 +1,98 @@
+// Prisma Schema for Caleo Backend
+// Database: PostgreSQL (production) / SQLite (development)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // Can be changed to "sqlite" for development
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  authToken String   @unique
+  email     String?  @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  devices Device[]
+
+  @@map("users")
+}
+
+model Device {
+  id         String   @id @default(uuid())
+  userId     String
+  hostname   String
+  platform   String // 'macos', 'linux', 'windows'
+  type       String   @default("desktop") // 'desktop', 'laptop', 'server'
+  status     String   @default("online") // 'online', 'offline'
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+
+  @@index([userId])
+  @@index([status])
+  @@map("devices")
+}
+
+model Session {
+  id               String   @id @default(uuid())
+  deviceId         String
+  title            String?
+  workingDirectory String?
+  status           String   @default("active") // 'active', 'paused', 'stopped'
+  startedAt        DateTime @default(now())
+  endedAt          DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  device      Device       @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  messages    Message[]
+  permissions Permission[]
+
+  @@index([deviceId])
+  @@index([status])
+  @@map("sessions")
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  sessionId String
+  role      String // 'user', 'assistant', 'system'
+  content   String   @db.Text
+  timestamp DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([timestamp])
+  @@map("messages")
+}
+
+model Permission {
+  id          String    @id @default(uuid())
+  sessionId   String
+  action      String // 'git_commit', 'file_write', 'shell_command', etc.
+  prompt      String    @db.Text
+  status      String    @default("pending") // 'pending', 'approved', 'rejected', 'timeout'
+  approved    Boolean?
+  timeout     Int       @default(30000) // Timeout in milliseconds
+  requestedAt DateTime  @default(now())
+  respondedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([status])
+  @@map("permissions")
+}

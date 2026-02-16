@@ -1,0 +1,660 @@
+# Caleo - Multi-Device Claude Code Remote Management System (With Testing)
+
+## Project Overview
+
+A production-grade system for remotely managing and monitoring Claude Code sessions across multiple devices, with comprehensive automated testing to ensure reliability.
+
+## Technical Stack
+
+### Frontend (Web App)
+- Framework: React 18
+- Language: TypeScript
+- Build Tool: Vite
+- Styling: Tailwind CSS
+- State Management: Zustand
+- Testing: Vitest + React Testing Library
+- Real-time: Socket.io-client
+
+### Backend
+- Framework: Fastify
+- Language: TypeScript
+- Database: PostgreSQL (production) / SQLite (development)
+- ORM: Prisma
+- Authentication: JWT
+- Real-time: Socket.io
+- Cache: Redis
+- Testing: Jest + Supertest
+
+### CLI Wrapper
+- Language: TypeScript (Node.js)
+- Terminal: node-pty
+- Process Management: Child processes
+
+### E2E Testing
+- Framework: Playwright
+- Browsers: Chromium, Firefox, Webkit
+
+## Testing Strategy (CRITICAL)
+
+### Test Framework Configuration
+```json
+{
+  "backend": "Jest + Supertest",
+  "frontend": "Vitest + React Testing Library",
+  "e2e": "Playwright",
+  "coverage_target": "≥70%"
+}
+```
+
+### Mandatory Test Types
+
+#### 1. Configuration Validation Tests (PRIORITY: CRITICAL)
+
+**Issue Found:** Caleo had `API_URL` set to port 9876 instead of 3001, causing complete frontend failure.
+
+**Test Files:**
+- `packages/backend/src/__tests__/config-validation.test.ts`
+- `packages/app/src/__tests__/config-validation.test.ts`
+
+**Must Validate:**
+```typescript
+// Backend config test
+test('backend port is 3001', () => {
+  expect(config.PORT).toBe(3001);
+});
+
+test('CORS allows frontend origin', () => {
+  expect(config.CORS_ORIGIN).toContain('http://localhost:8085');
+});
+
+// Frontend config test
+test('API_URL matches backend port', () => {
+  expect(config.API_URL).toBe('http://localhost:3001');
+});
+
+test('no hardcoded wrong ports', () => {
+  expect(config.API_URL).not.toContain(':9876');
+});
+
+test('Socket.io connects to correct port', () => {
+  expect(socketConfig.url).toBe('http://localhost:3001');
+});
+```
+
+#### 2. API Integration Tests (100% endpoint coverage)
+
+**Test File:** `packages/backend/src/__tests__/api-integration.test.ts`
+
+##### Device Registration API
+```typescript
+describe('POST /api/devices/register', () => {
+  test('registers device automatically', async () => {
+    const res = await request(app)
+      .post('/api/devices/register')
+      .send({
+        authToken: 'test-token',
+        hostname: 'MacBook-Pro',
+        platform: 'macos',
+        type: 'desktop'
+      });
+
+    expect(res.status).toBe(200);
+    expect(res.body.device).toHaveProperty('id');
+    expect(res.body.device.status).toBe('online');
+  });
+
+  test('associates device with user', async () => {
+    const res = await request(app)
+      .post('/api/devices/register')
+      .send({
+        authToken: 'user-token',
+        hostname: 'Device-1',
+        platform: 'linux'
+      });
+
+    const user = await db.users.findByToken('user-token');
+    expect(res.body.device.userId).toBe(user.id);
+  });
+
+  test('rejects invalid platform', async () => {
+    const res = await request(app)
+      .post('/api/devices/register')
+      .send({
+        authToken: 'test-token',
+        hostname: 'test',
+        platform: 'invalid'
+      });
+
+    expect(res.status).toBe(400);
+  });
+});
+```
+
+##### Session Management API
+```typescript
+describe('Session CRUD Operations', () => {
+  let deviceId: string;
+  let authToken: string;
+
+  beforeEach(async () => {
+    const device = await createTestDevice();
+    deviceId = device.id;
+    authToken = device.authToken;
+  });
+
+  test('POST /api/sessions creates session', async () => {
+    const res = await request(app)
+      .post('/api/sessions')
+      .set('Authorization', `Bearer ${authToken}`)
+      .send({
+        deviceId,
+        title: 'Test Session',
+        workingDirectory: '/Users/test/project'
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.session.status).toBe('active');
+  });
+
+  test('GET /api/sessions lists sessions', async () => {
+    await createTestSession({ deviceId });
+    await createTestSession({ deviceId });
+
+    const res = await request(app)
+      .get(`/api/sessions?deviceId=${deviceId}`)
+      .set('Authorization', `Bearer ${authToken}`);
+
+    expect(res.body.sessions).toHaveLength(2);
+  });
+
+  test('PATCH /api/sessions/:id updates status', async () => {
+    const session = await createTestSession({ deviceId });
+
+    const res = await request(app)
+      .patch(`/api/sessions/${session.id}`)
+      .set('Authorization', `Bearer ${authToken}`)
+      .send({ status: 'paused' });
+
+    expect(res.body.session.status).toBe('paused');
+  });
+});
+```
+
+##### Message Streaming API
+```typescript
+describe('Message Operations', () => {
+  test('POST /api/sessions/:id/messages adds message', async () => {
+    const session = await createTestSession();
+
+    const res = await request(app)
+      .post(`/api/sessions/${session.id}/messages`)
+      .set('Authorization', `Bearer ${authToken}`)
+      .send({
+        role: 'user',
+        content: 'Test message',
+        timestamp: new Date()
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.message.content).toBe('Test message');
+  });
+
+  test('GET /api/sessions/:id/messages retrieves messages', async () => {
+    const session = await createTestSession();
+    await createTestMessage({ sessionId: session.id });
+    await createTestMessage({ sessionId: session.id });
+
+    const res = await request(app)
+      .get(`/api/sessions/${session.id}/messages?limit=10&offset=0`)
+      .set('Authorization', `Bearer ${authToken}`);
+
+    expect(res.body.messages).toHaveLength(2);
+    expect(res.body.total).toBeGreaterThanOrEqual(2);
+  });
+});
+```
+
+##### Permission Handling API
+```typescript
+describe('Permission Operations', () => {
+  test('POST /api/permissions creates permission request', async () => {
+    const session = await createTestSession();
+
+    const res = await request(app)
+      .post('/api/permissions')
+      .set('Authorization', `Bearer ${authToken}`)
+      .send({
+        sessionId: session.id,
+        action: 'git_commit',
+        prompt: 'Commit changes with message: "Fix bug"',
+        timeout: 30000
+      });
+
+    expect(res.status).toBe(201);
+    expect(res.body.permission.status).toBe('pending');
+  });
+
+  test('POST /api/permissions/:id/respond approves permission', async () => {
+    const permission = await createTestPermission();
+
+    const res = await request(app)
+      .post(`/api/permissions/${permission.id}/respond`)
+      .set('Authorization', `Bearer ${authToken}`)
+      .send({
+        approved: true,
+        respondedAt: new Date()
+      });
+
+    expect(res.body.permission.status).toBe('approved');
+  });
+
+  test('permission times out after 30 seconds', async () => {
+    const permission = await createTestPermission({ timeout: 100 });
+
+    await new Promise(resolve => setTimeout(resolve, 150));
+
+    const res = await request(app)
+      .get(`/api/permissions/${permission.id}`)
+      .set('Authorization', `Bearer ${authToken}`);
+
+    expect(res.body.permission.status).toBe('timeout');
+  });
+});
+```
+
+#### 3. Real-time Communication Tests
+
+**Test File:** `packages/backend/src/__tests__/socket-integration.test.ts`
+
+```typescript
+describe('Socket.io Real-time Communication', () => {
+  let clientSocket: Socket;
+  let serverSocket: Socket;
+
+  beforeEach((done) => {
+    clientSocket = io('http://localhost:3001');
+    clientSocket.on('connect', done);
+  });
+
+  afterEach(() => {
+    clientSocket.close();
+  });
+
+  test('device connects and authenticates', (done) => {
+    clientSocket.emit('device:auth', { authToken: 'test-token' });
+
+    clientSocket.on('device:authenticated', (data) => {
+      expect(data.deviceId).toBeTruthy();
+      expect(data.status).toBe('online');
+      done();
+    });
+  });
+
+  test('message streaming works', (done) => {
+    const sessionId = 'test-session-id';
+
+    clientSocket.emit('message:stream', {
+      sessionId,
+      role: 'assistant',
+      content: 'Hello',
+      timestamp: new Date()
+    });
+
+    clientSocket.on('message:received', (data) => {
+      expect(data.message.content).toBe('Hello');
+      done();
+    });
+  });
+
+  test('permission request emitted', (done) => {
+    clientSocket.emit('permission:request', {
+      sessionId: 'test-session',
+      action: 'git_commit',
+      prompt: 'Commit changes?'
+    });
+
+    clientSocket.on('permission:created', (data) => {
+      expect(data.permission.status).toBe('pending');
+      done();
+    });
+  });
+});
+```
+
+#### 4. E2E User Workflow Tests
+
+**Test File:** `e2e/caleo-workflow.spec.ts`
+
+##### Complete Device Management Workflow
+```typescript
+test('complete device registration and monitoring', async ({ page }) => {
+  // 1. Register device via CLI (simulate)
+  const deviceId = await registerDeviceViaAPI({
+    authToken: 'test-token',
+    hostname: 'Test-Device',
+    platform: 'macos'
+  });
+
+  // 2. Open web app
+  await page.goto('http://localhost:8085');
+
+  // 3. Verify device appears in list
+  await expect(page.locator(`[data-device-id="${deviceId}"]`)).toBeVisible();
+  await expect(page.locator(`[data-device-id="${deviceId}"]`)).toContainText('Test-Device');
+  await expect(page.locator(`[data-device-id="${deviceId}"]`)).toContainText('online');
+
+  // 4. Click device to view sessions
+  await page.click(`[data-device-id="${deviceId}"]`);
+
+  // 5. Verify sessions list loads
+  await expect(page.locator('[data-testid="sessions-list"]')).toBeVisible();
+});
+```
+
+##### Message Streaming Workflow
+```typescript
+test('real-time message streaming', async ({ page }) => {
+  const sessionId = await createTestSession();
+
+  // 1. Open web app and navigate to session
+  await page.goto(`http://localhost:8085/sessions/${sessionId}`);
+
+  // 2. Verify messages load
+  await expect(page.locator('[data-testid="message-list"]')).toBeVisible();
+
+  // 3. Simulate new message from backend
+  await emitSocketMessage({
+    sessionId,
+    role: 'user',
+    content: 'Test question'
+  });
+
+  // 4. Verify message appears in real-time
+  await expect(page.locator('[data-testid="message"]').last()).toContainText('Test question');
+
+  // 5. Simulate assistant response
+  await emitSocketMessage({
+    sessionId,
+    role: 'assistant',
+    content: 'Test answer'
+  });
+
+  // 6. Verify response appears
+  await expect(page.locator('[data-testid="message"]').last()).toContainText('Test answer');
+});
+```
+
+##### Permission Handling Workflow
+```typescript
+test('permission request and approval', async ({ page, context }) => {
+  const sessionId = await createTestSession();
+
+  // 1. Open web app
+  await page.goto('http://localhost:8085');
+
+  // 2. Simulate permission request from CLI
+  const permissionId = await createPermissionRequest({
+    sessionId,
+    action: 'git_commit',
+    prompt: 'Proceed with git commit? (y/n)'
+  });
+
+  // 3. Verify permission card appears
+  await expect(page.locator(`[data-permission-id="${permissionId}"]`)).toBeVisible();
+  await expect(page.locator(`[data-permission-id="${permissionId}"]`)).toContainText('git commit');
+
+  // 4. Click approve button
+  await page.click(`[data-permission-id="${permissionId}"] [data-action="approve"]`);
+
+  // 5. Verify permission status updates
+  await expect(page.locator(`[data-permission-id="${permissionId}"]`)).toContainText('Approved');
+
+  // 6. Verify backend received approval
+  const permission = await getPermission(permissionId);
+  expect(permission.status).toBe('approved');
+  expect(permission.approved).toBe(true);
+});
+```
+
+## Test Coverage Requirements
+
+### Coverage Targets
+- **Overall**: ≥ 70%
+- **Authentication**: ≥ 90%
+- **Real-time Communication**: ≥ 80%
+- **Permission System**: ≥ 90%
+
+### Test Configuration Files
+
+#### Backend: jest.config.cjs
+```javascript
+module.exports = {
+  preset: 'ts-jest',
+  testEnvironment: 'node',
+  roots: ['<rootDir>/src'],
+  testMatch: ['**/__tests__/**/*.test.ts'],
+  collectCoverageFrom: [
+    'src/**/*.ts',
+    '!src/**/*.d.ts',
+    '!src/__tests__/**',
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 70,
+      functions: 70,
+      lines: 70,
+      statements: 70
+    },
+    './src/auth/': {
+      branches: 90,
+      functions: 90,
+      lines: 90,
+      statements: 90
+    }
+  }
+};
+```
+
+#### Frontend: vitest.config.ts
+```typescript
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/__tests__/setup.ts',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      statements: 70,
+      branches: 70,
+      functions: 70,
+      lines: 70,
+    },
+  },
+});
+```
+
+#### E2E: playwright.config.ts
+```typescript
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 30000,
+  use: {
+    baseURL: 'http://localhost:8085',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+  webServer: [
+    {
+      command: 'cd packages/backend && npm start',
+      port: 3001,
+      timeout: 120000,
+    },
+    {
+      command: 'cd packages/app && npm run dev',
+      port: 8085,
+      timeout: 120000,
+    },
+  ],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+  ],
+});
+```
+
+## P0 Features (MVP) - With Test Specifications
+
+### Feature 1: Device Auto-Registration
+
+**Description:** Devices automatically register with server when running CLI
+
+**Test Files:**
+- API: `backend/__tests__/device-registration.test.ts`
+- E2E: `e2e/device-registration.spec.ts`
+
+**API Test Scenarios:**
+1. Success: Valid device registration → HTTP 200, device created
+2. Error: Missing auth token → HTTP 400
+3. Error: Invalid platform → HTTP 400
+4. Success: Device reconnection → Updates lastSeenAt, status='online'
+
+**E2E Test Steps:**
+1. Start CLI on device
+2. Verify device appears in web app device list
+3. Verify device status shows 'online'
+4. Verify device hostname displayed correctly
+
+**Acceptance Criteria:**
+- [ ] API integration tests pass
+- [ ] E2E test passes
+- [ ] Device appears in web app within 2 seconds
+- [ ] No console errors
+
+### Feature 2: Session Creation and Management
+
+**Description:** Create and manage Claude Code sessions per device
+
+**Test Files:**
+- API: `backend/__tests__/sessions.test.ts`
+- E2E: `e2e/session-management.spec.ts`
+
+**API Test Scenarios:**
+1. POST /api/sessions → Creates session, HTTP 201
+2. GET /api/sessions?deviceId=X → Returns device sessions
+3. PATCH /api/sessions/:id → Updates status (active/paused/stopped)
+4. GET /api/sessions/:id → Returns session details
+
+**E2E Test Steps:**
+1. Device creates session via CLI
+2. Open web app, select device
+3. Verify session appears in list
+4. Click session to view details
+5. Verify working directory, status displayed
+
+**Acceptance Criteria:**
+- [ ] All API tests pass
+- [ ] E2E test passes
+- [ ] Session data persists correctly
+- [ ] Session list updates in real-time
+
+### Feature 3: Real-time Message Streaming
+
+**Description:** Messages stream from CLI to web app in real-time
+
+**Test Files:**
+- Socket: `backend/__tests__/socket-integration.test.ts`
+- E2E: `e2e/message-streaming.spec.ts`
+
+**Socket Test Scenarios:**
+1. Client connects → Authentication succeeds
+2. Message emitted → Received by subscribers
+3. Multiple clients → All receive message
+4. Disconnect → Graceful cleanup
+
+**E2E Test Steps:**
+1. Open session in web app
+2. CLI sends user message
+3. Verify message appears in web app < 200ms
+4. CLI receives assistant response
+5. Verify response appears in web app < 200ms
+6. Refresh page → Messages persist
+
+**Acceptance Criteria:**
+- [ ] Socket tests pass
+- [ ] E2E test passes
+- [ ] Message latency < 200ms
+- [ ] No message loss
+
+### Feature 4: Permission Request Handling
+
+**Description:** Mobile app can approve/reject Claude Code permission prompts
+
+**Test Files:**
+- API: `backend/__tests__/permissions.test.ts`
+- E2E: `e2e/permission-handling.spec.ts`
+
+**API Test Scenarios:**
+1. POST /api/permissions → Creates request, HTTP 201
+2. POST /api/permissions/:id/respond → Updates status
+3. GET /api/permissions → Lists pending permissions
+4. Permission timeout → Status = 'timeout' after 30s
+
+**E2E Test Steps:**
+1. CLI triggers permission prompt (git commit)
+2. Web app displays permission card
+3. User clicks "Approve"
+4. Verify backend receives approval
+5. Verify CLI proceeds with action
+6. Verify permission removed from pending list
+
+**Acceptance Criteria:**
+- [ ] API tests pass
+- [ ] E2E test passes
+- [ ] Response time < 200ms
+- [ ] Timeout works correctly
+
+... (continue for all 50 P0 features)
+
+## Verification Before "Complete" Status
+
+Before marking the project as complete, the autonomous agent MUST:
+
+1. **Run all tests:**
+   ```bash
+   npm test                 # All packages
+   npm run test:coverage    # Check coverage
+   npm run test:e2e        # E2E tests
+   ```
+
+2. **Verify test results:**
+   - 0 failing tests
+   - Coverage ≥ 70%
+   - All P0 features have passing tests
+
+3. **Manual smoke test:**
+   - Start backend
+   - Start frontend
+   - Register device
+   - Create session
+   - Stream messages
+   - Handle permission
+
+4. **Configuration audit:**
+   - Backend PORT = 3001
+   - Frontend API_URL = http://localhost:3001
+   - Socket.io URL = http://localhost:3001
+   - No hardcoded wrong ports
+
+Only after ALL tests pass and configuration is verified can the project be marked "100% complete".
+
+---
+
+Generated: 2026-02-16
+Testing Requirements Added: v2.0.0

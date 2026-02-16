@@ -1,0 +1,80 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+*.lcov
+.nyc_output
+test-results/
+playwright-report/
+playwright/.cache
+
+# Production builds
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.temp/
+.tmp/
+*.cache
+
+# Prisma
+prisma/migrations/*/migration.lock
+
+# Build artifacts
+*.js.map
+
+# CLI wrapper specific
+packages/cli/bin/*.js
+
+# Session data (runtime)
+sessions/
+*.session
+
+# Redis dump
+dump.rdb
+
+# PM2
+.pm2/
+
+# Misc
+.claude/
+claude-progress.txt

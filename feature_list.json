@@ -1,0 +1,2078 @@
+[
+  {
+    "category": "functional",
+    "description": "Backend server starts on correct port 3001",
+    "steps": [
+      "Step 1: Start backend server",
+      "Step 2: Verify server listens on port 3001",
+      "Step 3: Verify no port conflicts"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Backend configuration validation - PORT is 3001",
+    "steps": [
+      "Step 1: Load backend configuration",
+      "Step 2: Assert config.PORT equals 3001",
+      "Step 3: Assert no hardcoded wrong ports exist"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Backend CORS configuration allows frontend origin",
+    "steps": [
+      "Step 1: Load backend CORS configuration",
+      "Step 2: Verify config.CORS_ORIGIN contains 'http://localhost:8085'",
+      "Step 3: Test CORS preflight request from frontend origin"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Frontend configuration validation - API_URL is correct",
+    "steps": [
+      "Step 1: Load frontend configuration",
+      "Step 2: Assert config.API_URL equals 'http://localhost:3001'",
+      "Step 3: Assert no hardcoded port 9876 or other wrong ports"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Frontend Socket.io configuration points to correct backend",
+    "steps": [
+      "Step 1: Load Socket.io client configuration",
+      "Step 2: Verify socketConfig.url equals 'http://localhost:3001'",
+      "Step 3: Test socket connection establishment"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Database connection establishment (PostgreSQL/SQLite)",
+    "steps": [
+      "Step 1: Start database service",
+      "Step 2: Backend connects to database",
+      "Step 3: Verify connection health check passes",
+      "Step 4: Run migration status check"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Prisma schema validation and migrations",
+    "steps": [
+      "Step 1: Validate Prisma schema syntax",
+      "Step 2: Generate Prisma client",
+      "Step 3: Run database migrations",
+      "Step 4: Verify all tables created correctly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Redis cache connection and health check",
+    "steps": [
+      "Step 1: Start Redis service",
+      "Step 2: Backend connects to Redis",
+      "Step 3: Test SET and GET operations",
+      "Step 4: Verify cache expiration works"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration with valid data returns 200",
+    "steps": [
+      "Step 1: Send POST /api/devices/register with valid payload",
+      "Step 2: Verify response status is 200",
+      "Step 3: Verify response contains device.id",
+      "Step 4: Verify device.status is 'online'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration creates database record",
+    "steps": [
+      "Step 1: Register device via API",
+      "Step 2: Query database for device by ID",
+      "Step 3: Verify device record exists",
+      "Step 4: Verify all fields populated correctly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration associates device with user",
+    "steps": [
+      "Step 1: Create user with auth token",
+      "Step 2: Register device with user's auth token",
+      "Step 3: Verify device.userId matches user.id",
+      "Step 4: Verify user can query their devices"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration rejects missing auth token",
+    "steps": [
+      "Step 1: Send POST /api/devices/register without authToken",
+      "Step 2: Verify response status is 400",
+      "Step 3: Verify error message indicates missing token"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration rejects invalid platform",
+    "steps": [
+      "Step 1: Send POST /api/devices/register with platform='invalid'",
+      "Step 2: Verify response status is 400",
+      "Step 3: Verify error message indicates invalid platform"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration supports macos platform",
+    "steps": [
+      "Step 1: Register device with platform='macos'",
+      "Step 2: Verify response status is 200",
+      "Step 3: Verify device.platform is 'macos'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration supports linux platform",
+    "steps": [
+      "Step 1: Register device with platform='linux'",
+      "Step 2: Verify response status is 200",
+      "Step 3: Verify device.platform is 'linux'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device registration supports windows platform",
+    "steps": [
+      "Step 1: Register device with platform='windows'",
+      "Step 2: Verify response status is 200",
+      "Step 3: Verify device.platform is 'windows'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device reconnection updates lastSeenAt timestamp",
+    "steps": [
+      "Step 1: Register device initially",
+      "Step 2: Wait 2 seconds",
+      "Step 3: Re-register same device",
+      "Step 4: Verify lastSeenAt updated to recent timestamp",
+      "Step 5: Verify device.status is 'online'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Multiple devices can register for same user",
+    "steps": [
+      "Step 1: Register device 1 with user token",
+      "Step 2: Register device 2 with same user token",
+      "Step 3: Verify both devices have same userId",
+      "Step 4: Query user's devices, verify count is 2"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device list API returns all user devices",
+    "steps": [
+      "Step 1: Register 3 devices for user",
+      "Step 2: Call GET /api/devices with user auth",
+      "Step 3: Verify response contains all 3 devices",
+      "Step 4: Verify each device has required fields"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device status updates to offline after timeout",
+    "steps": [
+      "Step 1: Register device",
+      "Step 2: Stop sending heartbeats",
+      "Step 3: Wait for timeout period",
+      "Step 4: Verify device.status becomes 'offline'",
+      "Step 5: Verify lastSeenAt timestamp is preserved"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session creation with valid data returns 201",
+    "steps": [
+      "Step 1: Create test device",
+      "Step 2: Send POST /api/sessions with valid payload",
+      "Step 3: Verify response status is 201",
+      "Step 4: Verify response contains session.id",
+      "Step 5: Verify session.status is 'active'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session creation requires authentication",
+    "steps": [
+      "Step 1: Send POST /api/sessions without Authorization header",
+      "Step 2: Verify response status is 401",
+      "Step 3: Verify error message indicates authentication required"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session creation requires valid device ID",
+    "steps": [
+      "Step 1: Send POST /api/sessions with non-existent deviceId",
+      "Step 2: Verify response status is 404",
+      "Step 3: Verify error message indicates device not found"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session creation stores working directory",
+    "steps": [
+      "Step 1: Create session with workingDirectory='/test/path'",
+      "Step 2: Verify response contains session.workingDirectory",
+      "Step 3: Query database, verify workingDirectory stored correctly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session list API returns device sessions",
+    "steps": [
+      "Step 1: Create device",
+      "Step 2: Create 3 sessions for device",
+      "Step 3: Call GET /api/sessions?deviceId=X",
+      "Step 4: Verify response contains all 3 sessions",
+      "Step 5: Verify sessions ordered by creation time"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session list API filters by device ID",
+    "steps": [
+      "Step 1: Create device A and device B",
+      "Step 2: Create sessions for both devices",
+      "Step 3: Query sessions for device A",
+      "Step 4: Verify only device A sessions returned",
+      "Step 5: Verify device B sessions not included"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session update API changes status to paused",
+    "steps": [
+      "Step 1: Create active session",
+      "Step 2: Send PATCH /api/sessions/:id with status='paused'",
+      "Step 3: Verify response status is 200",
+      "Step 4: Verify session.status is 'paused'",
+      "Step 5: Query database, verify status persisted"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session update API changes status to stopped",
+    "steps": [
+      "Step 1: Create active session",
+      "Step 2: Send PATCH /api/sessions/:id with status='stopped'",
+      "Step 3: Verify response status is 200",
+      "Step 4: Verify session.status is 'stopped'",
+      "Step 5: Verify session.endedAt timestamp set"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session detail API returns full session data",
+    "steps": [
+      "Step 1: Create session with title and working directory",
+      "Step 2: Send GET /api/sessions/:id",
+      "Step 3: Verify response contains all session fields",
+      "Step 4: Verify title and workingDirectory correct",
+      "Step 5: Verify timestamps present"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Session detail API returns 404 for non-existent session",
+    "steps": [
+      "Step 1: Send GET /api/sessions/non-existent-id",
+      "Step 2: Verify response status is 404",
+      "Step 3: Verify error message indicates session not found"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message creation API adds message to session",
+    "steps": [
+      "Step 1: Create test session",
+      "Step 2: Send POST /api/sessions/:id/messages with message data",
+      "Step 3: Verify response status is 201",
+      "Step 4: Verify response contains message.id",
+      "Step 5: Verify message.content matches input"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message creation supports user role",
+    "steps": [
+      "Step 1: Create message with role='user'",
+      "Step 2: Verify response status is 201",
+      "Step 3: Verify message.role is 'user'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message creation supports assistant role",
+    "steps": [
+      "Step 1: Create message with role='assistant'",
+      "Step 2: Verify response status is 201",
+      "Step 3: Verify message.role is 'assistant'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message creation supports system role",
+    "steps": [
+      "Step 1: Create message with role='system'",
+      "Step 2: Verify response status is 201",
+      "Step 3: Verify message.role is 'system'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message list API returns session messages",
+    "steps": [
+      "Step 1: Create session",
+      "Step 2: Add 5 messages to session",
+      "Step 3: Send GET /api/sessions/:id/messages",
+      "Step 4: Verify response contains all 5 messages",
+      "Step 5: Verify messages ordered by timestamp"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message list API supports pagination with limit",
+    "steps": [
+      "Step 1: Create session with 20 messages",
+      "Step 2: Send GET /api/sessions/:id/messages?limit=10",
+      "Step 3: Verify response contains exactly 10 messages",
+      "Step 4: Verify response includes total count"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message list API supports pagination with offset",
+    "steps": [
+      "Step 1: Create session with 20 messages",
+      "Step 2: Send GET /api/sessions/:id/messages?limit=10&offset=10",
+      "Step 3: Verify response contains messages 11-20",
+      "Step 4: Verify correct messages returned"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message list API returns empty array for no messages",
+    "steps": [
+      "Step 1: Create new session without messages",
+      "Step 2: Send GET /api/sessions/:id/messages",
+      "Step 3: Verify response status is 200",
+      "Step 4: Verify messages array is empty",
+      "Step 5: Verify total count is 0"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission creation API creates pending permission",
+    "steps": [
+      "Step 1: Create session",
+      "Step 2: Send POST /api/permissions with permission data",
+      "Step 3: Verify response status is 201",
+      "Step 4: Verify permission.status is 'pending'",
+      "Step 5: Verify permission.action stored correctly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission creation requires session ID",
+    "steps": [
+      "Step 1: Send POST /api/permissions without sessionId",
+      "Step 2: Verify response status is 400",
+      "Step 3: Verify error message indicates missing sessionId"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission creation requires action field",
+    "steps": [
+      "Step 1: Send POST /api/permissions without action",
+      "Step 2: Verify response status is 400",
+      "Step 3: Verify error message indicates missing action"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission approval API updates status to approved",
+    "steps": [
+      "Step 1: Create pending permission",
+      "Step 2: Send POST /api/permissions/:id/respond with approved=true",
+      "Step 3: Verify response status is 200",
+      "Step 4: Verify permission.status is 'approved'",
+      "Step 5: Verify permission.approved is true"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission rejection API updates status to rejected",
+    "steps": [
+      "Step 1: Create pending permission",
+      "Step 2: Send POST /api/permissions/:id/respond with approved=false",
+      "Step 3: Verify response status is 200",
+      "Step 4: Verify permission.status is 'rejected'",
+      "Step 5: Verify permission.approved is false"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission timeout after configured duration",
+    "steps": [
+      "Step 1: Create permission with timeout=100ms",
+      "Step 2: Wait 150ms without responding",
+      "Step 3: Query permission status",
+      "Step 4: Verify permission.status is 'timeout'",
+      "Step 5: Verify permission.approved is null"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission list API returns pending permissions",
+    "steps": [
+      "Step 1: Create 3 pending permissions",
+      "Step 2: Create 2 approved permissions",
+      "Step 3: Send GET /api/permissions?status=pending",
+      "Step 4: Verify response contains only 3 pending permissions",
+      "Step 5: Verify approved permissions not included"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission list API filters by session ID",
+    "steps": [
+      "Step 1: Create session A and session B",
+      "Step 2: Create permissions for both sessions",
+      "Step 3: Query permissions for session A",
+      "Step 4: Verify only session A permissions returned"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Socket.io server starts and accepts connections",
+    "steps": [
+      "Step 1: Start backend with Socket.io",
+      "Step 2: Create Socket.io client",
+      "Step 3: Connect to server",
+      "Step 4: Verify 'connect' event fires",
+      "Step 5: Verify connection.id assigned"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device authentication via Socket.io succeeds",
+    "steps": [
+      "Step 1: Connect Socket.io client",
+      "Step 2: Emit 'device:auth' with valid authToken",
+      "Step 3: Listen for 'device:authenticated' event",
+      "Step 4: Verify event received with deviceId",
+      "Step 5: Verify device.status is 'online'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Device authentication rejects invalid token",
+    "steps": [
+      "Step 1: Connect Socket.io client",
+      "Step 2: Emit 'device:auth' with invalid authToken",
+      "Step 3: Listen for 'device:auth:error' event",
+      "Step 4: Verify error event received",
+      "Step 5: Verify error message indicates invalid token"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message streaming from device to web app works",
+    "steps": [
+      "Step 1: Connect device socket and authenticate",
+      "Step 2: Create session",
+      "Step 3: Emit 'message:stream' with message data",
+      "Step 4: Verify 'message:received' event fires",
+      "Step 5: Verify message content correct",
+      "Step 6: Verify message persisted to database"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message streaming to multiple subscribers works",
+    "steps": [
+      "Step 1: Connect 3 client sockets",
+      "Step 2: All subscribe to same session",
+      "Step 3: Device emits message",
+      "Step 4: Verify all 3 clients receive message",
+      "Step 5: Verify message content identical for all"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Message streaming maintains order",
+    "steps": [
+      "Step 1: Create session",
+      "Step 2: Emit 5 messages rapidly in sequence",
+      "Step 3: Verify all messages received",
+      "Step 4: Verify messages received in correct order",
+      "Step 5: Verify no messages lost or duplicated"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission request via Socket.io creates permission",
+    "steps": [
+      "Step 1: Connect device socket",
+      "Step 2: Emit 'permission:request' with permission data",
+      "Step 3: Verify 'permission:created' event fires",
+      "Step 4: Verify permission.id returned",
+      "Step 5: Verify permission stored in database"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission approval via Socket.io notifies device",
+    "steps": [
+      "Step 1: Device creates permission request",
+      "Step 2: Web app approves permission via API",
+      "Step 3: Device socket receives 'permission:approved' event",
+      "Step 4: Verify event contains permission ID",
+      "Step 5: Verify device can proceed with action"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Permission rejection via Socket.io notifies device",
+    "steps": [
+      "Step 1: Device creates permission request",
+      "Step 2: Web app rejects permission via API",
+      "Step 3: Device socket receives 'permission:rejected' event",
+      "Step 4: Verify event contains permission ID",
+      "Step 5: Verify device cancels action"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Socket disconnect handles cleanup gracefully",
+    "steps": [
+      "Step 1: Connect and authenticate device socket",
+      "Step 2: Disconnect socket",
+      "Step 3: Verify 'disconnect' event fires",
+      "Step 4: Verify device status updates to 'offline'",
+      "Step 5: Verify no memory leaks"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Socket reconnection restores previous state",
+    "steps": [
+      "Step 1: Connect and authenticate device",
+      "Step 2: Create session",
+      "Step 3: Disconnect socket",
+      "Step 4: Reconnect socket with same auth",
+      "Step 5: Verify device status restored to 'online'",
+      "Step 6: Verify session still accessible"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "JWT token generation for authenticated users",
+    "steps": [
+      "Step 1: Create user account",
+      "Step 2: Generate JWT token for user",
+      "Step 3: Verify token contains user ID",
+      "Step 4: Verify token has expiration",
+      "Step 5: Verify token can be decoded"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "JWT token validation accepts valid tokens",
+    "steps": [
+      "Step 1: Generate valid JWT token",
+      "Step 2: Make API request with token",
+      "Step 3: Verify request succeeds",
+      "Step 4: Verify user context available"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "JWT token validation rejects expired tokens",
+    "steps": [
+      "Step 1: Generate JWT token with 1ms expiration",
+      "Step 2: Wait 10ms",
+      "Step 3: Make API request with expired token",
+      "Step 4: Verify request returns 401",
+      "Step 5: Verify error indicates token expired"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "JWT token validation rejects malformed tokens",
+    "steps": [
+      "Step 1: Create malformed token string",
+      "Step 2: Make API request with malformed token",
+      "Step 3: Verify request returns 401",
+      "Step 4: Verify error indicates invalid token"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "API authorization prevents access to other users' devices",
+    "steps": [
+      "Step 1: Create user A and user B",
+      "Step 2: User A creates device",
+      "Step 3: User B attempts to access user A's device",
+      "Step 4: Verify request returns 403",
+      "Step 5: Verify error indicates insufficient permissions"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "API authorization prevents access to other users' sessions",
+    "steps": [
+      "Step 1: User A creates session",
+      "Step 2: User B attempts to access user A's session",
+      "Step 3: Verify request returns 403",
+      "Step 4: Verify session data not exposed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Redis cache stores and retrieves session data",
+    "steps": [
+      "Step 1: Create session",
+      "Step 2: Store session data in Redis cache",
+      "Step 3: Retrieve session data from cache",
+      "Step 4: Verify data matches original",
+      "Step 5: Verify cache hit logged"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Redis cache expiration removes stale data",
+    "steps": [
+      "Step 1: Store data in Redis with 100ms TTL",
+      "Step 2: Immediately retrieve data, verify present",
+      "Step 3: Wait 150ms",
+      "Step 4: Attempt to retrieve data",
+      "Step 5: Verify data expired and not returned"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Database transaction rollback on error",
+    "steps": [
+      "Step 1: Start database transaction",
+      "Step 2: Create device",
+      "Step 3: Attempt invalid operation that throws error",
+      "Step 4: Verify transaction rolled back",
+      "Step 5: Verify device not persisted to database"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Database transaction commit on success",
+    "steps": [
+      "Step 1: Start database transaction",
+      "Step 2: Create device",
+      "Step 3: Create session for device",
+      "Step 4: Commit transaction",
+      "Step 5: Verify both device and session persisted"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend Vite dev server starts on port 8085",
+    "steps": [
+      "Step 1: Start Vite dev server",
+      "Step 2: Verify server listening on port 8085",
+      "Step 3: Navigate to http://localhost:8085",
+      "Step 4: Verify page loads without errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend connects to backend API successfully",
+    "steps": [
+      "Step 1: Start backend on port 3001",
+      "Step 2: Start frontend on port 8085",
+      "Step 3: Frontend makes API request to backend",
+      "Step 4: Verify request succeeds",
+      "Step 5: Verify no CORS errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend Socket.io client connects to backend",
+    "steps": [
+      "Step 1: Start backend with Socket.io on port 3001",
+      "Step 2: Start frontend",
+      "Step 3: Frontend initializes Socket.io client",
+      "Step 4: Verify connection established",
+      "Step 5: Verify no connection errors in console"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device list displays registered devices",
+    "steps": [
+      "Step 1: Register 3 devices via API",
+      "Step 2: Open web app in browser",
+      "Step 3: Navigate to device list page",
+      "Step 4: Verify all 3 devices displayed",
+      "Step 5: Verify device names and statuses shown"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device list updates in real-time when new device registers",
+    "steps": [
+      "Step 1: Open web app showing device list",
+      "Step 2: Register new device via CLI",
+      "Step 3: Verify new device appears in list within 2 seconds",
+      "Step 4: Verify no page refresh required",
+      "Step 5: Verify device shows 'online' status"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device card shows hostname",
+    "steps": [
+      "Step 1: Register device with hostname='MacBook-Pro'",
+      "Step 2: Open web app device list",
+      "Step 3: Locate device card",
+      "Step 4: Verify card displays 'MacBook-Pro'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device card shows platform icon",
+    "steps": [
+      "Step 1: Register device with platform='macos'",
+      "Step 2: Open web app device list",
+      "Step 3: Verify device card shows macOS icon",
+      "Step 4: Register device with platform='linux'",
+      "Step 5: Verify device card shows Linux icon"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device card shows online status indicator",
+    "steps": [
+      "Step 1: Register online device",
+      "Step 2: Open web app device list",
+      "Step 3: Verify device card shows green online indicator",
+      "Step 4: Simulate device offline",
+      "Step 5: Verify indicator changes to gray/offline"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device card shows last seen timestamp",
+    "steps": [
+      "Step 1: Register device",
+      "Step 2: Wait 5 minutes",
+      "Step 3: Open web app device list",
+      "Step 4: Verify card shows 'Last seen 5 minutes ago'",
+      "Step 5: Verify timestamp format is human-readable"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend clicking device card navigates to device detail",
+    "steps": [
+      "Step 1: Open web app device list",
+      "Step 2: Click on device card",
+      "Step 3: Verify navigation to /devices/:id page",
+      "Step 4: Verify device detail page loads",
+      "Step 5: Verify device information displayed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend device detail page shows session list",
+    "steps": [
+      "Step 1: Create device with 3 sessions",
+      "Step 2: Navigate to device detail page",
+      "Step 3: Verify session list section visible",
+      "Step 4: Verify all 3 sessions listed",
+      "Step 5: Verify session titles and statuses shown"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend session list updates in real-time when new session created",
+    "steps": [
+      "Step 1: Open device detail page",
+      "Step 2: Create new session via CLI",
+      "Step 3: Verify session appears in list within 2 seconds",
+      "Step 4: Verify no page refresh required"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend session card shows session title",
+    "steps": [
+      "Step 1: Create session with title='Debug Feature X'",
+      "Step 2: Open device detail page",
+      "Step 3: Verify session card displays 'Debug Feature X'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend session card shows working directory",
+    "steps": [
+      "Step 1: Create session with workingDirectory='/home/user/project'",
+      "Step 2: Open device detail page",
+      "Step 3: Verify session card shows '/home/user/project'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend session card shows status badge",
+    "steps": [
+      "Step 1: Create active session",
+      "Step 2: Open device detail page",
+      "Step 3: Verify session card shows 'Active' badge in green",
+      "Step 4: Pause session",
+      "Step 5: Verify badge changes to 'Paused' in yellow"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend clicking session card navigates to session detail",
+    "steps": [
+      "Step 1: Open device detail page with sessions",
+      "Step 2: Click on session card",
+      "Step 3: Verify navigation to /sessions/:id page",
+      "Step 4: Verify session detail page loads",
+      "Step 5: Verify message list visible"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend session detail page displays message list",
+    "steps": [
+      "Step 1: Create session with 10 messages",
+      "Step 2: Navigate to session detail page",
+      "Step 3: Verify message list section visible",
+      "Step 4: Verify all 10 messages displayed",
+      "Step 5: Verify messages in chronological order"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message list shows user messages with correct styling",
+    "steps": [
+      "Step 1: Create session with user message",
+      "Step 2: Open session detail page",
+      "Step 3: Verify user message has distinct background color",
+      "Step 4: Verify user message aligned correctly",
+      "Step 5: Verify user icon/avatar displayed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message list shows assistant messages with correct styling",
+    "steps": [
+      "Step 1: Create session with assistant message",
+      "Step 2: Open session detail page",
+      "Step 3: Verify assistant message has distinct background color",
+      "Step 4: Verify assistant message aligned correctly",
+      "Step 5: Verify assistant icon displayed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message list shows system messages with correct styling",
+    "steps": [
+      "Step 1: Create session with system message",
+      "Step 2: Open session detail page",
+      "Step 3: Verify system message has distinct styling",
+      "Step 4: Verify system message centered",
+      "Step 5: Verify italic or muted text style"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message streaming displays new messages in real-time",
+    "steps": [
+      "Step 1: Open session detail page",
+      "Step 2: CLI sends new message",
+      "Step 3: Verify message appears in list within 200ms",
+      "Step 4: Verify no page refresh required",
+      "Step 5: Verify message auto-scrolls into view"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message list auto-scrolls to bottom on new message",
+    "steps": [
+      "Step 1: Open session with many messages",
+      "Step 2: Scroll to bottom of message list",
+      "Step 3: New message arrives",
+      "Step 4: Verify list auto-scrolls to show new message",
+      "Step 5: Verify smooth scroll animation"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message list does not auto-scroll if user scrolled up",
+    "steps": [
+      "Step 1: Open session with many messages",
+      "Step 2: Scroll up to view older messages",
+      "Step 3: New message arrives",
+      "Step 4: Verify list does NOT auto-scroll",
+      "Step 5: Verify user remains at current scroll position"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend message timestamps display in human-readable format",
+    "steps": [
+      "Step 1: Create message sent 5 minutes ago",
+      "Step 2: Open session detail page",
+      "Step 3: Verify timestamp shows '5 minutes ago'",
+      "Step 4: Create message sent today at 3:45 PM",
+      "Step 5: Verify timestamp shows '3:45 PM'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend code blocks in messages have syntax highlighting",
+    "steps": [
+      "Step 1: Create message with code block",
+      "Step 2: Open session detail page",
+      "Step 3: Verify code block has distinct background",
+      "Step 4: Verify syntax highlighting applied",
+      "Step 5: Verify copy button present"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend code block copy button copies code to clipboard",
+    "steps": [
+      "Step 1: Open message with code block",
+      "Step 2: Click copy button",
+      "Step 3: Verify clipboard contains code",
+      "Step 4: Verify success indicator shown",
+      "Step 5: Verify no formatting artifacts in clipboard"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission request card appears when permission requested",
+    "steps": [
+      "Step 1: Open web app",
+      "Step 2: CLI requests permission (git commit)",
+      "Step 3: Verify permission card appears within 200ms",
+      "Step 4: Verify card shows action description",
+      "Step 5: Verify approve and reject buttons visible"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission card shows permission action",
+    "steps": [
+      "Step 1: CLI requests permission with action='git_commit'",
+      "Step 2: Verify permission card shows 'git commit' text",
+      "Step 3: CLI requests permission with action='file_write'",
+      "Step 4: Verify permission card shows 'write file' text"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission card shows permission prompt",
+    "steps": [
+      "Step 1: CLI requests permission with prompt='Commit changes?'",
+      "Step 2: Open web app",
+      "Step 3: Verify permission card displays 'Commit changes?'",
+      "Step 4: Verify prompt text readable and formatted"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission approve button approves permission",
+    "steps": [
+      "Step 1: CLI requests permission",
+      "Step 2: Permission card appears in web app",
+      "Step 3: Click 'Approve' button",
+      "Step 4: Verify API request sent to approve permission",
+      "Step 5: Verify permission card shows 'Approved' status",
+      "Step 6: Verify CLI receives approval"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission reject button rejects permission",
+    "steps": [
+      "Step 1: CLI requests permission",
+      "Step 2: Permission card appears in web app",
+      "Step 3: Click 'Reject' button",
+      "Step 4: Verify API request sent to reject permission",
+      "Step 5: Verify permission card shows 'Rejected' status",
+      "Step 6: Verify CLI receives rejection"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission card disappears after approval",
+    "steps": [
+      "Step 1: CLI requests permission",
+      "Step 2: Permission card appears",
+      "Step 3: Click 'Approve' button",
+      "Step 4: Verify card fades out after 2 seconds",
+      "Step 5: Verify card removed from DOM"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission card shows timeout countdown",
+    "steps": [
+      "Step 1: CLI requests permission with 30s timeout",
+      "Step 2: Open web app",
+      "Step 3: Verify permission card shows '30s remaining'",
+      "Step 4: Wait 10 seconds",
+      "Step 5: Verify card shows '20s remaining'",
+      "Step 6: Verify countdown updates every second"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend permission card shows timeout status when expired",
+    "steps": [
+      "Step 1: CLI requests permission with 100ms timeout",
+      "Step 2: Open web app",
+      "Step 3: Wait 150ms without responding",
+      "Step 4: Verify permission card shows 'Timed Out' status",
+      "Step 5: Verify buttons disabled"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend notification appears for new permission request",
+    "steps": [
+      "Step 1: Open web app on different page",
+      "Step 2: CLI requests permission",
+      "Step 3: Verify browser notification or toast appears",
+      "Step 4: Verify notification contains permission action",
+      "Step 5: Clicking notification navigates to permission"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend error handling for failed API requests",
+    "steps": [
+      "Step 1: Stop backend server",
+      "Step 2: Attempt action in frontend that requires API",
+      "Step 3: Verify error message displayed to user",
+      "Step 4: Verify error message is user-friendly",
+      "Step 5: Verify no unhandled exceptions in console"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend loading states during API requests",
+    "steps": [
+      "Step 1: Navigate to page that loads data from API",
+      "Step 2: Verify loading spinner or skeleton shown",
+      "Step 3: Wait for data to load",
+      "Step 4: Verify loading indicator disappears",
+      "Step 5: Verify data displayed correctly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend empty state when no devices registered",
+    "steps": [
+      "Step 1: Clear all devices from database",
+      "Step 2: Open web app device list",
+      "Step 3: Verify empty state message displayed",
+      "Step 4: Verify message explains how to register device",
+      "Step 5: Verify empty state has helpful illustration"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend empty state when device has no sessions",
+    "steps": [
+      "Step 1: Create device without sessions",
+      "Step 2: Navigate to device detail page",
+      "Step 3: Verify empty state for sessions displayed",
+      "Step 4: Verify message explains how to create session"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend empty state when session has no messages",
+    "steps": [
+      "Step 1: Create session without messages",
+      "Step 2: Navigate to session detail page",
+      "Step 3: Verify empty state for messages displayed",
+      "Step 4: Verify message indicates session just started"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend responsive layout on desktop (1920x1080)",
+    "steps": [
+      "Step 1: Open web app in 1920x1080 viewport",
+      "Step 2: Navigate through all pages",
+      "Step 3: Verify layouts use available space well",
+      "Step 4: Verify no horizontal scrolling",
+      "Step 5: Verify all content readable"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend responsive layout on tablet (768x1024)",
+    "steps": [
+      "Step 1: Open web app in 768x1024 viewport",
+      "Step 2: Navigate through all pages",
+      "Step 3: Verify layouts adapt to tablet size",
+      "Step 4: Verify touch targets large enough",
+      "Step 5: Verify no content cutoff"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend responsive layout on mobile (375x667)",
+    "steps": [
+      "Step 1: Open web app in 375x667 viewport",
+      "Step 2: Navigate through all pages",
+      "Step 3: Verify layouts stack vertically",
+      "Step 4: Verify text readable without zooming",
+      "Step 5: Verify all functionality accessible"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend Zustand state management persists across navigation",
+    "steps": [
+      "Step 1: Open device detail page, note device data",
+      "Step 2: Navigate to session detail page",
+      "Step 3: Navigate back to device detail page",
+      "Step 4: Verify device data still loaded",
+      "Step 5: Verify no unnecessary API refetch"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend Zustand state updates trigger re-renders",
+    "steps": [
+      "Step 1: Open device list",
+      "Step 2: Zustand store updates with new device",
+      "Step 3: Verify device list re-renders",
+      "Step 4: Verify new device visible",
+      "Step 5: Verify no full page reload"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper starts Claude Code session",
+    "steps": [
+      "Step 1: Install CLI wrapper",
+      "Step 2: Run CLI command to start session",
+      "Step 3: Verify Claude Code process starts",
+      "Step 4: Verify terminal attached to Claude Code",
+      "Step 5: Verify Claude Code responds to prompts"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper registers device on startup",
+    "steps": [
+      "Step 1: Start CLI wrapper",
+      "Step 2: Verify device registration API called",
+      "Step 3: Verify device appears in web app",
+      "Step 4: Verify device status 'online'",
+      "Step 5: Verify hostname and platform correct"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper creates session on startup",
+    "steps": [
+      "Step 1: Start CLI wrapper",
+      "Step 2: Verify session creation API called",
+      "Step 3: Verify session appears in web app",
+      "Step 4: Verify session title and working directory set"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper streams Claude Code output to web app",
+    "steps": [
+      "Step 1: Start CLI wrapper with active session",
+      "Step 2: Send prompt to Claude Code",
+      "Step 3: Claude Code responds",
+      "Step 4: Verify response streamed to web app via Socket.io",
+      "Step 5: Verify web app displays response in real-time"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper captures user input from terminal",
+    "steps": [
+      "Step 1: Start CLI wrapper",
+      "Step 2: Type message in terminal",
+      "Step 3: Press enter",
+      "Step 4: Verify message captured by wrapper",
+      "Step 5: Verify message sent to Claude Code and web app"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper detects permission prompts from Claude Code",
+    "steps": [
+      "Step 1: Start CLI wrapper with session",
+      "Step 2: Trigger Claude Code action requiring permission",
+      "Step 3: Claude Code outputs permission prompt",
+      "Step 4: Verify wrapper detects prompt pattern",
+      "Step 5: Verify permission request sent to web app"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper pauses Claude Code while waiting for permission",
+    "steps": [
+      "Step 1: Start CLI wrapper",
+      "Step 2: Trigger permission request",
+      "Step 3: Verify Claude Code process paused",
+      "Step 4: Verify terminal shows waiting message",
+      "Step 5: Approve permission in web app",
+      "Step 6: Verify Claude Code resumes"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper forwards permission approval to Claude Code",
+    "steps": [
+      "Step 1: Trigger permission request",
+      "Step 2: Approve in web app",
+      "Step 3: Wrapper receives approval via Socket.io",
+      "Step 4: Wrapper sends 'y' to Claude Code stdin",
+      "Step 5: Verify Claude Code proceeds with action"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper forwards permission rejection to Claude Code",
+    "steps": [
+      "Step 1: Trigger permission request",
+      "Step 2: Reject in web app",
+      "Step 3: Wrapper receives rejection via Socket.io",
+      "Step 4: Wrapper sends 'n' to Claude Code stdin",
+      "Step 5: Verify Claude Code cancels action"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper handles graceful shutdown",
+    "steps": [
+      "Step 1: Start CLI wrapper with session",
+      "Step 2: Send SIGINT (Ctrl+C)",
+      "Step 3: Verify wrapper notifies backend of shutdown",
+      "Step 4: Verify session status updated to 'stopped'",
+      "Step 5: Verify device status updated to 'offline'",
+      "Step 6: Verify Claude Code process terminated cleanly"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper reconnects after network interruption",
+    "steps": [
+      "Step 1: Start CLI wrapper with connection to backend",
+      "Step 2: Simulate network interruption",
+      "Step 3: Verify wrapper detects disconnect",
+      "Step 4: Restore network",
+      "Step 5: Verify wrapper automatically reconnects",
+      "Step 6: Verify session continues working"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "CLI wrapper logs to file for debugging",
+    "steps": [
+      "Step 1: Start CLI wrapper",
+      "Step 2: Perform various actions",
+      "Step 3: Stop wrapper",
+      "Step 4: Open log file",
+      "Step 5: Verify log contains timestamps, events, errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Complete device registration workflow",
+    "steps": [
+      "Step 1: Start backend and frontend servers",
+      "Step 2: Register device via API with test credentials",
+      "Step 3: Open web app in Playwright browser",
+      "Step 4: Navigate to device list page",
+      "Step 5: Verify device card visible with correct data",
+      "Step 6: Verify device status shows 'online'",
+      "Step 7: Verify hostname displayed correctly",
+      "Step 8: Take screenshot for verification"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Complete session creation and viewing workflow",
+    "steps": [
+      "Step 1: Register device via API",
+      "Step 2: Create session via API",
+      "Step 3: Open web app in browser",
+      "Step 4: Click on device card",
+      "Step 5: Verify navigation to device detail page",
+      "Step 6: Verify session appears in session list",
+      "Step 7: Click on session card",
+      "Step 8: Verify navigation to session detail page",
+      "Step 9: Verify session title and working directory shown",
+      "Step 10: Verify empty message list (new session)"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Real-time message streaming end-to-end",
+    "steps": [
+      "Step 1: Create session via API",
+      "Step 2: Open session detail page in browser",
+      "Step 3: Verify page loaded and message list visible",
+      "Step 4: Emit user message via Socket.io from test",
+      "Step 5: Verify message appears in web app within 200ms",
+      "Step 6: Verify message content correct",
+      "Step 7: Emit assistant response via Socket.io",
+      "Step 8: Verify response appears in web app within 200ms",
+      "Step 9: Verify message order correct",
+      "Step 10: Refresh page and verify messages persisted"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Permission request and approval workflow",
+    "steps": [
+      "Step 1: Create session via API",
+      "Step 2: Open web app in browser",
+      "Step 3: Create permission request via API (git commit action)",
+      "Step 4: Verify permission card appears in web app within 200ms",
+      "Step 5: Verify card shows 'git commit' action",
+      "Step 6: Verify approve and reject buttons visible",
+      "Step 7: Click 'Approve' button",
+      "Step 8: Verify permission status updates to 'Approved'",
+      "Step 9: Query backend API, verify permission.approved=true",
+      "Step 10: Verify card disappears after 2 seconds"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Permission timeout behavior",
+    "steps": [
+      "Step 1: Create session via API",
+      "Step 2: Open web app in browser",
+      "Step 3: Create permission with timeout=5000ms",
+      "Step 4: Verify countdown displayed on card",
+      "Step 5: Wait 5 seconds without responding",
+      "Step 6: Verify card shows 'Timed Out' status",
+      "Step 7: Verify buttons disabled",
+      "Step 8: Query backend, verify status='timeout'"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Multiple concurrent sessions on same device",
+    "steps": [
+      "Step 1: Register device via API",
+      "Step 2: Create 3 sessions for device",
+      "Step 3: Open web app device detail page",
+      "Step 4: Verify all 3 sessions listed",
+      "Step 5: Open session 1 in new tab",
+      "Step 6: Open session 2 in another tab",
+      "Step 7: Send messages to both sessions",
+      "Step 8: Verify each tab shows only its session's messages",
+      "Step 9: Verify no message cross-contamination"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Multi-device scenario",
+    "steps": [
+      "Step 1: Register device 'MacBook' via API",
+      "Step 2: Register device 'Ubuntu-Server' via API",
+      "Step 3: Create sessions for both devices",
+      "Step 4: Open web app device list",
+      "Step 5: Verify both devices visible",
+      "Step 6: Click MacBook device, verify its sessions shown",
+      "Step 7: Click Ubuntu device, verify its sessions shown",
+      "Step 8: Verify session isolation between devices"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Frontend handles backend restart gracefully",
+    "steps": [
+      "Step 1: Start backend and frontend",
+      "Step 2: Open web app with active session",
+      "Step 3: Stop backend server",
+      "Step 4: Verify frontend shows disconnected state",
+      "Step 5: Restart backend server",
+      "Step 6: Verify frontend automatically reconnects",
+      "Step 7: Verify session data reloads",
+      "Step 8: Verify real-time updates resume"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E test: Browser refresh preserves state",
+    "steps": [
+      "Step 1: Open session detail page with messages",
+      "Step 2: Note current scroll position and message count",
+      "Step 3: Refresh browser (F5)",
+      "Step 4: Verify page reloads successfully",
+      "Step 5: Verify all messages still visible",
+      "Step 6: Verify Socket.io reconnects automatically"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Jest backend unit test configuration loads correctly",
+    "steps": [
+      "Step 1: Navigate to backend package directory",
+      "Step 2: Run npm test",
+      "Step 3: Verify Jest config loaded",
+      "Step 4: Verify test environment is 'node'",
+      "Step 5: Verify test files discovered"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Backend test coverage meets 70% threshold",
+    "steps": [
+      "Step 1: Run npm run test:coverage in backend",
+      "Step 2: Generate coverage report",
+      "Step 3: Verify lines coverage >= 70%",
+      "Step 4: Verify branches coverage >= 70%",
+      "Step 5: Verify functions coverage >= 70%",
+      "Step 6: Verify statements coverage >= 70%"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Backend auth module coverage meets 90% threshold",
+    "steps": [
+      "Step 1: Run test coverage for auth module",
+      "Step 2: Verify auth lines coverage >= 90%",
+      "Step 3: Verify auth branches coverage >= 90%",
+      "Step 4: Verify auth functions coverage >= 90%"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Vitest frontend unit test configuration loads correctly",
+    "steps": [
+      "Step 1: Navigate to frontend package directory",
+      "Step 2: Run npm test",
+      "Step 3: Verify Vitest config loaded",
+      "Step 4: Verify test environment is 'jsdom'",
+      "Step 5: Verify React Testing Library available"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Frontend test coverage meets 70% threshold",
+    "steps": [
+      "Step 1: Run npm run test:coverage in frontend",
+      "Step 2: Generate coverage report",
+      "Step 3: Verify statements coverage >= 70%",
+      "Step 4: Verify branches coverage >= 70%",
+      "Step 5: Verify functions coverage >= 70%",
+      "Step 6: Verify lines coverage >= 70%"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Playwright E2E test configuration loads correctly",
+    "steps": [
+      "Step 1: Navigate to project root",
+      "Step 2: Run npx playwright test --list",
+      "Step 3: Verify Playwright config loaded",
+      "Step 4: Verify test files discovered",
+      "Step 5: Verify browser projects configured (chromium, firefox)"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Playwright web servers start before E2E tests",
+    "steps": [
+      "Step 1: Stop all running servers",
+      "Step 2: Run npx playwright test",
+      "Step 3: Verify Playwright starts backend on port 3001",
+      "Step 4: Verify Playwright starts frontend on port 8085",
+      "Step 5: Verify tests wait for servers to be ready",
+      "Step 6: Verify tests execute after servers ready"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E tests capture screenshots on failure",
+    "steps": [
+      "Step 1: Create intentionally failing E2E test",
+      "Step 2: Run Playwright tests",
+      "Step 3: Verify test fails as expected",
+      "Step 4: Check test results directory",
+      "Step 5: Verify screenshot captured at failure point"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "E2E tests capture video on failure",
+    "steps": [
+      "Step 1: Create intentionally failing E2E test",
+      "Step 2: Run Playwright tests",
+      "Step 3: Verify test fails as expected",
+      "Step 4: Check test results directory",
+      "Step 5: Verify video recording saved"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "All backend API endpoint integration tests pass",
+    "steps": [
+      "Step 1: Run backend integration test suite",
+      "Step 2: Verify device registration tests pass",
+      "Step 3: Verify session management tests pass",
+      "Step 4: Verify message API tests pass",
+      "Step 5: Verify permission API tests pass",
+      "Step 6: Verify 0 failing tests"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "All Socket.io real-time communication tests pass",
+    "steps": [
+      "Step 1: Run Socket.io integration test suite",
+      "Step 2: Verify connection tests pass",
+      "Step 3: Verify authentication tests pass",
+      "Step 4: Verify message streaming tests pass",
+      "Step 5: Verify permission notification tests pass",
+      "Step 6: Verify 0 failing tests"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "All frontend component unit tests pass",
+    "steps": [
+      "Step 1: Run frontend unit test suite",
+      "Step 2: Verify device list component tests pass",
+      "Step 3: Verify session component tests pass",
+      "Step 4: Verify message component tests pass",
+      "Step 5: Verify permission component tests pass",
+      "Step 6: Verify 0 failing tests"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "All E2E workflow tests pass",
+    "steps": [
+      "Step 1: Run complete E2E test suite",
+      "Step 2: Verify device registration E2E test passes",
+      "Step 3: Verify session management E2E test passes",
+      "Step 4: Verify message streaming E2E test passes",
+      "Step 5: Verify permission handling E2E test passes",
+      "Step 6: Verify 0 failing tests"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Monorepo npm workspace structure configured correctly",
+    "steps": [
+      "Step 1: Check root package.json has workspaces config",
+      "Step 2: Verify packages/backend, packages/app, packages/cli listed",
+      "Step 3: Run npm install from root",
+      "Step 4: Verify all packages installed correctly",
+      "Step 5: Verify shared dependencies hoisted to root"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Cross-package imports work in monorepo",
+    "steps": [
+      "Step 1: Create shared types package",
+      "Step 2: Export types from shared package",
+      "Step 3: Import types in backend package",
+      "Step 4: Import types in frontend package",
+      "Step 5: Verify TypeScript compilation succeeds"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "npm run dev starts all packages concurrently",
+    "steps": [
+      "Step 1: Navigate to project root",
+      "Step 2: Run npm run dev",
+      "Step 3: Verify backend starts on port 3001",
+      "Step 4: Verify frontend starts on port 8085",
+      "Step 5: Verify all services running concurrently"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "npm run build builds all packages",
+    "steps": [
+      "Step 1: Navigate to project root",
+      "Step 2: Run npm run build",
+      "Step 3: Verify backend TypeScript compiles to dist/",
+      "Step 4: Verify frontend Vite builds to dist/",
+      "Step 5: Verify CLI builds to dist/",
+      "Step 6: Verify no build errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "npm test runs all test suites across packages",
+    "steps": [
+      "Step 1: Navigate to project root",
+      "Step 2: Run npm test",
+      "Step 3: Verify backend Jest tests execute",
+      "Step 4: Verify frontend Vitest tests execute",
+      "Step 5: Verify E2E Playwright tests execute",
+      "Step 6: Verify combined test results shown"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Environment variable validation on backend startup",
+    "steps": [
+      "Step 1: Remove required env vars",
+      "Step 2: Attempt to start backend",
+      "Step 3: Verify backend fails to start",
+      "Step 4: Verify error message lists missing vars",
+      "Step 5: Add required vars and verify startup succeeds"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Development .env.example files provided for all packages",
+    "steps": [
+      "Step 1: Check backend package has .env.example",
+      "Step 2: Verify .env.example contains all required vars",
+      "Step 3: Verify example values provided",
+      "Step 4: Check frontend package has .env.example",
+      "Step 5: Verify all required config documented"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "TypeScript strict mode enabled across all packages",
+    "steps": [
+      "Step 1: Check backend tsconfig.json has strict: true",
+      "Step 2: Check frontend tsconfig.json has strict: true",
+      "Step 3: Check CLI tsconfig.json has strict: true",
+      "Step 4: Run TypeScript compiler in each package",
+      "Step 5: Verify no type errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "ESLint configured for all packages",
+    "steps": [
+      "Step 1: Check root has ESLint config",
+      "Step 2: Run npm run lint from root",
+      "Step 3: Verify ESLint checks backend code",
+      "Step 4: Verify ESLint checks frontend code",
+      "Step 5: Verify ESLint checks CLI code",
+      "Step 6: Verify 0 lint errors"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Prettier configured for consistent formatting",
+    "steps": [
+      "Step 1: Check root has Prettier config",
+      "Step 2: Run npm run format:check",
+      "Step 3: Verify Prettier checks all files",
+      "Step 4: Run npm run format:write",
+      "Step 5: Verify files formatted consistently"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Git hooks via Husky for pre-commit checks",
+    "steps": [
+      "Step 1: Install Husky hooks",
+      "Step 2: Make code change with lint error",
+      "Step 3: Attempt git commit",
+      "Step 4: Verify pre-commit hook runs lint",
+      "Step 5: Verify commit blocked due to lint error"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Device list page has modern, clean design",
+    "steps": [
+      "Step 1: Open device list page",
+      "Step 2: Take screenshot",
+      "Step 3: Verify cards have rounded corners and shadows",
+      "Step 4: Verify color scheme is cohesive",
+      "Step 5: Verify typography hierarchy clear",
+      "Step 6: Verify layout not cluttered"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Device cards have consistent spacing and alignment",
+    "steps": [
+      "Step 1: Open device list with multiple devices",
+      "Step 2: Take screenshot",
+      "Step 3: Measure spacing between cards",
+      "Step 4: Verify spacing uniform",
+      "Step 5: Verify cards aligned in grid",
+      "Step 6: Verify responsive grid on different screen sizes"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Session detail page message list has good contrast",
+    "steps": [
+      "Step 1: Open session with user and assistant messages",
+      "Step 2: Take screenshot",
+      "Step 3: Verify user messages have distinct background color",
+      "Step 4: Verify assistant messages have different background",
+      "Step 5: Verify text contrast meets WCAG AA standards",
+      "Step 6: Verify colors not too bright or harsh"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Permission cards have attention-grabbing but not alarming design",
+    "steps": [
+      "Step 1: Trigger permission request",
+      "Step 2: Take screenshot of permission card",
+      "Step 3: Verify card visually distinct from other content",
+      "Step 4: Verify color draws attention without being alarming",
+      "Step 5: Verify buttons clearly labeled and styled",
+      "Step 6: Verify card not overwhelming or anxiety-inducing"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Loading spinners and skeletons have smooth animations",
+    "steps": [
+      "Step 1: Navigate to page with loading state",
+      "Step 2: Record animation",
+      "Step 3: Verify spinner rotates smoothly at 60fps",
+      "Step 4: Verify skeleton screens pulse gently",
+      "Step 5: Verify no janky or stuttering animations",
+      "Step 6: Verify animations not distracting"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Hover states on interactive elements provide feedback",
+    "steps": [
+      "Step 1: Open web app",
+      "Step 2: Hover over device card",
+      "Step 3: Verify subtle visual change (shadow, scale, color)",
+      "Step 4: Hover over buttons",
+      "Step 5: Verify buttons show hover state",
+      "Step 6: Verify cursor changes to pointer on interactive elements"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Focus states visible for keyboard navigation",
+    "steps": [
+      "Step 1: Open web app",
+      "Step 2: Press Tab to navigate",
+      "Step 3: Verify focused element has visible outline",
+      "Step 4: Verify outline not too thin or subtle",
+      "Step 5: Verify focus order logical",
+      "Step 6: Verify all interactive elements reachable via keyboard"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Error messages styled clearly and not aggressively",
+    "steps": [
+      "Step 1: Trigger error condition",
+      "Step 2: Take screenshot of error message",
+      "Step 3: Verify error uses red/warning color appropriately",
+      "Step 4: Verify error message readable",
+      "Step 5: Verify error not overly dramatic",
+      "Step 6: Verify icon helps communicate error state"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Success messages styled positively",
+    "steps": [
+      "Step 1: Complete action with success feedback",
+      "Step 2: Take screenshot of success message",
+      "Step 3: Verify success uses green/positive color",
+      "Step 4: Verify message encouraging and clear",
+      "Step 5: Verify checkmark or success icon present",
+      "Step 6: Verify message auto-dismisses after appropriate time"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Empty states have helpful illustrations",
+    "steps": [
+      "Step 1: View empty device list",
+      "Step 2: Take screenshot",
+      "Step 3: Verify illustration present",
+      "Step 4: Verify illustration relevant to context",
+      "Step 5: Verify illustration style consistent with design",
+      "Step 6: Verify illustration not childish or unprofessional"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Code blocks in messages have syntax highlighting and copy button",
+    "steps": [
+      "Step 1: View message with code block",
+      "Step 2: Take screenshot",
+      "Step 3: Verify code has syntax highlighting",
+      "Step 4: Verify copy button visible on hover",
+      "Step 5: Verify code block has monospace font",
+      "Step 6: Verify code block background distinct from message background"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "App header/navigation has clear branding and navigation",
+    "steps": [
+      "Step 1: Open web app",
+      "Step 2: Take screenshot of header",
+      "Step 3: Verify app name/logo visible",
+      "Step 4: Verify navigation links clear and accessible",
+      "Step 5: Verify header not taking too much vertical space",
+      "Step 6: Verify header sticky on scroll (if applicable)"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Responsive breakpoints transition smoothly",
+    "steps": [
+      "Step 1: Open web app in desktop size",
+      "Step 2: Slowly resize browser to mobile size",
+      "Step 3: Verify layout transitions smoothly",
+      "Step 4: Verify no sudden jumps or breaks",
+      "Step 5: Verify content remains accessible at all sizes"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Typography uses consistent font family and sizes",
+    "steps": [
+      "Step 1: Navigate through all pages",
+      "Step 2: Take screenshots",
+      "Step 3: Verify headings use consistent font family",
+      "Step 4: Verify body text uses consistent font size",
+      "Step 5: Verify hierarchy clear (h1 > h2 > h3 > body)",
+      "Step 6: Verify fonts render well on all platforms"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Color palette is cohesive and accessible",
+    "steps": [
+      "Step 1: Review all pages and components",
+      "Step 2: Extract color palette used",
+      "Step 3: Verify colors work well together",
+      "Step 4: Run contrast checker on text/background combinations",
+      "Step 5: Verify all combinations meet WCAG AA",
+      "Step 6: Verify color choices not distracting"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Dark mode support (if applicable)",
+    "steps": [
+      "Step 1: Enable dark mode in app settings",
+      "Step 2: Navigate through all pages",
+      "Step 3: Verify all components adapt to dark mode",
+      "Step 4: Verify text remains readable",
+      "Step 5: Verify no bright white flash on load",
+      "Step 6: Verify dark mode colors cohesive"
+    ],
+    "passes": false
+  }
+]

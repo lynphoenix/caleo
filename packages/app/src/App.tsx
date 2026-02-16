@@ -1,0 +1,97 @@
+import { useState, useEffect } from 'react';
+import config from './config';
+
+function App() {
+  const [apiHealth, setApiHealth] = useState<{ status: string; timestamp: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Check backend API health
+    const checkHealth = async () => {
+      try {
+        const response = await fetch(`${config.API_URL}/health`);
+        const data = await response.json();
+        setApiHealth(data);
+        setError(null);
+      } catch (err) {
+        setError('Failed to connect to backend API');
+        console.error('Health check failed:', err);
+      }
+    };
+
+    checkHealth();
+    const interval = setInterval(checkHealth, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-900 text-white">
+      <div className="container mx-auto px-4 py-8">
+        <header className="mb-12">
+          <h1 className="text-4xl font-bold mb-2">Caleo</h1>
+          <p className="text-gray-400">Multi-Device Claude Code Remote Management System</p>
+        </header>
+
+        <main>
+          <div className="bg-gray-800 rounded-lg p-6 shadow-lg mb-6">
+            <h2 className="text-2xl font-semibold mb-4">System Status</h2>
+
+            {error ? (
+              <div className="bg-red-900/50 border border-red-500 rounded p-4">
+                <p className="text-red-200">❌ {error}</p>
+                <p className="text-sm text-red-300 mt-2">
+                  Make sure the backend is running on port 3001
+                </p>
+              </div>
+            ) : apiHealth ? (
+              <div className="bg-green-900/50 border border-green-500 rounded p-4">
+                <p className="text-green-200">✅ Backend API: {apiHealth.status}</p>
+                <p className="text-sm text-green-300 mt-1">
+                  Last checked: {new Date(apiHealth.timestamp).toLocaleTimeString()}
+                </p>
+              </div>
+            ) : (
+              <div className="bg-blue-900/50 border border-blue-500 rounded p-4">
+                <p className="text-blue-200">⏳ Checking backend connection...</p>
+              </div>
+            )}
+          </div>
+
+          <div className="bg-gray-800 rounded-lg p-6 shadow-lg">
+            <h2 className="text-2xl font-semibold mb-4">Getting Started</h2>
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-lg font-medium text-primary-400 mb-2">1. Backend Setup</h3>
+                <p className="text-gray-300">
+                  The backend API is running on <code className="bg-gray-700 px-2 py-1 rounded">http://localhost:3001</code>
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-medium text-primary-400 mb-2">2. Device Registration</h3>
+                <p className="text-gray-300">
+                  Install and run the CLI wrapper to register your device and start managing Claude Code sessions.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-medium text-primary-400 mb-2">3. Monitor Sessions</h3>
+                <p className="text-gray-300">
+                  View real-time session output, approve permissions, and control Claude Code from anywhere.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 text-center text-gray-500">
+            <p>Caleo v1.0.0 - Under Active Development</p>
+            <p className="text-sm mt-2">Built with Claude Code's autonomous development capabilities</p>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;
