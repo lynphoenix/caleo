@@ -2,6 +2,7 @@ import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { Server as SocketIOServer } from 'socket.io';
 import config from './config';
+import deviceRoutes from './routes/devices';
 
 async function start() {
   const fastify = Fastify({
@@ -28,7 +29,10 @@ async function start() {
     return { status: 'ok', timestamp: new Date().toISOString() };
   });
 
-  // API routes will be registered here
+  // Register API routes
+  await fastify.register(deviceRoutes);
+
+  // API info route
   fastify.get('/api', async () => {
     return {
       name: 'Caleo API',
