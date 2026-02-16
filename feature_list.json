@@ -1817,7 +1817,7 @@
       "Step 4: Check frontend package has .env.example",
       "Step 5: Verify all required config documented"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
