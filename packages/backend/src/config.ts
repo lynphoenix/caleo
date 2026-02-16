@@ -25,12 +25,68 @@ const config: Config = {
 };
 
 // Validation: Ensure critical configs are set
-if (config.PORT !== 3001 && process.env.NODE_ENV === 'development') {
-  console.warn(`⚠️  Warning: PORT is ${config.PORT}, expected 3001 in development`);
+function validateConfig(cfg: Config): void {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  // Development-specific checks
+  if (cfg.NODE_ENV === 'development') {
+    if (cfg.PORT !== 3001) {
+      warnings.push(`PORT is ${cfg.PORT}, expected 3001 in development`);
+    }
+    if (!cfg.CORS_ORIGIN.includes('http://localhost:8085')) {
+      warnings.push(`CORS_ORIGIN is ${cfg.CORS_ORIGIN}, should include http://localhost:8085 in development`);
+    }
+  }
+
+  // Production-specific checks
+  if (cfg.NODE_ENV === 'production') {
+    if (cfg.JWT_SECRET === 'your-secret-key-change-this-in-production') {
+      errors.push('JWT_SECRET must be changed in production! Do not use the default value.');
+    }
+    if (cfg.JWT_SECRET.length < 32) {
+      errors.push('JWT_SECRET must be at least 32 characters long in production');
+    }
+    if (!cfg.DATABASE_URL || cfg.DATABASE_URL === 'file:./dev.db') {
+      errors.push('DATABASE_URL must be set to a production database in production');
+    }
+  }
+
+  // General checks (all environments)
+  if (!cfg.PORT || cfg.PORT < 1024 || cfg.PORT > 65535) {
+    errors.push(`Invalid PORT: ${cfg.PORT}. Must be between 1024 and 65535`);
+  }
+
+  if (!cfg.DATABASE_URL) {
+    errors.push('DATABASE_URL is required');
+  }
+
+  if (!cfg.JWT_SECRET || cfg.JWT_SECRET.length < 16) {
+    errors.push('JWT_SECRET must be at least 16 characters long');
+  }
+
+  // Log warnings
+  if (warnings.length > 0) {
+    console.warn('\n⚠️  Configuration Warnings:');
+    warnings.forEach(w => console.warn(`  - ${w}`));
+    console.warn('');
+  }
+
+  // Throw on errors
+  if (errors.length > 0) {
+    console.error('\n❌ Configuration Errors:');
+    errors.forEach(e => console.error(`  - ${e}`));
+    console.error('');
+    throw new Error('Configuration validation failed. Fix the errors above before starting the server.');
+  }
+
+  // Success message
+  if (warnings.length === 0 && errors.length === 0) {
+    console.log('✅ Configuration validated successfully');
+  }
 }
 
-if (!config.CORS_ORIGIN.includes('http://localhost:8085') && process.env.NODE_ENV === 'development') {
-  console.warn(`⚠️  Warning: CORS_ORIGIN is ${config.CORS_ORIGIN}, should include http://localhost:8085 in development`);
-}
+// Run validation
+validateConfig(config);
 
 export default config;

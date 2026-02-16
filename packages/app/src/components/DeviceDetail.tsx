@@ -275,7 +275,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
               Sessions will appear here when you start Claude Code on this device
             </p>
             <div className="bg-gray-900 rounded p-4 text-left text-sm font-mono text-gray-400 max-w-md mx-auto">
-              <p className="text-gray-500 mb-2"># Start Claude Code on device "{currentDevice?.hostname}":</p>
+              <p className="text-gray-500 mb-2"># Start Claude Code on device &quot;{currentDevice?.hostname}&quot;:</p>
               <p className="text-gray-300">claude-code</p>
               <p className="text-gray-500 mt-3 mb-2"># Or with a specific project:</p>
               <p className="text-gray-300">cd /path/to/project && claude-code</p>

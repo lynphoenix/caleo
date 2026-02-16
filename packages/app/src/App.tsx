@@ -95,7 +95,7 @@ function HomePage() {
 
       <div className="mt-8 text-center text-gray-500">
         <p>Caleo v1.0.0 - Under Active Development</p>
-        <p className="text-sm mt-2">Built with Claude Code's autonomous development capabilities</p>
+        <p className="text-sm mt-2">Built with Claude Code&apos;s autonomous development capabilities</p>
       </div>
     </main>
   );
