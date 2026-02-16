@@ -31,11 +31,14 @@
     "clean": "npm run clean --workspaces --if-present && rimraf node_modules"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "@types/node": "^20.10.5",
     "concurrently": "^8.2.2",
+    "node-fetch": "^3.3.2",
     "prettier": "^3.1.1",
     "puppeteer": "^24.37.3",
     "rimraf": "^5.0.5",
+    "socket.io-client": "^4.8.3",
     "typescript": "^5.3.3"
   },
   "engines": {

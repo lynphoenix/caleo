@@ -44,14 +44,14 @@ test.describe('Device Registration Workflow', () => {
     const device = await registerDeviceViaAPI({
       authToken: TEST_AUTH_TOKEN,
       hostname: 'E2E-Test-MacBook-Pro',
-      platform: 'darwin',
+      platform: 'macos',
       type: 'desktop',
     });
 
     expect(device).toBeDefined();
     expect(device.id).toBeDefined();
     expect(device.hostname).toBe('E2E-Test-MacBook-Pro');
-    expect(device.platform).toBe('darwin');
+    expect(device.platform).toBe('macos');
     expect(device.status).toBe('online');
     console.log(`✓ Step 2: Device registered with ID: ${device.id}`);
 
@@ -110,7 +110,7 @@ test.describe('Device Registration Workflow', () => {
       registerDeviceViaAPI({
         authToken: 'token-1',
         hostname: 'Device-Alpha',
-        platform: 'darwin',
+        platform: 'macos',
       }),
       registerDeviceViaAPI({
         authToken: 'token-2',
@@ -166,7 +166,7 @@ test.describe('Device Registration Workflow', () => {
     const device = await registerDeviceViaAPI({
       authToken: 'click-test-token',
       hostname: 'Clickable-Device',
-      platform: 'darwin',
+      platform: 'macos',
     });
 
     // Open web app

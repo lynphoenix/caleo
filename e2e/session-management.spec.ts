@@ -18,7 +18,7 @@ async function registerDevice(authToken: string, hostname: string) {
     body: JSON.stringify({
       authToken,
       hostname,
-      platform: 'darwin',
+      platform: 'macos',
       type: 'desktop',
     }),
   });
