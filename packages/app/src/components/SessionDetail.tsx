@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import apiService from '../services/api';
 import socketService from '../services/socket';
 import type { Session, Message } from '../types';
@@ -89,9 +91,23 @@ function MessageCard({ message }: MessageCardProps) {
                 📋 Copy
               </button>
             </div>
-            <pre className="overflow-x-auto">
-              <code className="text-sm text-gray-200 font-mono">{code}</code>
-            </pre>
+            <SyntaxHighlighter
+              language={language}
+              style={vscDarkPlus}
+              customStyle={{
+                margin: 0,
+                padding: 0,
+                background: 'transparent',
+                fontSize: '0.875rem',
+              }}
+              codeTagProps={{
+                style: {
+                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                }
+              }}
+            >
+              {code}
+            </SyntaxHighlighter>
           </div>
         </div>
       );

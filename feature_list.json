@@ -2009,7 +2009,7 @@
       "Step 5: Verify code block has monospace font",
       "Step 6: Verify code block background distinct from message background"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
