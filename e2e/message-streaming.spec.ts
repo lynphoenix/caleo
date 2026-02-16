@@ -64,17 +64,25 @@ async function addMessage(authToken: string, sessionId: string, role: string, co
   return data.message;
 }
 
-// Helper: Create Socket.io client
+// Helper: Create Socket.io client and authenticate
 function createSocketClient(authToken: string): Promise<Socket> {
   return new Promise((resolve, reject) => {
     const socket = io(SOCKET_URL, {
-      auth: { token: authToken },
       transports: ['websocket'],
     });
 
     socket.on('connect', () => {
       console.log('Socket connected:', socket.id);
-      resolve(socket);
+
+      // Authenticate device
+      socket.emit('device:auth', { authToken }, (response: any) => {
+        if (response?.success) {
+          console.log('✓ Device authenticated:', response.deviceId);
+          resolve(socket);
+        } else {
+          reject(new Error('Device authentication failed: ' + response?.error));
+        }
+      });
     });
 
     socket.on('connect_error', (error) => {

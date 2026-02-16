@@ -99,6 +99,33 @@ class SocketService {
     this.on('session:status', callback);
   }
 
+  // Subscribe to session updates (required to receive message:received events)
+  subscribeToSession(sessionId: string, callback?: (result: { success: boolean; error?: string }) => void): void {
+    if (!this.socket) {
+      console.error('Socket not initialized');
+      if (callback) callback({ success: false, error: 'Socket not initialized' });
+      return;
+    }
+    console.log(`📡 Subscribing to session: ${sessionId}`);
+    this.socket.emit('session:subscribe', { sessionId }, (response: any) => {
+      if (response?.success) {
+        console.log(`✅ Successfully subscribed to session: ${sessionId}`);
+      } else {
+        console.error(`❌ Failed to subscribe to session: ${sessionId}`, response);
+      }
+      if (callback) callback(response);
+    });
+  }
+
+  // Unsubscribe from session updates
+  unsubscribeFromSession(sessionId: string, callback?: (result: { success: boolean }) => void): void {
+    if (!this.socket) {
+      return;
+    }
+    console.log(`🔌 Unsubscribing from session: ${sessionId}`);
+    this.socket.emit('session:unsubscribe', { sessionId }, callback);
+  }
+
   // Message events
   onMessageReceived(callback: EventCallback<{ message: Message }>): void {
     this.on('message:received', callback);

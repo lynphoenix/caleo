@@ -182,6 +182,15 @@ export default function SessionDetail() {
     // Connect to Socket.io
     socketService.connect();
 
+    // Subscribe to this session's room to receive messages
+    socketService.subscribeToSession(sessionId, (result) => {
+      if (result.success) {
+        console.log(`✅ Subscribed to session ${sessionId} - will receive real-time messages`);
+      } else {
+        console.error(`❌ Failed to subscribe to session ${sessionId}:`, result.error);
+      }
+    });
+
     // Listen for new messages
     const handleMessageReceived = ({ message }: { message: Message }) => {
       console.log('New message received:', message);
@@ -220,6 +229,9 @@ export default function SessionDetail() {
 
     // Cleanup on unmount
     return () => {
+      // Unsubscribe from session room
+      socketService.unsubscribeFromSession(sessionId);
+
       socketService.off('message:received', handleMessageReceived);
       socketService.off('message:stream', handleMessageStream);
       socketService.off('session:status', handleSessionStatus);
