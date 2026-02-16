@@ -1692,7 +1692,7 @@
       "Step 5: Verify permission API tests pass",
       "Step 6: Verify 0 failing tests"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1718,7 +1718,7 @@
       "Step 5: Verify permission component tests pass",
       "Step 6: Verify 0 failing tests"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
