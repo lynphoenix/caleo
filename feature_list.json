@@ -821,7 +821,7 @@
       "Step 3: Locate device card",
       "Step 4: Verify card displays 'MacBook-Pro'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -833,7 +833,7 @@
       "Step 4: Register device with platform='linux'",
       "Step 5: Verify device card shows Linux icon"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -845,7 +845,7 @@
       "Step 4: Simulate device offline",
       "Step 5: Verify indicator changes to gray/offline"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -857,7 +857,7 @@
       "Step 4: Verify card shows 'Last seen 5 minutes ago'",
       "Step 5: Verify timestamp format is human-readable"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -869,7 +869,7 @@
       "Step 4: Verify device detail page loads",
       "Step 5: Verify device information displayed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
