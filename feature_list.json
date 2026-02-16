@@ -1201,7 +1201,7 @@
       "Step 4: Verify message explains how to register device",
       "Step 5: Verify empty state has helpful illustration"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

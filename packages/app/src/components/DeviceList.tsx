@@ -166,11 +166,18 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
 
   if (devices.length === 0) {
     return (
-      <div className="bg-gray-800 rounded-lg p-8 text-center">
-        <p className="text-gray-400 text-lg mb-4">No devices registered yet</p>
-        <p className="text-sm text-gray-500">
+      <div className="bg-gray-800 rounded-lg p-8 text-center" data-testid="empty-state-no-devices">
+        <div className="text-6xl mb-4">💻</div>
+        <p className="text-gray-400 text-lg mb-2 font-semibold">No devices registered yet</p>
+        <p className="text-sm text-gray-500 mb-4">
           Install the CLI wrapper and register your first device to get started
         </p>
+        <div className="bg-gray-900 rounded p-4 text-left text-sm font-mono text-gray-400 max-w-md mx-auto">
+          <p className="text-gray-500 mb-2"># Install CLI wrapper:</p>
+          <p className="text-gray-300">npm install -g caleo-cli</p>
+          <p className="text-gray-500 mt-3 mb-2"># Register device:</p>
+          <p className="text-gray-300">caleo register</p>
+        </div>
       </div>
     );
   }
