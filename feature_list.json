@@ -1283,7 +1283,7 @@
       "Step 4: Verify new device visible",
       "Step 5: Verify no full page reload"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
