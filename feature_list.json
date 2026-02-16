@@ -646,7 +646,7 @@
       "Step 4: Verify token has expiration",
       "Step 5: Verify token can be decoded"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -657,7 +657,7 @@
       "Step 3: Verify request succeeds",
       "Step 4: Verify user context available"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -669,7 +669,7 @@
       "Step 4: Verify request returns 401",
       "Step 5: Verify error indicates token expired"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -680,7 +680,7 @@
       "Step 3: Verify request returns 401",
       "Step 4: Verify error indicates invalid token"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

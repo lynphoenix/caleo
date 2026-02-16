@@ -6,6 +6,7 @@ import deviceRoutes from './routes/devices';
 import sessionRoutes from './routes/sessions';
 import { messagesRoutes } from './routes/messages';
 import { permissionRoutes } from './routes/permissions';
+import authRoutes from './routes/auth';
 import { initializeSocketHandlers } from './socket/handlers';
 
 async function start() {
@@ -46,6 +47,7 @@ async function start() {
   });
 
   // Register API routes
+  await fastify.register(authRoutes);
   await fastify.register(deviceRoutes);
   await fastify.register(sessionRoutes);
   await fastify.register(messagesRoutes);
@@ -58,6 +60,7 @@ async function start() {
       version: '1.0.0',
       endpoints: {
         health: '/health',
+        auth: '/api/auth',
         devices: '/api/devices',
         sessions: '/api/sessions',
         messages: '/api/messages',

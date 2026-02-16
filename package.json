@@ -53,5 +53,8 @@
     "session-management"
   ],
   "author": "Claude Agent",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  }
 }
