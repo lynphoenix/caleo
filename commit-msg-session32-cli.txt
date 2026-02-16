@@ -1,0 +1,51 @@
+Implement advanced CLI wrapper features for CaleoSession
+
+Added 5 critical features to enhance CLI wrapper functionality:
+
+1. **Permission Prompt Detection**
+   - Regex pattern matching for Claude Code permission prompts
+   - Detects: proceed/approve/allow/confirm prompts, y/n patterns
+   - Automatically triggers permission request flow
+
+2. **Pause/Resume Mechanism**
+   - Pauses PTY when permission prompt detected
+   - Buffers user input while paused
+   - Resumes and flushes buffer after permission response
+   - Visual feedback (⏸️ / ▶️) for user
+
+3. **Permission Response Forwarding**
+   - Socket.io handler for 'permission:response' events
+   - Forwards approval/rejection to Claude Code via PTY
+   - Automatic resume after forwarding response
+   - Creates permission requests via backend API
+
+4. **Network Reconnection**
+   - Automatic reconnection with exponential backoff
+   - Configurable max attempts (default: 10)
+   - Reconnection delay: 1-5 seconds
+   - Reset counter on successful reconnection
+   - Graceful degradation on max attempts
+
+5. **File Logging**
+   - Logs to ~/tmp/caleo-logs/ directory
+   - Timestamped log files per session
+   - Logs all PTY output, socket events, errors
+   - Console notification of log file path
+   - Proper cleanup on session stop
+
+Technical Details:
+- Added imports: fs for logging
+- New private fields: isPaused, pendingPermission, outputBuffer,
+  logStream, reconnectAttempts, maxReconnectAttempts
+- Enhanced connectSocket() with reconnection config
+- Enhanced startClaudeCode() with permission detection
+- Enhanced stop() with log stream cleanup
+- All features integrated into existing workflow
+
+Testing Required:
+- End-to-end CLI testing with actual Claude Code
+- Permission flow verification
+- Network interruption scenarios
+- Log file generation and content
+
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
