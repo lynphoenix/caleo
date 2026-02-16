@@ -333,7 +333,7 @@
       "Step 4: Verify response contains message.id",
       "Step 5: Verify message.content matches input"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -343,7 +343,7 @@
       "Step 2: Verify response status is 201",
       "Step 3: Verify message.role is 'user'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -353,7 +353,7 @@
       "Step 2: Verify response status is 201",
       "Step 3: Verify message.role is 'assistant'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -363,7 +363,7 @@
       "Step 2: Verify response status is 201",
       "Step 3: Verify message.role is 'system'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -375,7 +375,7 @@
       "Step 4: Verify response contains all 5 messages",
       "Step 5: Verify messages ordered by timestamp"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
