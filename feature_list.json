@@ -1153,7 +1153,7 @@
       "Step 4: Verify permission card shows 'Timed Out' status",
       "Step 5: Verify buttons disabled"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1165,7 +1165,7 @@
       "Step 4: Verify notification contains permission action",
       "Step 5: Clicking notification navigates to permission"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
