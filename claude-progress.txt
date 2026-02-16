@@ -1,73 +1,91 @@
 # Caleo Project - Latest Progress
 
-## Current Status (Session 41)
+## Current Status (Session 42)
 
 **Date**: 2026-02-17
-**Progress**: 154/173 features (89.0%)
+**Progress**: 154/173 features (89.0%) - no change from Session 41
 **Backend Coverage**: 11.27% (target: 70%)
 **Backend Tests**: 17/17 passing ✅
 **E2E Tests**: 21/22 passing (95.5%) ✅
-**Git**: Clean (commit 6550bdb)
+**Git**: Clean (same as Session 41)
 
 ---
 
-## Session 41 Summary
+## Session 42 Summary (REVERTED)
 
-✅ **Enhanced backend test infrastructure** - automatic database migration for tests
-✅ **Created 9 device registration API tests** - all passing
-✅ **Fixed TypeScript JWT type error** - proper type assertions
-✅ **Improved coverage 3x** - from 3.35% to 11.27%
+⚠️ **Encountered technical blocker** - Test database isolation issues
+⚠️ **Reverted changes** - Maintained stable codebase from Session 41
+✅ **Documented issue thoroughly** - See SESSION-42-FINAL-REPORT.txt
 
-**Files Modified**: 3 modified, 1 created
-**Quality**: Excellent - proper test setup, comprehensive coverage
+**Work Done (Then Reverted)**:
+- Created 20 session management API tests (excellent quality)
+- Created 18 message operations API tests (excellent quality)
+- Tests passed individually but failed when run together
+- Database foreign key constraint violations due to test isolation issues
+
+**Decision**: Reverted to Session 41 state rather than leaving broken tests
 
 ---
 
-## Next Priorities for Session 42
+## Next Priorities for Session 43
 
-### 1. Continue Backend Unit Tests ⭐⭐⭐⭐⭐
-**Goal**: Add session, message, and permission API tests
-**Target**: Reach 70% backend coverage
-**Impact**: +2 features → 156/173 (90.2%)
+### Priority 1: Fix Test Isolation Issue ⭐⭐⭐⭐⭐
+**Goal**: Implement proper test database isolation
+**Options**:
+1. Separate test database per test file
+2. Use database transactions with rollback
+3. Redesign cleanup strategy to avoid race conditions
 
-**Tests Needed**:
-- Session management API (10-12 tests)
-- Message operations API (8-10 tests)
-- Permission handling API (8-10 tests)
+**Why Critical**: 30+ excellent quality tests written but can't be used due to this issue
 
-**Expected Coverage**: 60-75% (meets 70% threshold)
+### Priority 2: Add Backend Tests Incrementally ⭐⭐⭐⭐
+**Goal**: Once isolation fixed, add tests one file at a time
+**Approach**:
+- Add session tests → verify → commit
+- Add message tests → verify → commit
+- Add permission tests → verify → commit
 
-### 2. Test CLI Wrapper ⭐⭐⭐
+**Expected Impact**: Reach 60-70% backend coverage
+
+### Priority 3: CLI Wrapper Testing ⭐⭐⭐
 **Goal**: Manual testing of CLI features
-**Impact**: +5-8 features → 161-164/173 (93-95%)
-
-### 3. Complete Remaining Features ⭐⭐
-**Goal**: Finish misc features (dark mode, docs, etc.)
-**Impact**: +7-9 features → 168-173/173 (97-100%)
+**Impact**: +8 features → 162/173 (93.6%)
 
 ---
 
 ## Remaining Work: 19 features (11.0%)
 
 **By Category**:
-- Backend test coverage: 2 features (CURRENT PRIORITY)
+- Backend test coverage: 2 features (BLOCKED - need isolation fix)
 - CLI integration: 8 features (manual testing)
 - Miscellaneous: 9 features (various)
 
-**Expected Timeline**: 2-3 more sessions to 100%
+**Expected Timeline**: 2-3 more sessions to 100% (if test isolation fixed quickly)
 
 ---
 
-## Test Infrastructure Ready ✅
+## Test Infrastructure Status
 
-The backend test infrastructure is now fully functional:
+### What's Working ✅
 - ✅ Automatic database migration
-- ✅ Clean test environment
+- ✅ Clean test environment setup
 - ✅ Integration tests with Fastify app.inject()
 - ✅ Real database interaction
 - ✅ Proper cleanup hooks
+- ✅ Individual test files pass perfectly
 
-**Next session can focus on writing tests**, not infrastructure!
+### What's Broken ❌
+- ❌ Multiple test files running together
+- ❌ Database state shared across test files
+- ❌ Foreign key violations from aggressive cleanup
+- ❌ Race conditions with Prisma client instances
+
+### Fix Required 🔧
+Need to implement ONE of these strategies:
+1. Separate test.db per test file (e.g., test-devices.db, test-sessions.db)
+2. Transaction-based rollback after each test
+3. Better cleanup order and timing
+4. Mock Prisma client per test suite
 
 ---
 
@@ -83,5 +101,24 @@ The backend test infrastructure is now fully functional:
 
 ---
 
-For detailed session notes, see: `SESSION-41-PROGRESS.txt`
-For previous session, see: `SESSION-40-PROGRESS.txt`
+## For Next Agent: READ THIS FIRST
+
+**DO NOT** immediately try to add more backend tests without fixing the isolation issue!
+
+**MUST DO FIRST**:
+1. Read SESSION-42-FINAL-REPORT.txt completely
+2. Understand the test isolation problem
+3. Implement ONE of the suggested fixes
+4. Verify fix works with a simple 2-file test
+5. THEN proceed with adding tests incrementally
+
+**Alternative Path**:
+If test isolation seems too complex, pivot to:
+- CLI wrapper testing (8 features, manual testing)
+- Miscellaneous features (9 features)
+- Come back to backend tests later
+
+---
+
+For detailed session notes, see: `SESSION-42-FINAL-REPORT.txt`
+For previous session, see: `SESSION-41-PROGRESS.txt`
