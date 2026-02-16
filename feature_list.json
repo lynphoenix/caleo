@@ -1235,7 +1235,7 @@
       "Step 4: Verify no horizontal scrolling",
       "Step 5: Verify all content readable"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1247,7 +1247,7 @@
       "Step 4: Verify touch targets large enough",
       "Step 5: Verify no content cutoff"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1259,7 +1259,7 @@
       "Step 4: Verify text readable without zooming",
       "Step 5: Verify all functionality accessible"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
