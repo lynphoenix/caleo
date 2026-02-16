@@ -54,23 +54,70 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         },
       });
 
+      // Emit Socket.io event for new permission
+      const io = (fastify as any).io;
+      if (io) {
+        io.emit('permission:created', {
+          permission: {
+            id: permission.id,
+            sessionId: permission.sessionId,
+            action: permission.action,
+            prompt: permission.prompt,
+            status: permission.status,
+            timeout: permission.timeout,
+            requestedAt: permission.requestedAt,
+          },
+        });
+        fastify.log.info(`Emitted permission:created for ${permission.id}`);
+      }
+
       // Start timeout timer (background task)
       if (body.timeout > 0) {
         setTimeout(async () => {
           try {
             const currentPermission = await prisma.permission.findUnique({
               where: { id: permission.id },
+              include: { session: { include: { device: true } } },
             });
 
             // Only update to timeout if still pending
             if (currentPermission && currentPermission.status === 'pending') {
-              await prisma.permission.update({
+              const updatedPermission = await prisma.permission.update({
                 where: { id: permission.id },
                 data: {
                   status: 'timeout',
                   respondedAt: new Date(),
                 },
               });
+
+              // Emit Socket.io timeout event
+              const io = (fastify as any).io;
+              if (io) {
+                const deviceId = currentPermission.session.deviceId;
+                io.to(`device:${deviceId}`).emit('permission:timeout', {
+                  permission: {
+                    id: updatedPermission.id,
+                    sessionId: updatedPermission.sessionId,
+                    action: updatedPermission.action,
+                    status: updatedPermission.status,
+                    respondedAt: updatedPermission.respondedAt,
+                  },
+                });
+
+                // Also broadcast to all connected clients
+                io.emit('permission:timeout', {
+                  permission: {
+                    id: updatedPermission.id,
+                    sessionId: updatedPermission.sessionId,
+                    action: updatedPermission.action,
+                    status: updatedPermission.status,
+                    respondedAt: updatedPermission.respondedAt,
+                  },
+                });
+
+                fastify.log.info(`Emitted permission:timeout for ${updatedPermission.id}`);
+              }
+
               fastify.log.info(`Permission ${permission.id} timed out`);
             }
           } catch (error) {

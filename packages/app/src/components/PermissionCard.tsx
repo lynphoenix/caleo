@@ -95,24 +95,28 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
       bg: 'bg-yellow-500/10',
       text: 'text-yellow-500',
       icon: '⏳',
+      label: 'Pending',
     },
     approved: {
       border: 'border-green-500',
       bg: 'bg-green-500/10',
       text: 'text-green-500',
       icon: '✅',
+      label: 'Approved',
     },
     rejected: {
       border: 'border-red-500',
       bg: 'bg-red-500/10',
       text: 'text-red-500',
       icon: '❌',
+      label: 'Rejected',
     },
     timeout: {
       border: 'border-gray-500',
       bg: 'bg-gray-500/10',
       text: 'text-gray-500',
       icon: '⏰',
+      label: 'Timed Out',
     },
   };
 
@@ -132,8 +136,8 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
             <h3 className="font-semibold text-white" data-testid="permission-action">
               {formatAction(permission.action)}
             </h3>
-            <p className={`text-sm ${style.text} capitalize font-medium`}>
-              {permission.status}
+            <p className={`text-sm ${style.text} font-medium`} data-testid="permission-status">
+              {style.label}
             </p>
           </div>
         </div>
@@ -159,11 +163,11 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
       </div>
 
       {/* Action buttons */}
-      {permission.status === 'pending' && (
+      {permission.status === 'pending' && timeRemaining > 0 && (
         <div className="flex gap-3">
           <button
             onClick={handleApprove}
-            disabled={isResponding}
+            disabled={isResponding || timeRemaining === 0}
             className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-green-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors"
             data-action="approve"
             data-testid="permission-approve-button"
@@ -172,12 +176,32 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
           </button>
           <button
             onClick={handleReject}
-            disabled={isResponding}
+            disabled={isResponding || timeRemaining === 0}
             className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors"
             data-action="reject"
             data-testid="permission-reject-button"
           >
             {isResponding ? 'Rejecting...' : '✗ Reject'}
+          </button>
+        </div>
+      )}
+
+      {/* Show disabled buttons for timeout */}
+      {permission.status === 'timeout' && (
+        <div className="flex gap-3">
+          <button
+            disabled
+            className="flex-1 bg-gray-700 cursor-not-allowed text-gray-500 font-semibold py-2 px-4 rounded-lg"
+            data-testid="permission-approve-button"
+          >
+            ✓ Approve
+          </button>
+          <button
+            disabled
+            className="flex-1 bg-gray-700 cursor-not-allowed text-gray-500 font-semibold py-2 px-4 rounded-lg"
+            data-testid="permission-reject-button"
+          >
+            ✗ Reject
           </button>
         </div>
       )}

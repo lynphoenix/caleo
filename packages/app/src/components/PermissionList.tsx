@@ -26,6 +26,30 @@ function PermissionList() {
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [isConnected, setIsConnected] = useState(false);
 
+  // Request notification permission on mount
+  useEffect(() => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }, []);
+
+  // Helper function to show browser notification
+  const showBrowserNotification = (permission: Permission) => {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const notification = new Notification('New Permission Request', {
+        body: `Action: ${permission.action}\n${permission.prompt.substring(0, 100)}...`,
+        icon: '/favicon.ico',
+        tag: permission.id,
+        requireInteraction: true,
+      });
+
+      notification.onclick = () => {
+        window.focus();
+        notification.close();
+      };
+    }
+  };
+
   useEffect(() => {
     // Fetch initial permissions (pending ones)
     const fetchPermissions = async () => {
@@ -68,6 +92,10 @@ function PermissionList() {
     // Listen for new permission requests
     const handlePermissionCreated = (data: { permission: Permission }) => {
       console.log('New permission created:', data.permission);
+
+      // Show browser notification
+      showBrowserNotification(data.permission);
+
       setPermissions((prev) => {
         // Check if permission already exists
         const exists = prev.some((p) => p.id === data.permission.id);
