@@ -121,7 +121,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
               fastify.log.info(`Permission ${permission.id} timed out`);
             }
           } catch (error) {
-            fastify.log.error('Error handling permission timeout:', String(error));
+            fastify.log.error({ error: String(error) }, 'Error handling permission timeout');
           }
         }, body.timeout);
       }
@@ -141,7 +141,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         });
       }
 
-      fastify.log.error('Error creating permission:', String(error));
+      fastify.log.error({ error: String(error) }, 'Error creating permission');
       return reply.status(500).send({
         success: false,
         error: 'Internal server error',
@@ -223,7 +223,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         });
       }
 
-      fastify.log.error('Error responding to permission:', String(error));
+      fastify.log.error({ error: String(error) }, 'Error responding to permission');
       return reply.status(500).send({
         success: false,
         error: 'Internal server error',
@@ -280,7 +280,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         });
       }
 
-      fastify.log.error('Error fetching permissions:', String(error));
+      fastify.log.error({ error: String(error) }, 'Error fetching permissions');
       return reply.status(500).send({
         success: false,
         error: 'Internal server error',
@@ -317,7 +317,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         permission,
       });
     } catch (error) {
-      fastify.log.error('Error fetching permission:', String(error));
+      fastify.log.error({ error: String(error) }, 'Error fetching permission');
       return reply.status(500).send({
         success: false,
         error: 'Internal server error',
@@ -351,7 +351,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
         message: 'Permission deleted successfully',
       });
     } catch (error) {
-      fastify.log.error('Error deleting permission:', String(error));
+      fastify.log.error({ error: String(error) }, 'Error deleting permission');
       return reply.status(500).send({
         success: false,
         error: 'Internal server error',

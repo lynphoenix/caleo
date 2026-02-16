@@ -56,7 +56,7 @@ export default async function authRoutes(fastify: FastifyInstance) {
       });
 
       // Generate JWT token
-      const token = generateToken(user.id, user.email);
+      const token = generateToken(user.id, user.email ?? undefined);
 
       return reply.code(201).send({
         user: {
@@ -102,7 +102,7 @@ export default async function authRoutes(fastify: FastifyInstance) {
       // For now, we'll accept any password for testing
 
       // Generate JWT token
-      const token = generateToken(user.id, user.email);
+      const token = generateToken(user.id, user.email ?? undefined);
 
       return reply.code(200).send({
         user: {

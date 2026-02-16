@@ -39,17 +39,20 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
     // Device authentication handler
     socket.on('device:auth', async (payload: DeviceAuthPayload, callback) => {
       try {
-        fastify.log.info('device:auth event received', {
-          payload,
-          payloadType: typeof payload,
-          payloadKeys: payload ? Object.keys(payload) : 'null',
-          authTokenValue: payload?.authToken
-        });
+        fastify.log.info(
+          {
+            payload,
+            payloadType: typeof payload,
+            payloadKeys: payload ? Object.keys(payload) : 'null',
+            authTokenValue: payload?.authToken,
+          },
+          'device:auth event received'
+        );
 
         const { authToken } = payload || {};
 
         if (!authToken) {
-          fastify.log.warn('device:auth failed: authToken missing', { payload });
+          fastify.log.warn({ payload }, 'device:auth failed: authToken missing');
           socket.emit('device:auth:error', {
             error: 'authToken is required',
           });
@@ -111,7 +114,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
         fastify.log.info(`Device authenticated: ${device.id} (${device.hostname})`);
       } catch (error) {
-        fastify.log.error('Error in device:auth handler:', error);
+        fastify.log.error({ error }, 'Error in device:auth handler');
         socket.emit('device:auth:error', {
           error: 'Authentication failed',
         });
@@ -199,7 +202,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
         fastify.log.info(`Message streamed for session ${sessionId}: ${role}`);
       } catch (error) {
-        fastify.log.error('Error in message:stream handler:', error);
+        fastify.log.error({ error }, 'Error in message:stream handler');
         socket.emit('message:error', {
           error: 'Failed to stream message',
         });
@@ -236,7 +239,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
         fastify.log.info(`Socket ${socket.id} subscribed to session ${sessionId}`);
       } catch (error) {
-        fastify.log.error('Error in session:subscribe handler:', error);
+        fastify.log.error({ error }, 'Error in session:subscribe handler');
         if (callback) callback({ success: false, error: 'Failed to subscribe' });
       }
     });
@@ -253,7 +256,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
         fastify.log.info(`Socket ${socket.id} unsubscribed from session ${sessionId}`);
       } catch (error) {
-        fastify.log.error('Error in session:unsubscribe handler:', error);
+        fastify.log.error({ error }, 'Error in session:unsubscribe handler');
         if (callback) callback({ success: false, error: 'Failed to unsubscribe' });
       }
     });
@@ -291,7 +294,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
         fastify.log.info(`Permission notification sent for ${permissionId}`);
       } catch (error) {
-        fastify.log.error('Error in permission:notify handler:', error);
+        fastify.log.error({ error }, 'Error in permission:notify handler');
         socket.emit('permission:error', {
           error: 'Failed to notify permission',
         });
@@ -416,14 +419,14 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
                 fastify.log.info(`Permission ${permission.id} timed out`);
               }
             } catch (error) {
-              fastify.log.error('Error handling permission timeout:', error);
+              fastify.log.error({ error }, 'Error handling permission timeout');
             }
           }, timeout);
         }
 
         fastify.log.info(`Permission request created: ${permission.id}`);
       } catch (error) {
-        fastify.log.error('Error in permission:request handler:', error);
+        fastify.log.error({ error }, 'Error in permission:request handler');
         socket.emit('permission:error', {
           error: 'Failed to create permission request',
         });
@@ -451,7 +454,7 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
 
           fastify.log.info(`Device ${deviceId} set to offline`);
         } catch (error) {
-          fastify.log.error('Error updating device on disconnect:', error);
+          fastify.log.error({ error }, 'Error updating device on disconnect');
         }
 
         fastify.log.info(`Device ${deviceId} disconnected`);
