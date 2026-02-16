@@ -1444,7 +1444,7 @@
       "Step 7: Verify hostname displayed correctly",
       "Step 8: Take screenshot for verification"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

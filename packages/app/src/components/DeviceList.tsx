@@ -50,10 +50,10 @@ function DeviceCard({ device, onClick }: DeviceCardProps) {
           </span>
           <div>
             <h3 className="font-semibold text-lg text-white">{device.hostname}</h3>
-            <p className="text-sm text-gray-400 capitalize">{device.platform}</p>
+            <p className="text-sm text-gray-400 capitalize" data-testid="device-platform">{device.platform}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" data-testid="device-status">
           <span className={`h-3 w-3 rounded-full ${statusColors[device.status]} animate-pulse`} />
           <span className="text-sm text-gray-300 capitalize">{device.status}</span>
         </div>
@@ -62,7 +62,7 @@ function DeviceCard({ device, onClick }: DeviceCardProps) {
       <div className="mt-3 pt-3 border-t border-gray-700">
         <div className="flex justify-between text-xs text-gray-400">
           <span>Last seen:</span>
-          <span>{new Date(device.lastSeenAt).toLocaleTimeString()}</span>
+          <span data-testid="device-last-seen">{new Date(device.lastSeenAt).toLocaleTimeString()}</span>
         </div>
         {device.type && (
           <div className="flex justify-between text-xs text-gray-400 mt-1">

@@ -120,7 +120,7 @@ test.describe('Device Registration Workflow', () => {
       registerDeviceViaAPI({
         authToken: 'token-3',
         hostname: 'Device-Gamma',
-        platform: 'win32',
+        platform: 'windows',
       }),
     ]);
 
@@ -181,7 +181,7 @@ test.describe('Device Registration Workflow', () => {
     await expect(page).toHaveURL(new RegExp(`/devices/${device.id}`));
 
     // Verify device detail page shows correct hostname
-    await expect(page.locator('h1, h2')).toContainText('Clickable-Device');
+    await expect(page.getByRole('heading', { name: 'Clickable-Device' })).toBeVisible();
 
     // Take screenshot
     await page.screenshot({
