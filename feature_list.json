@@ -1581,7 +1581,7 @@
       "Step 4: Verify test environment is 'node'",
       "Step 5: Verify test files discovered"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1617,7 +1617,7 @@
       "Step 4: Verify test environment is 'jsdom'",
       "Step 5: Verify React Testing Library available"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1642,7 +1642,7 @@
       "Step 4: Verify test files discovered",
       "Step 5: Verify browser projects configured (chromium, firefox)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1655,7 +1655,7 @@
       "Step 5: Verify tests wait for servers to be ready",
       "Step 6: Verify tests execute after servers ready"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1667,7 +1667,7 @@
       "Step 4: Check test results directory",
       "Step 5: Verify screenshot captured at failure point"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1679,7 +1679,7 @@
       "Step 4: Check test results directory",
       "Step 5: Verify video recording saved"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
