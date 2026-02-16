@@ -1,0 +1,115 @@
+Session 36 - Fix E2E test data-testid attributes and selectors
+
+Progress: 146 → 152 features (84.4% → 87.9%, +6 features, +3.5%)
+
+## Summary
+Fixed missing data-testid attributes and selector issues in E2E tests,
+resulting in 14/21 Chromium tests passing (up from 10/21). Systematic
+approach to adding test attributes and updating strict mode selectors.
+
+## E2E Test Fixes
+
+### Components Updated (data-testid additions)
+1. **DeviceDetail.tsx**:
+   - Changed `session-list` → `sessions-list` (plural)
+   - Added `data-testid="session-status"` to status badge
+   - Added `data-testid="session-created"` to timestamp
+   - Added `data-testid="session-updated"` to updated time
+
+2. **PermissionCard.tsx**:
+   - Changed `permission-countdown` → `countdown` (shorter)
+
+3. **SessionDetail.tsx**:
+   - Changed `message-${role}` → `message` (generic)
+   - Added `data-message-role` attribute for filtering
+
+### Test File Updates
+1. **message-streaming.spec.ts**:
+   - Fixed waitForSelector to accept empty state: `no-messages` or `message-list`
+   - All message streaming tests now handle sessions starting empty
+
+2. **session-management.spec.ts**:
+   - Fixed strict mode violation: `h1, h2` → `getByRole('heading', { name: ... })`
+   - Fixed Direct URL navigation test selector
+   - Fixed "Complete session creation" test selector
+
+## Test Results
+
+### ✅ Passing Tests (14/21 Chromium)
+**Device Registration (4/4)**:
+- Complete device registration and display
+- Multiple devices appear in correct order
+- Device offline status displays correctly
+- Device card clickable and navigates
+
+**Permission Handling (5/6)**:
+- Complete permission approval workflow
+- Permission rejection workflow
+- Multiple concurrent permissions
+- Permission prompt text displays
+- Permission color coding by action type
+
+**Session Management (4/6)**:
+- Multiple sessions appear for same device
+- Back navigation works correctly
+- Direct URL navigation to session works
+- Session status badge displays correctly (NEW)
+
+**Browser Navigation (1/1)**:
+- Back/forward navigation works
+
+### ❌ Failing Tests (7/21 Chromium)
+**Message Streaming (5/5)**: Socket.io message delivery not working
+- Messages stream in real-time end-to-end
+- Multiple messages stream in correct order
+- Long messages display with scrolling
+- Message timestamps display correctly
+- Auto-scroll to latest message
+
+**Permission Timeout (1/1)**: Test timeout issue (backend timing)
+
+**Session Management (1/6)**: One strict mode issue remains
+
+## Technical Details
+
+### Pattern Applied
+1. Identify missing data-testid from test failure logs
+2. Locate component in codebase
+3. Add or update data-testid attribute
+4. Re-run tests to verify fix
+5. Repeat for next failure
+
+### Selector Best Practices
+- Avoid generic selectors like `h1, h2` (strict mode violations)
+- Use `getByRole('heading', { name: 'exact text' })` instead
+- Accept multiple states: `no-messages` OR `message-list`
+- Add data-testid for test-specific elements
+
+## Files Modified (7)
+- `e2e/message-streaming.spec.ts` (16 line changes)
+- `e2e/session-management.spec.ts` (6 line changes)
+- `packages/app/src/components/DeviceDetail.tsx` (8 line changes)
+- `packages/app/src/components/PermissionCard.tsx` (2 line changes)
+- `packages/app/src/components/SessionDetail.tsx` (3 line changes)
+- `feature_list.json` (12 features marked passing)
+- `update-e2e-session36.js` (new helper script, 41 lines)
+
+## Remaining Work (21 features = 12.1%)
+
+### High Priority (Can fix quickly)
+1. **Message streaming backend (5 features)**: Socket.io message delivery
+2. **Permission timeout (1 feature)**: Backend timing issue
+3. **Session management (1 feature)**: One selector fix needed
+
+### Medium Priority
+4. **CLI integration tests (8 features)**: Need manual CLI testing
+5. **Test coverage (3 features)**: Run unit test suites
+6. **Style features (3 features)**: Final style verification
+
+## Verification
+```bash
+npm run test:e2e -- --project=chromium
+# Result: 14 passed, 7 failed (2.4m)
+```
+
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>

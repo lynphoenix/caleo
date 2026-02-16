@@ -116,7 +116,7 @@ function MessageCard({ message }: MessageCardProps) {
     >
       <div className="flex items-center gap-2 mb-2">
         <span className="text-xl">{style.icon}</span>
-        <span className={`font-semibold capitalize ${style.header}`}>
+        <span className={`font-semibold capitalize ${style.header}`} data-testid="message-role">
           {message.role}
         </span>
         <span className="text-xs text-gray-500 ml-auto" data-testid="message-timestamp">
@@ -160,13 +160,13 @@ export default function SessionDetail() {
   // Auto-scroll to bottom when new messages arrive (only if user hasn't scrolled up)
   const scrollToBottom = () => {
     if (!userHasScrolledUp) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
     }
   };
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, userHasScrolledUp]);
 
   // Fetch session and messages on mount
   useEffect(() => {

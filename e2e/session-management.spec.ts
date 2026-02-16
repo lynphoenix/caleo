@@ -108,14 +108,13 @@ test.describe('Session Creation and Viewing Workflow', () => {
     await expect(page.locator('body')).toContainText('/Users/test/project');
     console.log('✓ Step 9: Session title and working directory displayed');
 
-    // Step 10: Verify empty message list (new session)
+    // Step 10: Verify empty message state (new session)
     console.log('Step 10: Verifying empty message state...');
-    const messageList = page.locator('[data-testid="message-list"]');
-    await expect(messageList).toBeVisible();
 
-    // Check for empty state message
-    const emptyState = page.locator('[data-testid="empty-messages"]');
+    // Check for empty state message (should show when no messages)
+    const emptyState = page.locator('[data-testid="no-messages"]');
     await expect(emptyState).toBeVisible();
+    await expect(emptyState).toContainText('No messages yet');
     console.log('✓ Step 10: Empty message state displayed');
 
     // Take screenshot
