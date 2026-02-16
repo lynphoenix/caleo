@@ -361,4 +361,93 @@ test.describe('Real-time Message Streaming', () => {
 
     socket.disconnect();
   });
+
+  test('Browser refresh preserves state and Socket.io reconnects', async ({ page }) => {
+    // Step 1: Create session with multiple messages
+    console.log('Step 1: Creating session with messages...');
+    const authToken = 'refresh-token-' + Date.now();
+    const device = await registerDevice(authToken, 'Refresh-Test-Device');
+    const session = await createSession(authToken, device.id, 'Refresh Test Session');
+
+    // Add some initial messages via API so they're persisted
+    await addMessage(authToken, session.id, 'user', 'Initial message 1');
+    await addMessage(authToken, session.id, 'assistant', 'Initial response 1');
+    await addMessage(authToken, session.id, 'user', 'Initial message 2');
+    console.log('✓ Step 1: Session created with 3 messages');
+
+    // Step 2: Open session detail page and note message count
+    console.log('Step 2: Opening session detail page...');
+    await page.goto(`/sessions/${session.id}`);
+    await page.waitForLoadState('networkidle');
+
+    // Wait for messages to load
+    await page.waitForSelector('[data-testid="message"]', { timeout: 5000 });
+    const initialMessages = await page.locator('[data-testid="message"]').all();
+    const initialMessageCount = initialMessages.length;
+    console.log(`✓ Step 2: Page loaded with ${initialMessageCount} messages`);
+
+    expect(initialMessageCount).toBeGreaterThanOrEqual(3);
+
+    // Get scroll position
+    const messageList = page.locator('[data-testid="message-list"]');
+    const initialScrollTop = await messageList.evaluate((el) => el.scrollTop);
+    console.log(`   Initial scroll position: ${initialScrollTop}px`);
+
+    // Step 3: Refresh browser
+    console.log('Step 3: Refreshing browser...');
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    console.log('✓ Step 3: Browser refreshed');
+
+    // Step 4: Verify page reloads successfully
+    console.log('Step 4: Verifying page reloaded...');
+    await expect(page.locator('[data-testid="message-list"]')).toBeVisible({ timeout: 5000 });
+    console.log('✓ Step 4: Page reloaded successfully');
+
+    // Step 5: Verify all messages still visible
+    console.log('Step 5: Verifying messages persisted...');
+    await page.waitForSelector('[data-testid="message"]', { timeout: 5000 });
+
+    const messagesAfterRefresh = await page.locator('[data-testid="message"]').all();
+    expect(messagesAfterRefresh.length).toBe(initialMessageCount);
+
+    // Verify specific message content
+    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 1' })).toBeVisible();
+    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial response 1' })).toBeVisible();
+    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 2' })).toBeVisible();
+    console.log(`✓ Step 5: All ${initialMessageCount} messages still visible`);
+
+    // Step 6: Verify Socket.io reconnects automatically and new messages stream
+    console.log('Step 6: Verifying Socket.io reconnected...');
+
+    // Connect a socket client and send a new message
+    const socket = await createSocketClient(authToken);
+    const newMessageContent = 'New message after refresh at ' + Date.now();
+
+    socket.emit('message:stream', {
+      sessionId: session.id,
+      role: 'user',
+      content: newMessageContent,
+      timestamp: new Date().toISOString(),
+    });
+
+    // Wait for new message to appear (proves Socket.io reconnected)
+    const newMessage = page.locator('[data-testid="message"]').filter({ hasText: newMessageContent });
+    await expect(newMessage).toBeVisible({ timeout: 2000 });
+
+    console.log('✓ Step 6: Socket.io reconnected and new message streamed');
+
+    // Verify total message count increased
+    const finalMessages = await page.locator('[data-testid="message"]').all();
+    expect(finalMessages.length).toBe(initialMessageCount + 1);
+
+    // Take screenshot
+    await page.screenshot({
+      path: 'verification/e2e-browser-refresh.png',
+      fullPage: true,
+    });
+
+    console.log('✅ Browser refresh test complete');
+    socket.disconnect();
+  });
 });

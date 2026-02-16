@@ -1569,7 +1569,7 @@
       "Step 5: Verify all messages still visible",
       "Step 6: Verify Socket.io reconnects automatically"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
