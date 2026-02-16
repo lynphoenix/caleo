@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql" // Can be changed to "sqlite" for development
+  provider = "sqlite" // Using SQLite for development
   url      = env("DATABASE_URL")
 }
 
@@ -66,7 +66,7 @@ model Message {
   id        String   @id @default(uuid())
   sessionId String
   role      String // 'user', 'assistant', 'system'
-  content   String   @db.Text
+  content   String
   timestamp DateTime @default(now())
   createdAt DateTime @default(now())
 
@@ -81,7 +81,7 @@ model Permission {
   id          String    @id @default(uuid())
   sessionId   String
   action      String // 'git_commit', 'file_write', 'shell_command', etc.
-  prompt      String    @db.Text
+  prompt      String
   status      String    @default("pending") // 'pending', 'approved', 'rejected', 'timeout'
   approved    Boolean?
   timeout     Int       @default(30000) // Timeout in milliseconds

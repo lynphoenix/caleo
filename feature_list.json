@@ -58,7 +58,7 @@
       "Step 3: Verify connection health check passes",
       "Step 4: Run migration status check"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -69,7 +69,7 @@
       "Step 3: Run database migrations",
       "Step 4: Verify all tables created correctly"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
