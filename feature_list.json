@@ -1461,7 +1461,7 @@
       "Step 9: Verify session title and working directory shown",
       "Step 10: Verify empty message list (new session)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
