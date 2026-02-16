@@ -22,7 +22,7 @@ export function generateToken(userId: string, email?: string): string {
 
   return jwt.sign(payload, config.JWT_SECRET, {
     expiresIn: config.JWT_EXPIRES_IN,
-  });
+  } as jwt.SignOptions);
 }
 
 /**
