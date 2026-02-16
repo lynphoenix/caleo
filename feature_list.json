@@ -275,7 +275,7 @@
       "Step 4: Verify only device A sessions returned",
       "Step 5: Verify device B sessions not included"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -287,7 +287,7 @@
       "Step 4: Verify session.status is 'paused'",
       "Step 5: Query database, verify status persisted"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -299,7 +299,7 @@
       "Step 4: Verify session.status is 'stopped'",
       "Step 5: Verify session.endedAt timestamp set"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -311,7 +311,7 @@
       "Step 4: Verify title and workingDirectory correct",
       "Step 5: Verify timestamps present"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -321,7 +321,7 @@
       "Step 2: Verify response status is 404",
       "Step 3: Verify error message indicates session not found"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
