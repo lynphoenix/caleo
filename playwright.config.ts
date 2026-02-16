@@ -4,12 +4,9 @@ export default defineConfig({
   testDir: './e2e',
   timeout: 30000,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1, // Run tests sequentially to avoid Socket.io race conditions
 
-  reporter: [
-    ['html'],
-    ['list'],
-  ],
+  reporter: [['html'], ['list']],
 
   use: {
     baseURL: 'http://localhost:8085',
