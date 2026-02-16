@@ -6,6 +6,7 @@ import deviceRoutes from './routes/devices';
 import sessionRoutes from './routes/sessions';
 import { messagesRoutes } from './routes/messages';
 import { permissionRoutes } from './routes/permissions';
+import { initializeSocketHandlers } from './socket/handlers';
 
 async function start() {
   const fastify = Fastify({
@@ -67,13 +68,8 @@ async function start() {
       },
     });
 
-    io.on('connection', (socket) => {
-      fastify.log.info(`Socket.io client connected: ${socket.id}`);
-
-      socket.on('disconnect', () => {
-        fastify.log.info(`Socket.io client disconnected: ${socket.id}`);
-      });
-    });
+    // Initialize socket handlers
+    initializeSocketHandlers(io, fastify);
 
     fastify.log.info(`🔌 Socket.io server initialized`);
   } catch (err) {

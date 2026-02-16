@@ -512,7 +512,7 @@
       "Step 4: Verify 'connect' event fires",
       "Step 5: Verify connection.id assigned"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -524,7 +524,7 @@
       "Step 4: Verify event received with deviceId",
       "Step 5: Verify device.status is 'online'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -536,7 +536,7 @@
       "Step 4: Verify error event received",
       "Step 5: Verify error message indicates invalid token"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -549,7 +549,7 @@
       "Step 5: Verify message content correct",
       "Step 6: Verify message persisted to database"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -561,7 +561,7 @@
       "Step 4: Verify all 3 clients receive message",
       "Step 5: Verify message content identical for all"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
