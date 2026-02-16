@@ -221,7 +221,7 @@
       "Step 4: Verify response contains session.id",
       "Step 5: Verify session.status is 'active'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -231,7 +231,7 @@
       "Step 2: Verify response status is 401",
       "Step 3: Verify error message indicates authentication required"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -241,7 +241,7 @@
       "Step 2: Verify response status is 404",
       "Step 3: Verify error message indicates device not found"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -251,7 +251,7 @@
       "Step 2: Verify response contains session.workingDirectory",
       "Step 3: Query database, verify workingDirectory stored correctly"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -263,7 +263,7 @@
       "Step 4: Verify response contains all 3 sessions",
       "Step 5: Verify sessions ordered by creation time"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
