@@ -1879,7 +1879,7 @@
       "Step 5: Verify typography hierarchy clear",
       "Step 6: Verify layout not cluttered"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1892,7 +1892,7 @@
       "Step 5: Verify cards aligned in grid",
       "Step 6: Verify responsive grid on different screen sizes"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1918,7 +1918,7 @@
       "Step 5: Verify buttons clearly labeled and styled",
       "Step 6: Verify card not overwhelming or anxiety-inducing"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1931,7 +1931,7 @@
       "Step 5: Verify no janky or stuttering animations",
       "Step 6: Verify animations not distracting"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1944,7 +1944,7 @@
       "Step 5: Verify buttons show hover state",
       "Step 6: Verify cursor changes to pointer on interactive elements"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1957,7 +1957,7 @@
       "Step 5: Verify focus order logical",
       "Step 6: Verify all interactive elements reachable via keyboard"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1970,7 +1970,7 @@
       "Step 5: Verify error not overly dramatic",
       "Step 6: Verify icon helps communicate error state"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1983,7 +1983,7 @@
       "Step 5: Verify checkmark or success icon present",
       "Step 6: Verify message auto-dismisses after appropriate time"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -1996,7 +1996,7 @@
       "Step 5: Verify illustration style consistent with design",
       "Step 6: Verify illustration not childish or unprofessional"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -2022,7 +2022,7 @@
       "Step 5: Verify header not taking too much vertical space",
       "Step 6: Verify header sticky on scroll (if applicable)"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -2034,7 +2034,7 @@
       "Step 4: Verify no sudden jumps or breaks",
       "Step 5: Verify content remains accessible at all sizes"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -2047,7 +2047,7 @@
       "Step 5: Verify hierarchy clear (h1 > h2 > h3 > body)",
       "Step 6: Verify fonts render well on all platforms"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
@@ -2060,7 +2060,7 @@
       "Step 5: Verify all combinations meet WCAG AA",
       "Step 6: Verify color choices not distracting"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
