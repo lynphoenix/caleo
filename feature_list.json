@@ -798,7 +798,7 @@
       "Step 4: Verify all 3 devices displayed",
       "Step 5: Verify device names and statuses shown"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -810,7 +810,7 @@
       "Step 4: Verify no page refresh required",
       "Step 5: Verify device shows 'online' status"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

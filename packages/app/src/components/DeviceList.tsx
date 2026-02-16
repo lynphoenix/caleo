@@ -1,0 +1,202 @@
+import { useState, useEffect } from 'react';
+import apiService from '../services/api';
+import socketService from '../services/socket';
+import type { Device } from '../types';
+
+interface DeviceCardProps {
+  device: Device;
+  onClick?: (device: Device) => void;
+}
+
+function DeviceCard({ device, onClick }: DeviceCardProps) {
+  const statusColors = {
+    online: 'bg-green-500',
+    offline: 'bg-gray-500',
+    idle: 'bg-yellow-500',
+  };
+
+  const platformIcons: Record<string, string> = {
+    macos: '🍎',
+    linux: '🐧',
+    windows: '🪟',
+    darwin: '🍎',
+  };
+
+  const typeIcons: Record<string, string> = {
+    desktop: '🖥️',
+    laptop: '💻',
+    server: '🖧',
+  };
+
+  return (
+    <div
+      className="bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-colors cursor-pointer border border-gray-700 hover:border-gray-600"
+      onClick={() => onClick?.(device)}
+      data-device-id={device.id}
+    >
+      <div className="flex items-start justify-between mb-2">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl">
+            {typeIcons[device.type || ''] || platformIcons[device.platform.toLowerCase()] || '💻'}
+          </span>
+          <div>
+            <h3 className="font-semibold text-lg text-white">{device.hostname}</h3>
+            <p className="text-sm text-gray-400 capitalize">{device.platform}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className={`h-3 w-3 rounded-full ${statusColors[device.status]} animate-pulse`} />
+          <span className="text-sm text-gray-300 capitalize">{device.status}</span>
+        </div>
+      </div>
+
+      <div className="mt-3 pt-3 border-t border-gray-700">
+        <div className="flex justify-between text-xs text-gray-400">
+          <span>Last seen:</span>
+          <span>{new Date(device.lastSeenAt).toLocaleTimeString()}</span>
+        </div>
+        {device.type && (
+          <div className="flex justify-between text-xs text-gray-400 mt-1">
+            <span>Type:</span>
+            <span className="capitalize">{device.type}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function DeviceList() {
+  const [devices, setDevices] = useState<Device[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedDevice, setSelectedDevice] = useState<Device | null>(null);
+
+  // Fetch devices on mount
+  useEffect(() => {
+    loadDevices();
+  }, []);
+
+  // Set up Socket.io for real-time updates
+  useEffect(() => {
+    // Connect to Socket.io
+    socketService.connect();
+
+    // Listen for new device registrations
+    const handleDeviceRegistered = ({ device }: { device: Device }) => {
+      console.log('New device registered:', device);
+      setDevices((prev) => {
+        // Check if device already exists
+        if (prev.some((d) => d.id === device.id)) {
+          return prev.map((d) => (d.id === device.id ? device : d));
+        }
+        return [...prev, device];
+      });
+    };
+
+    // Listen for device status changes
+    const handleDeviceStatus = ({ device }: { device: Device }) => {
+      console.log('Device status changed:', device);
+      setDevices((prev) =>
+        prev.map((d) => (d.id === device.id ? { ...d, ...device } : d))
+      );
+    };
+
+    socketService.onDeviceRegistered(handleDeviceRegistered);
+    socketService.onDeviceStatusChanged(handleDeviceStatus);
+
+    // Cleanup on unmount
+    return () => {
+      socketService.off('device:registered', handleDeviceRegistered);
+      socketService.off('device:status', handleDeviceStatus);
+    };
+  }, []);
+
+  const loadDevices = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await apiService.getDevices();
+      setDevices(response.devices);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load devices');
+      console.error('Error loading devices:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDeviceClick = (device: Device) => {
+    setSelectedDevice(device);
+    // In a real app, this would navigate to device detail page
+    console.log('Selected device:', device);
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-gray-800 rounded-lg p-8 text-center">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+        <p className="mt-4 text-gray-400">Loading devices...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="bg-red-900/50 border border-red-500 rounded-lg p-6">
+        <p className="text-red-200">❌ {error}</p>
+        <button
+          onClick={loadDevices}
+          className="mt-4 px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors"
+        >
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  if (devices.length === 0) {
+    return (
+      <div className="bg-gray-800 rounded-lg p-8 text-center">
+        <p className="text-gray-400 text-lg mb-4">No devices registered yet</p>
+        <p className="text-sm text-gray-500">
+          Install the CLI wrapper and register your first device to get started
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h2 className="text-2xl font-bold text-white">Devices</h2>
+          <p className="text-gray-400 mt-1">
+            {devices.length} {devices.length === 1 ? 'device' : 'devices'} registered
+          </p>
+        </div>
+        <button
+          onClick={loadDevices}
+          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm"
+        >
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="device-list">
+        {devices.map((device) => (
+          <DeviceCard key={device.id} device={device} onClick={handleDeviceClick} />
+        ))}
+      </div>
+
+      {selectedDevice && (
+        <div className="mt-6 bg-gray-800 rounded-lg p-6 border border-gray-700">
+          <h3 className="text-xl font-semibold mb-4">Selected Device</h3>
+          <pre className="bg-gray-900 p-4 rounded text-sm overflow-x-auto">
+            {JSON.stringify(selectedDevice, null, 2)}
+          </pre>
+        </div>
+      )}
+    </div>
+  );
+}

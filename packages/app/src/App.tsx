@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import config from './config';
+import DeviceList from './components/DeviceList';
 
 function App() {
   const [apiHealth, setApiHealth] = useState<{ status: string; timestamp: string } | null>(null);
@@ -56,6 +57,11 @@ function App() {
                 <p className="text-blue-200">⏳ Checking backend connection...</p>
               </div>
             )}
+          </div>
+
+          {/* Device List Section */}
+          <div className="mb-8">
+            <DeviceList />
           </div>
 
           <div className="bg-gray-800 rounded-lg p-6 shadow-lg">
