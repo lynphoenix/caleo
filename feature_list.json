@@ -1829,7 +1829,7 @@
       "Step 4: Run TypeScript compiler in each package",
       "Step 5: Verify no type errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1854,7 +1854,7 @@
       "Step 4: Run npm run format:write",
       "Step 5: Verify files formatted consistently"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
