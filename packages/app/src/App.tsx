@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import config from './config';
 import DeviceList from './components/DeviceList';
 import DeviceDetail from './components/DeviceDetail';
+import SessionDetail from './components/SessionDetail';
 import type { Device } from './types';
 
 function HomePage() {
@@ -112,6 +113,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/devices/:deviceId" element={<DeviceDetail />} />
+            <Route path="/sessions/:sessionId" element={<SessionDetail />} />
           </Routes>
         </div>
       </div>

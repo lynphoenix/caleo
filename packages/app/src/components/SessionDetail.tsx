@@ -1,0 +1,308 @@
+import { useState, useEffect, useRef } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import apiService from '../services/api';
+import socketService from '../services/socket';
+import type { Session, Message } from '../types';
+
+interface MessageCardProps {
+  message: Message;
+}
+
+function MessageCard({ message }: MessageCardProps) {
+  const roleStyles = {
+    user: {
+      container: 'bg-blue-900/30 border-blue-500/30',
+      header: 'text-blue-400',
+      icon: '👤',
+    },
+    assistant: {
+      container: 'bg-purple-900/30 border-purple-500/30',
+      header: 'text-purple-400',
+      icon: '🤖',
+    },
+    system: {
+      container: 'bg-gray-700/50 border-gray-500/30',
+      header: 'text-gray-400',
+      icon: '⚙️',
+    },
+  };
+
+  const style = roleStyles[message.role];
+
+  return (
+    <div
+      className={`rounded-lg p-4 border ${style.container}`}
+      data-testid={`message-${message.role}`}
+      data-message-id={message.id}
+    >
+      <div className="flex items-center gap-2 mb-2">
+        <span className="text-xl">{style.icon}</span>
+        <span className={`font-semibold capitalize ${style.header}`}>
+          {message.role}
+        </span>
+        <span className="text-xs text-gray-500 ml-auto">
+          {new Date(message.timestamp).toLocaleTimeString()}
+        </span>
+      </div>
+      <div className="text-gray-200 whitespace-pre-wrap break-words">
+        {message.content}
+      </div>
+    </div>
+  );
+}
+
+export default function SessionDetail() {
+  const { sessionId } = useParams<{ sessionId: string }>();
+  const navigate = useNavigate();
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const [session, setSession] = useState<Session | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Auto-scroll to bottom when new messages arrive
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  // Fetch session and messages on mount
+  useEffect(() => {
+    if (sessionId) {
+      loadSessionAndMessages();
+    }
+  }, [sessionId]);
+
+  // Set up Socket.io for real-time message updates
+  useEffect(() => {
+    if (!sessionId) return;
+
+    // Connect to Socket.io
+    socketService.connect();
+
+    // Listen for new messages
+    const handleMessageReceived = ({ message }: { message: Message }) => {
+      console.log('New message received:', message);
+      if (message.sessionId === sessionId) {
+        setMessages((prev) => {
+          // Check if message already exists (avoid duplicates)
+          if (prev.some((m) => m.id === message.id)) {
+            return prev;
+          }
+          return [...prev, message];
+        });
+      }
+    };
+
+    // Listen for message streaming chunks (if backend supports it)
+    const handleMessageStream = ({ sessionId: streamSessionId, chunk }: { sessionId: string; chunk: string }) => {
+      if (streamSessionId === sessionId) {
+        console.log('Message stream chunk:', chunk);
+        // For now, we'll just log it. In a full implementation,
+        // we'd append to a partial message being built up
+      }
+    };
+
+    // Listen for session status changes
+    const handleSessionStatus = ({ session: updatedSession }: { session: Session }) => {
+      if (updatedSession.id === sessionId) {
+        setSession((prev) => prev ? { ...prev, ...updatedSession } : updatedSession);
+      }
+    };
+
+    socketService.onMessageReceived(handleMessageReceived);
+    socketService.onMessageStream(handleMessageStream);
+    socketService.onSessionStatusChanged(handleSessionStatus);
+
+    // Cleanup on unmount
+    return () => {
+      socketService.off('message:received', handleMessageReceived);
+      socketService.off('message:stream', handleMessageStream);
+      socketService.off('session:status', handleSessionStatus);
+    };
+  }, [sessionId]);
+
+  const loadSessionAndMessages = async () => {
+    if (!sessionId) return;
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Load session details
+      const sessionResponse = await apiService.getSession(sessionId);
+      setSession(sessionResponse.session);
+
+      // Load messages for this session
+      const messagesResponse = await apiService.getMessages(sessionId, {
+        limit: 100,
+        offset: 0,
+      });
+
+      // Sort messages by timestamp (oldest first)
+      const sortedMessages = messagesResponse.messages.sort(
+        (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+      );
+
+      setMessages(sortedMessages);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load session details');
+      console.error('Error loading session and messages:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleBackClick = () => {
+    if (session) {
+      navigate(`/devices/${session.deviceId}`);
+    } else {
+      navigate('/');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-gray-800 rounded-lg p-8 text-center">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+        <p className="mt-4 text-gray-400">Loading session...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="bg-red-900/50 border border-red-500 rounded-lg p-6">
+        <p className="text-red-200">❌ {error}</p>
+        <div className="mt-4 space-x-3">
+          <button
+            onClick={loadSessionAndMessages}
+            className="px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors"
+          >
+            Retry
+          </button>
+          <button
+            onClick={handleBackClick}
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+          >
+            Back
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <div className="bg-gray-800 rounded-lg p-8 text-center">
+        <p className="text-gray-400 text-lg">Session not found</p>
+        <button
+          onClick={handleBackClick}
+          className="mt-4 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+        >
+          Back
+        </button>
+      </div>
+    );
+  }
+
+  const statusColors = {
+    active: 'bg-green-500',
+    paused: 'bg-yellow-500',
+    stopped: 'bg-gray-500',
+  };
+
+  const statusLabels = {
+    active: 'Active',
+    paused: 'Paused',
+    stopped: 'Stopped',
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Session Header */}
+      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <button
+          onClick={handleBackClick}
+          className="text-gray-400 hover:text-white mb-3 inline-flex items-center gap-2 transition-colors"
+        >
+          ← Back to Sessions
+        </button>
+
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <h1 className="text-3xl font-bold text-white mb-2">
+              {session.title || 'Untitled Session'}
+            </h1>
+            <p className="text-gray-400 font-mono text-sm">
+              📁 {session.workingDirectory}
+            </p>
+          </div>
+          <div className="ml-4">
+            <span
+              className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${
+                statusColors[session.status] || 'bg-gray-500'
+              }`}
+            >
+              {statusLabels[session.status] || session.status}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <span className="text-gray-500">Started:</span>
+            <span className="ml-2">{new Date(session.createdAt).toLocaleString()}</span>
+          </div>
+          <div>
+            <span className="text-gray-500">Last Updated:</span>
+            <span className="ml-2">{new Date(session.updatedAt).toLocaleString()}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Messages Section */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <h2 className="text-2xl font-bold text-white">Messages</h2>
+            <p className="text-gray-400 mt-1">
+              {messages.length} {messages.length === 1 ? 'message' : 'messages'}
+            </p>
+          </div>
+          <button
+            onClick={loadSessionAndMessages}
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm"
+          >
+            🔄 Refresh
+          </button>
+        </div>
+
+        {messages.length === 0 ? (
+          <div className="bg-gray-800 rounded-lg p-8 text-center" data-testid="no-messages">
+            <p className="text-gray-400 text-lg mb-2">No messages yet</p>
+            <p className="text-sm text-gray-500">
+              Messages will appear here as Claude Code runs
+            </p>
+          </div>
+        ) : (
+          <div
+            className="bg-gray-800 rounded-lg p-6 border border-gray-700 max-h-[600px] overflow-y-auto"
+            data-testid="message-list"
+          >
+            <div className="space-y-4">
+              {messages.map((message) => (
+                <MessageCard key={message.id} message={message} />
+              ))}
+              <div ref={messagesEndRef} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

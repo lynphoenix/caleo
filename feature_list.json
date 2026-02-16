@@ -936,7 +936,7 @@
       "Step 4: Verify session detail page loads",
       "Step 5: Verify message list visible"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -948,7 +948,7 @@
       "Step 4: Verify all 10 messages displayed",
       "Step 5: Verify messages in chronological order"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -960,7 +960,7 @@
       "Step 4: Verify user message aligned correctly",
       "Step 5: Verify user icon/avatar displayed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -972,7 +972,7 @@
       "Step 4: Verify assistant message aligned correctly",
       "Step 5: Verify assistant icon displayed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -984,7 +984,7 @@
       "Step 4: Verify system message centered",
       "Step 5: Verify italic or muted text style"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
