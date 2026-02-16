@@ -1,6 +1,8 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { z } from 'zod';
 import { PrismaClient } from '@prisma/client';
+import { authenticateJWT } from '../auth/middleware';
+import { authorizeSessionOwnership } from '../auth/authorization';
 
 const prisma = new PrismaClient();
 
@@ -152,8 +154,11 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
     }
   });
 
-  // GET /api/sessions/:id - Get session details
-  fastify.get('/api/sessions/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  // GET /api/sessions/:id - Get session details (requires authentication and ownership)
+  fastify.get(
+    '/api/sessions/:id',
+    { preHandler: [authenticateJWT, authorizeSessionOwnership] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 
@@ -196,8 +201,11 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
     }
   });
 
-  // PATCH /api/sessions/:id - Update session
-  fastify.patch('/api/sessions/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  // PATCH /api/sessions/:id - Update session (requires authentication and ownership)
+  fastify.patch(
+    '/api/sessions/:id',
+    { preHandler: [authenticateJWT, authorizeSessionOwnership] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
       const body = updateSessionSchema.parse(request.body);
@@ -272,8 +280,11 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
     }
   });
 
-  // DELETE /api/sessions/:id - Delete session
-  fastify.delete('/api/sessions/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  // DELETE /api/sessions/:id - Delete session (requires authentication and ownership)
+  fastify.delete(
+    '/api/sessions/:id',
+    { preHandler: [authenticateJWT, authorizeSessionOwnership] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 

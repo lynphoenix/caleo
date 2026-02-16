@@ -1,6 +1,8 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { PrismaClient } from '@prisma/client';
 import { z } from 'zod';
+import { authenticateJWT } from '../auth/middleware';
+import { authorizeDeviceOwnership, authorizeDeviceList } from '../auth/authorization';
 
 const prisma = new PrismaClient();
 
@@ -168,8 +170,11 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
   });
 
   // GET /api/devices/:id
-  // Get a specific device by ID
-  fastify.get('/api/devices/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  // Get a specific device by ID (requires authentication and ownership)
+  fastify.get(
+    '/api/devices/:id',
+    { preHandler: [authenticateJWT, authorizeDeviceOwnership] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 
@@ -209,8 +214,11 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
   });
 
   // PATCH /api/devices/:id
-  // Update device status
-  fastify.patch('/api/devices/:id', async (request: FastifyRequest, reply: FastifyReply) => {
+  // Update device status (requires authentication and ownership)
+  fastify.patch(
+    '/api/devices/:id',
+    { preHandler: [authenticateJWT, authorizeDeviceOwnership] },
+    async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
       const { status } = request.body as { status?: string };

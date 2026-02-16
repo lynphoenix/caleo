@@ -692,7 +692,7 @@
       "Step 4: Verify request returns 403",
       "Step 5: Verify error indicates insufficient permissions"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -703,7 +703,7 @@
       "Step 3: Verify request returns 403",
       "Step 4: Verify session data not exposed"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
