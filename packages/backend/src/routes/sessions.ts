@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { PrismaClient } from '@prisma/client';
 import { authenticateJWT } from '../auth/middleware';
 import { authorizeSessionOwnership } from '../auth/authorization';
+import cacheService from '../services/cache';
 
 const prisma = new PrismaClient();
 
@@ -164,6 +165,19 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
 
       fastify.log.info(`Getting session: ${id}`);
 
+      // Try cache first
+      const cachedSession = await cacheService.getSession(id);
+      if (cachedSession) {
+        fastify.log.info(`Cache hit for session: ${id}`);
+        return reply.code(200).send({
+          success: true,
+          session: cachedSession,
+          cached: true
+        });
+      }
+
+      // Cache miss - fetch from database
+      fastify.log.info(`Cache miss for session: ${id}`);
       const session = await prisma.session.findUnique({
         where: { id },
         include: {
@@ -185,6 +199,9 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
           message: `Session with id ${id} does not exist`
         });
       }
+
+      // Cache the result
+      await cacheService.setSession(id, session);
 
       return reply.code(200).send({
         success: true,
@@ -250,6 +267,9 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
         where: { id },
         data: updateData
       });
+
+      // Invalidate cache
+      await cacheService.invalidateSession(id);
 
       fastify.log.info(`Session updated: ${id}`);
 

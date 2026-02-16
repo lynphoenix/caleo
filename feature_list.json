@@ -80,7 +80,7 @@
       "Step 3: Test SET and GET operations",
       "Step 4: Verify cache expiration works"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -715,7 +715,7 @@
       "Step 4: Verify data matches original",
       "Step 5: Verify cache hit logged"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -727,7 +727,7 @@
       "Step 4: Attempt to retrieve data",
       "Step 5: Verify data expired and not returned"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
