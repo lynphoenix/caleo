@@ -119,11 +119,11 @@ function MessageCard({ message }: MessageCardProps) {
         <span className={`font-semibold capitalize ${style.header}`} data-testid="message-role">
           {message.role}
         </span>
-        <span className="text-xs text-gray-500 ml-auto" data-testid="message-timestamp">
+        <span className="text-xs text-gray-400 ml-auto" data-testid="message-timestamp">
           {formatTimestamp(message.timestamp)}
         </span>
       </div>
-      <div className="text-gray-200 whitespace-pre-wrap break-words">
+      <div className="text-white whitespace-pre-wrap break-words">
         {renderContent(message.content)}
       </div>
     </div>
@@ -423,9 +423,9 @@ export default function SessionDetail() {
                     <span className="font-semibold capitalize text-purple-400">
                       Assistant
                     </span>
-                    <span className="text-xs text-gray-500 ml-auto">streaming...</span>
+                    <span className="text-xs text-gray-400 ml-auto">streaming...</span>
                   </div>
-                  <div className="text-gray-200 whitespace-pre-wrap break-words">
+                  <div className="text-white whitespace-pre-wrap break-words">
                     {streamingMessage}
                   </div>
                 </div>
