@@ -1478,7 +1478,7 @@
       "Step 9: Verify message order correct",
       "Step 10: Refresh page and verify messages persisted"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1495,7 +1495,7 @@
       "Step 9: Query backend API, verify permission.approved=true",
       "Step 10: Verify card disappears after 2 seconds"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1510,7 +1510,7 @@
       "Step 7: Verify buttons disabled",
       "Step 8: Query backend, verify status='timeout'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1526,7 +1526,7 @@
       "Step 8: Verify each tab shows only its session's messages",
       "Step 9: Verify no message cross-contamination"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1541,7 +1541,7 @@
       "Step 7: Click Ubuntu device, verify its sessions shown",
       "Step 8: Verify session isolation between devices"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1556,7 +1556,7 @@
       "Step 7: Verify session data reloads",
       "Step 8: Verify real-time updates resume"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

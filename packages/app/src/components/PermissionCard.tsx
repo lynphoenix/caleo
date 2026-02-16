@@ -146,7 +146,7 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
             <p className="text-xs text-gray-400">Time remaining</p>
             <p
               className={`text-lg font-mono font-bold ${timeRemaining < 10000 ? 'text-red-500' : 'text-yellow-500'}`}
-              data-testid="permission-countdown"
+              data-testid="countdown"
             >
               {formatTimeRemaining(timeRemaining)}
             </p>

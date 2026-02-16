@@ -101,11 +101,11 @@ test.describe('Real-time Message Streaming', () => {
     await page.waitForLoadState('networkidle');
     console.log('✓ Step 2: Session detail page loaded');
 
-    // Step 3: Verify page loaded and message list visible
+    // Step 3: Verify page loaded and message list or empty state visible
     console.log('Step 3: Verifying message list...');
-    const messageList = page.locator('[data-testid="message-list"]');
-    await expect(messageList).toBeVisible({ timeout: 5000 });
-    console.log('✓ Step 3: Message list visible');
+    // Session starts empty, so wait for either no-messages or message-list
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]', { timeout: 5000 });
+    console.log('✓ Step 3: Message container visible');
 
     // Connect Socket.io client for sending messages
     const socket = await createSocketClient(authToken);
@@ -203,7 +203,7 @@ test.describe('Real-time Message Streaming', () => {
     const session = await createSession(authToken, device.id, 'Multi-Message Session');
 
     await page.goto(`/sessions/${session.id}`);
-    await page.waitForSelector('[data-testid="message-list"]');
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]');
 
     const socket = await createSocketClient(authToken);
 
@@ -254,7 +254,7 @@ test.describe('Real-time Message Streaming', () => {
     const session = await createSession(authToken, device.id, 'Long Message Session');
 
     await page.goto(`/sessions/${session.id}`);
-    await page.waitForSelector('[data-testid="message-list"]');
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]');
 
     const socket = await createSocketClient(authToken);
 
@@ -287,7 +287,7 @@ test.describe('Real-time Message Streaming', () => {
     const session = await createSession(authToken, device.id, 'Timestamp Session');
 
     await page.goto(`/sessions/${session.id}`);
-    await page.waitForSelector('[data-testid="message-list"]');
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]');
 
     const socket = await createSocketClient(authToken);
 
@@ -321,7 +321,7 @@ test.describe('Real-time Message Streaming', () => {
     const session = await createSession(authToken, device.id, 'Autoscroll Session');
 
     await page.goto(`/sessions/${session.id}`);
-    await page.waitForSelector('[data-testid="message-list"]');
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]');
 
     const socket = await createSocketClient(authToken);
 

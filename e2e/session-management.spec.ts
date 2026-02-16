@@ -104,7 +104,7 @@ test.describe('Session Creation and Viewing Workflow', () => {
 
     // Step 9: Verify session title and working directory shown
     console.log('Step 9: Verifying session details...');
-    await expect(page.locator('h1, h2')).toContainText('Test Session 1');
+    await expect(page.getByRole('heading', { name: 'Test Session 1' })).toBeVisible();
     await expect(page.locator('body')).toContainText('/Users/test/project');
     console.log('✓ Step 9: Session title and working directory displayed');
 
@@ -224,7 +224,7 @@ test.describe('Session Creation and Viewing Workflow', () => {
     await page.waitForLoadState('networkidle');
 
     // Verify page loads correctly
-    await expect(page.locator('h1, h2')).toContainText('Direct URL Session');
-    await expect(page.locator('[data-testid="message-list"]')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Direct URL Session' })).toBeVisible();
+    await expect(page.locator('[data-testid="message-list"]').or(page.locator('[data-testid="no-messages"]'))).toBeVisible();
   });
 });

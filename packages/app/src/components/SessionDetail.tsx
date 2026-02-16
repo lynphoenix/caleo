@@ -110,8 +110,9 @@ function MessageCard({ message }: MessageCardProps) {
   return (
     <div
       className={`rounded-lg p-4 border ${style.container}`}
-      data-testid={`message-${message.role}`}
+      data-testid="message"
       data-message-id={message.id}
+      data-message-role={message.role}
     >
       <div className="flex items-center gap-2 mb-2">
         <span className="text-xl">{style.icon}</span>

@@ -44,7 +44,7 @@ function SessionCard({ session, onClick }: SessionCardProps) {
             className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${
               statusColors[session.status] || 'bg-gray-500'
             }`}
-            data-testid="session-status-badge"
+            data-testid="session-status"
           >
             {statusLabels[session.status] || session.status}
           </span>
@@ -53,11 +53,11 @@ function SessionCard({ session, onClick }: SessionCardProps) {
 
       <div className="mt-3 pt-3 border-t border-gray-700">
         <div className="grid grid-cols-2 gap-2 text-xs text-gray-400">
-          <div>
+          <div data-testid="session-created">
             <span className="text-gray-500">Started:</span>
             <span className="ml-1">{new Date(session.createdAt).toLocaleString()}</span>
           </div>
-          <div>
+          <div data-testid="session-updated">
             <span className="text-gray-500">Updated:</span>
             <span className="ml-1">{new Date(session.updatedAt).toLocaleTimeString()}</span>
           </div>
@@ -282,7 +282,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" data-testid="session-list">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4" data-testid="sessions-list">
             {sessions.map((session) => (
               <SessionCard key={session.id} session={session} onClick={handleSessionClick} />
             ))}
