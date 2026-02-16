@@ -1866,7 +1866,7 @@
       "Step 4: Verify pre-commit hook runs lint",
       "Step 5: Verify commit blocked due to lint error"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "style",
