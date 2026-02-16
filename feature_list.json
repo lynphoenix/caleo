@@ -762,7 +762,7 @@
       "Step 3: Navigate to http://localhost:8085",
       "Step 4: Verify page loads without errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -774,7 +774,7 @@
       "Step 4: Verify request succeeds",
       "Step 5: Verify no CORS errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -786,7 +786,7 @@
       "Step 4: Verify connection established",
       "Step 5: Verify no connection errors in console"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
