@@ -28,12 +28,14 @@
     "db:generate": "npm run db:generate --workspace=packages/backend",
     "db:studio": "npm run db:studio --workspace=packages/backend",
     "db:seed": "npm run db:seed --workspace=packages/backend",
-    "clean": "npm run clean --workspaces --if-present && rimraf node_modules"
+    "clean": "npm run clean --workspaces --if-present && rimraf node_modules",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
     "@types/node": "^20.10.5",
     "concurrently": "^8.2.2",
+    "husky": "^9.1.7",
     "node-fetch": "^3.3.2",
     "prettier": "^3.1.1",
     "puppeteer": "^24.37.3",
