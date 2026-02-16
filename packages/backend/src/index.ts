@@ -7,6 +7,7 @@ import sessionRoutes from './routes/sessions';
 import { messagesRoutes } from './routes/messages';
 import { permissionRoutes } from './routes/permissions';
 import authRoutes from './routes/auth';
+import transactionRoutes from './routes/transactions';
 import { initializeSocketHandlers } from './socket/handlers';
 import redisService from './services/redis';
 import cacheService from './services/cache';
@@ -61,6 +62,7 @@ async function start() {
   await fastify.register(sessionRoutes);
   await fastify.register(messagesRoutes);
   await fastify.register(permissionRoutes);
+  await fastify.register(transactionRoutes);
 
   // API info route
   fastify.get('/api', async () => {
