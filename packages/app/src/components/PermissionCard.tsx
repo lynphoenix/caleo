@@ -168,7 +168,7 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
           <button
             onClick={handleApprove}
             disabled={isResponding || timeRemaining === 0}
-            className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-green-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors"
+            className="flex-1 bg-green-600 hover:bg-green-700 disabled:bg-green-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 focus:ring-offset-gray-900"
             data-action="approve"
             data-testid="permission-approve-button"
           >
@@ -177,7 +177,7 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
           <button
             onClick={handleReject}
             disabled={isResponding || timeRemaining === 0}
-            className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors"
+            className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed text-white font-semibold py-2 px-4 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900"
             data-action="reject"
             data-testid="permission-reject-button"
           >

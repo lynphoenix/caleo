@@ -83,7 +83,7 @@ function MessageCard({ message }: MessageCardProps) {
                 onClick={() => {
                   navigator.clipboard.writeText(code);
                 }}
-                className="text-xs text-gray-400 hover:text-white transition-colors px-2 py-1 rounded bg-gray-800 hover:bg-gray-700"
+                className="text-xs text-gray-400 hover:text-white transition-colors px-2 py-1 rounded bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500"
                 data-testid="copy-code-button"
               >
                 📋 Copy
@@ -280,13 +280,13 @@ export default function SessionDetail() {
         <div className="mt-4 space-x-3">
           <button
             onClick={loadSessionAndMessages}
-            className="px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors"
+            className="px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           >
             Retry
           </button>
           <button
             onClick={handleBackClick}
-            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           >
             Back
           </button>
@@ -301,7 +301,7 @@ export default function SessionDetail() {
         <p className="text-gray-400 text-lg">Session not found</p>
         <button
           onClick={handleBackClick}
-          className="mt-4 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors"
+          className="mt-4 px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-gray-900"
         >
           Back
         </button>
@@ -327,7 +327,7 @@ export default function SessionDetail() {
       <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
         <button
           onClick={handleBackClick}
-          className="text-gray-400 hover:text-white mb-3 inline-flex items-center gap-2 transition-colors"
+          className="text-gray-400 hover:text-white mb-3 inline-flex items-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-gray-900 rounded px-2 py-1"
         >
           ← Back to Sessions
         </button>
@@ -375,7 +375,7 @@ export default function SessionDetail() {
           </div>
           <button
             onClick={loadSessionAndMessages}
-            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm"
+            className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           >
             🔄 Refresh
           </button>

@@ -31,9 +31,17 @@ function DeviceCard({ device, onClick }: DeviceCardProps) {
 
   return (
     <div
-      className="bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-colors cursor-pointer border border-gray-700 hover:border-gray-600"
+      className="bg-gray-800 rounded-lg p-4 hover:bg-gray-750 transition-colors cursor-pointer border border-gray-700 hover:border-gray-600 focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-900"
       onClick={() => onClick?.(device)}
       data-device-id={device.id}
+      tabIndex={0}
+      role="button"
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick?.(device);
+        }
+      }}
     >
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-2">
@@ -162,7 +170,7 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
         <p className="text-red-200">❌ {error}</p>
         <button
           onClick={loadDevices}
-          className="mt-4 px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors"
+          className="mt-4 px-4 py-2 bg-red-700 hover:bg-red-600 rounded transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-900"
         >
           Retry
         </button>
@@ -199,7 +207,7 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
         </div>
         <button
           onClick={loadDevices}
-          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm"
+          className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded transition-colors text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-gray-900"
         >
           🔄 Refresh
         </button>
