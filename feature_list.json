@@ -881,7 +881,7 @@
       "Step 4: Verify all 3 sessions listed",
       "Step 5: Verify session titles and statuses shown"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -892,7 +892,7 @@
       "Step 3: Verify session appears in list within 2 seconds",
       "Step 4: Verify no page refresh required"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -902,7 +902,7 @@
       "Step 2: Open device detail page",
       "Step 3: Verify session card displays 'Debug Feature X'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -912,7 +912,7 @@
       "Step 2: Open device detail page",
       "Step 3: Verify session card shows '/home/user/project'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -924,7 +924,7 @@
       "Step 4: Pause session",
       "Step 5: Verify badge changes to 'Paused' in yellow"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

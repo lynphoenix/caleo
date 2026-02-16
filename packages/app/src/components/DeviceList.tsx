@@ -66,7 +66,11 @@ function DeviceCard({ device, onClick }: DeviceCardProps) {
   );
 }
 
-export default function DeviceList() {
+interface DeviceListProps {
+  onDeviceClick?: (device: Device) => void;
+}
+
+export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -128,8 +132,13 @@ export default function DeviceList() {
 
   const handleDeviceClick = (device: Device) => {
     setSelectedDevice(device);
-    // In a real app, this would navigate to device detail page
-    console.log('Selected device:', device);
+    // Call the parent's onClick handler if provided
+    if (onDeviceClick) {
+      onDeviceClick(device);
+    } else {
+      // Fallback: just log
+      console.log('Selected device:', device);
+    }
   };
 
   if (loading) {
