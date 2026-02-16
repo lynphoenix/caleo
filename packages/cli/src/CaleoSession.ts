@@ -6,6 +6,7 @@ import * as pty from 'node-pty';
 import { io, Socket } from 'socket.io-client';
 import * as os from 'os';
 import * as path from 'path';
+import * as fs from 'fs';
 import chalk from 'chalk';
 
 export interface CaleoSessionOptions {
@@ -39,9 +40,16 @@ export class CaleoSession {
   private device: Device | null = null;
   private session: Session | null = null;
   private isRunning: boolean = false;
+  private isPaused: boolean = false;
+  private pendingPermission: string | null = null;
+  private outputBuffer: string[] = [];
+  private logStream: fs.WriteStream | null = null;
+  private reconnectAttempts: number = 0;
+  private maxReconnectAttempts: number = 10;
 
   constructor(options: CaleoSessionOptions) {
     this.options = options;
+    this.setupLogging();
   }
 
   /**
@@ -92,6 +100,13 @@ export class CaleoSession {
     if (this.socket) {
       this.socket.disconnect();
       this.socket = null;
+    }
+
+    console.log(chalk.yellow('Closing log stream...'));
+    if (this.logStream) {
+      this.log('Session stopped');
+      this.logStream.end();
+      this.logStream = null;
     }
 
     // Update session status to stopped
@@ -190,10 +205,15 @@ export class CaleoSession {
         auth: {
           token: this.options.authToken,
         },
+        reconnection: true,
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+        reconnectionAttempts: this.maxReconnectAttempts,
       });
 
       this.socket.on('connect', () => {
         console.log(chalk.gray('Socket.io connected'));
+        this.log('Socket connected');
 
         // Authenticate device
         if (this.device) {
@@ -208,16 +228,25 @@ export class CaleoSession {
 
       this.socket.on('connect_error', (error) => {
         console.error(chalk.red('Socket.io connection error:'), error);
+        this.log(`Socket connection error: ${error.message}`);
         reject(error);
       });
 
       this.socket.on('device:authenticated', (data) => {
         console.log(chalk.gray('Device authenticated via Socket.io'));
+        this.log('Device authenticated');
       });
 
       this.socket.on('disconnect', () => {
         console.log(chalk.gray('Socket.io disconnected'));
+        this.log('Socket disconnected');
       });
+
+      // Setup permission handlers
+      this.setupPermissionHandlers();
+
+      // Setup automatic reconnection
+      this.setupReconnection();
     });
   }
 
@@ -246,6 +275,14 @@ export class CaleoSession {
       // Write to stdout so user sees output
       process.stdout.write(data);
 
+      // Log output
+      this.log(`PTY output: ${data.replace(/\r?\n/g, '\\n')}`);
+
+      // Detect permission prompts
+      if (this.detectPermissionPrompt(data)) {
+        this.requestPermission(data.trim());
+      }
+
       // Send to web app via Socket.io
       if (this.socket && this.session) {
         this.socket.emit('message:stream', {
@@ -269,18 +306,205 @@ export class CaleoSession {
     process.stdin.setRawMode(true);
     process.stdin.on('data', (data) => {
       if (this.ptyProcess) {
-        this.ptyProcess.write(data.toString());
+        if (this.isPaused) {
+          // Buffer input while paused
+          this.outputBuffer.push(data.toString());
+        } else {
+          // Forward immediately when not paused
+          this.ptyProcess.write(data.toString());
 
-        // Also send user input to web app
-        if (this.socket && this.session) {
-          this.socket.emit('message:stream', {
-            sessionId: this.session.id,
-            role: 'user',
-            content: data.toString(),
-            timestamp: new Date().toISOString(),
-          });
+          // Also send user input to web app
+          if (this.socket && this.session) {
+            this.socket.emit('message:stream', {
+              sessionId: this.session.id,
+              role: 'user',
+              content: data.toString(),
+              timestamp: new Date().toISOString(),
+            });
+          }
         }
       }
     });
+  }
+
+  /**
+   * Detect if output contains a permission prompt from Claude Code
+   */
+  private detectPermissionPrompt(output: string): boolean {
+    const permissionPatterns = [
+      /proceed with (.*?)\?/i,
+      /approve (.*?)\?/i,
+      /allow (.*?)\?/i,
+      /permission.*?\(y\/n\)/i,
+      /continue.*?\(y\/n\)/i,
+      /are you sure.*?\?/i,
+      /confirm (.*?)\?/i,
+    ];
+
+    return permissionPatterns.some(pattern => pattern.test(output));
+  }
+
+  /**
+   * Pause PTY process to wait for permission response
+   */
+  private pausePTY(): void {
+    if (!this.isPaused) {
+      this.isPaused = true;
+      console.log(chalk.yellow('\n⏸️  Paused - Waiting for permission approval...\n'));
+      this.log('PTY paused for permission');
+    }
+  }
+
+  /**
+   * Resume PTY process after permission response
+   */
+  private resumePTY(): void {
+    if (this.isPaused) {
+      this.isPaused = false;
+      console.log(chalk.green('\n▶️  Resumed\n'));
+      this.log('PTY resumed');
+
+      // Flush any buffered output
+      if (this.outputBuffer.length > 0) {
+        this.outputBuffer.forEach(data => {
+          if (this.ptyProcess) {
+            this.ptyProcess.write(data);
+          }
+        });
+        this.outputBuffer = [];
+      }
+    }
+  }
+
+  /**
+   * Setup permission response handlers from web app
+   */
+  private setupPermissionHandlers(): void {
+    if (!this.socket) {
+      return;
+    }
+
+    this.socket.on('permission:response', ({ permissionId, approved }) => {
+      this.log(`Permission response received: ${approved ? 'approved' : 'rejected'}`);
+
+      if (this.isPaused && this.ptyProcess) {
+        // Forward response to Claude Code
+        const response = approved ? 'y\r' : 'n\r';
+        this.ptyProcess.write(response);
+
+        console.log(chalk.cyan(`\n📱 Permission ${approved ? 'approved' : 'rejected'} from web app\n`));
+
+        // Resume PTY
+        this.resumePTY();
+        this.pendingPermission = null;
+      }
+    });
+  }
+
+  /**
+   * Send permission request to web app
+   */
+  private async requestPermission(prompt: string): Promise<void> {
+    if (!this.socket || !this.session) {
+      return;
+    }
+
+    // Pause PTY
+    this.pausePTY();
+    this.pendingPermission = prompt;
+
+    // Send permission request to backend
+    try {
+      const response = await fetch(`${this.options.apiUrl}/api/permissions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${this.options.authToken}`,
+        },
+        body: JSON.stringify({
+          sessionId: this.session.id,
+          action: 'claude_code_permission',
+          prompt: prompt,
+          timeout: 60000, // 60 seconds
+        }),
+      });
+
+      if (!response.ok) {
+        console.error(chalk.red('Failed to create permission request'));
+        this.resumePTY();
+      } else {
+        const data = await response.json();
+        console.log(chalk.cyan(`\n📱 Permission request sent to web app (ID: ${data.permission.id})\n`));
+      }
+    } catch (error) {
+      console.error(chalk.red('Error creating permission request:'), error);
+      this.resumePTY();
+    }
+  }
+
+  /**
+   * Setup automatic reconnection on disconnect
+   */
+  private setupReconnection(): void {
+    if (!this.socket) {
+      return;
+    }
+
+    this.socket.on('disconnect', (reason) => {
+      console.log(chalk.yellow(`Socket.io disconnected: ${reason}`));
+      this.log(`Socket disconnected: ${reason}`);
+
+      if (this.isRunning && this.reconnectAttempts < this.maxReconnectAttempts) {
+        this.reconnectAttempts++;
+        console.log(chalk.yellow(`Attempting to reconnect... (${this.reconnectAttempts}/${this.maxReconnectAttempts})`));
+
+        setTimeout(() => {
+          if (this.isRunning) {
+            this.connectSocket().catch(error => {
+              console.error(chalk.red('Reconnection failed:'), error);
+            });
+          }
+        }, 5000);
+      } else if (this.reconnectAttempts >= this.maxReconnectAttempts) {
+        console.error(chalk.red('Max reconnection attempts reached. Please restart the session.'));
+        this.log('Max reconnection attempts reached');
+      }
+    });
+
+    this.socket.on('connect', () => {
+      if (this.reconnectAttempts > 0) {
+        console.log(chalk.green('✅ Reconnected successfully!'));
+        this.log('Reconnected successfully');
+        this.reconnectAttempts = 0;
+      }
+    });
+  }
+
+  /**
+   * Setup file logging for debugging
+   */
+  private setupLogging(): void {
+    const logDir = path.join(os.tmpdir(), 'caleo-logs');
+
+    // Create log directory if it doesn't exist
+    if (!fs.existsSync(logDir)) {
+      fs.mkdirSync(logDir, { recursive: true });
+    }
+
+    const logPath = path.join(logDir, `caleo-${Date.now()}.log`);
+    this.logStream = fs.createWriteStream(logPath, { flags: 'a' });
+
+    console.log(chalk.gray(`📝 Logging to: ${logPath}`));
+    this.log('Session started');
+  }
+
+  /**
+   * Write log entry
+   */
+  private log(message: string): void {
+    if (this.logStream) {
+      const timestamp = new Date().toISOString();
+      this.logStream.write(`[${timestamp}] ${message}\n`);
+    }
   }
 }
