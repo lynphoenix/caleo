@@ -1056,7 +1056,7 @@
       "Step 4: Verify success indicator shown",
       "Step 5: Verify no formatting artifacts in clipboard"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1068,7 +1068,7 @@
       "Step 4: Verify card shows action description",
       "Step 5: Verify approve and reject buttons visible"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1079,7 +1079,7 @@
       "Step 3: CLI requests permission with action='file_write'",
       "Step 4: Verify permission card shows 'write file' text"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1090,7 +1090,7 @@
       "Step 3: Verify permission card displays 'Commit changes?'",
       "Step 4: Verify prompt text readable and formatted"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1103,7 +1103,7 @@
       "Step 5: Verify permission card shows 'Approved' status",
       "Step 6: Verify CLI receives approval"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1116,7 +1116,7 @@
       "Step 5: Verify permission card shows 'Rejected' status",
       "Step 6: Verify CLI receives rejection"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1128,7 +1128,7 @@
       "Step 4: Verify card fades out after 2 seconds",
       "Step 5: Verify card removed from DOM"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1141,7 +1141,7 @@
       "Step 5: Verify card shows '20s remaining'",
       "Step 6: Verify countdown updates every second"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

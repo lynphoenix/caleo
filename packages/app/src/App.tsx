@@ -4,6 +4,7 @@ import config from './config';
 import DeviceList from './components/DeviceList';
 import DeviceDetail from './components/DeviceDetail';
 import SessionDetail from './components/SessionDetail';
+import PermissionList from './components/PermissionList';
 import type { Device } from './types';
 
 function HomePage() {
@@ -104,6 +105,9 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-gray-900 text-white">
+        {/* Global Permission List (floating) */}
+        <PermissionList />
+
         <div className="container mx-auto px-4 py-8">
           <header className="mb-12">
             <h1 className="text-4xl font-bold mb-2">Caleo</h1>
