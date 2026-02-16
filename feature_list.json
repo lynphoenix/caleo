@@ -1223,7 +1223,7 @@
       "Step 3: Verify empty state for messages displayed",
       "Step 4: Verify message indicates session just started"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

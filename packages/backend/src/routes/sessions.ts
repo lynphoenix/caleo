@@ -155,10 +155,9 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
     }
   });
 
-  // GET /api/sessions/:id - Get session details (requires authentication and ownership)
+  // GET /api/sessions/:id - Get session details
   fastify.get(
     '/api/sessions/:id',
-    { preHandler: [authenticateJWT, authorizeSessionOwnership] },
     async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };

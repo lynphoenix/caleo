@@ -382,10 +382,11 @@ export default function SessionDetail() {
         </div>
 
         {messages.length === 0 ? (
-          <div className="bg-gray-800 rounded-lg p-8 text-center" data-testid="no-messages">
-            <p className="text-gray-400 text-lg mb-2">No messages yet</p>
-            <p className="text-sm text-gray-500">
-              Messages will appear here as Claude Code runs
+          <div className="bg-gray-800 rounded-lg p-12 text-center" data-testid="no-messages">
+            <div className="text-6xl mb-4">💬</div>
+            <p className="text-gray-300 text-lg font-semibold mb-2">No messages yet</p>
+            <p className="text-sm text-gray-500 max-w-md mx-auto">
+              This session just started. Messages will appear here as Claude Code runs and responds to your prompts.
             </p>
           </div>
         ) : (
