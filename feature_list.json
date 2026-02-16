@@ -1767,7 +1767,7 @@
       "Step 4: Verify frontend starts on port 8085",
       "Step 5: Verify all services running concurrently"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1780,7 +1780,7 @@
       "Step 5: Verify CLI builds to dist/",
       "Step 6: Verify no build errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
