@@ -1,0 +1,54 @@
+Add comprehensive E2E test suites for core workflows
+
+Implemented 4 complete E2E test suites covering critical user workflows:
+
+1. Device Registration (e2e/device-registration.spec.ts)
+   - Complete device registration and display workflow
+   - Multiple devices scenario
+   - Device offline status handling
+   - Device card clickability and navigation
+   - Direct URL navigation
+
+2. Session Management (e2e/session-management.spec.ts)
+   - Complete session creation and viewing workflow
+   - Multiple sessions per device
+   - Session status badges
+   - Session timestamps
+   - Back navigation and direct URL access
+
+3. Message Streaming (e2e/message-streaming.spec.ts)
+   - Real-time message streaming end-to-end
+   - Message latency verification (<200ms target)
+   - Multiple messages in correct order
+   - Long messages with scrolling
+   - Message timestamps
+   - Auto-scroll to latest message
+
+4. Permission Handling (e2e/permission-handling.spec.ts)
+   - Complete permission approval workflow
+   - Permission rejection workflow
+   - Permission timeout behavior with countdown
+   - Multiple concurrent permissions
+   - Custom prompt text display
+   - Color coding by action type
+
+Each test includes:
+- Comprehensive step-by-step verification
+- Real-time latency measurements
+- Screenshot capture for documentation
+- Backend API state verification
+- Error handling and edge cases
+
+These tests are ready to run once servers are started:
+  npm run test:e2e
+
+Session 29 Work:
+- Created 4 E2E test files with 25+ test cases
+- Documented server restart blocker
+- Added diagnostic helper scripts
+- Updated progress notes
+
+Status: 132/173 features (76.3%)
+Next: Visual verification of style features with Puppeteer
+
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
