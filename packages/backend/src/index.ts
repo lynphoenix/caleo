@@ -28,6 +28,18 @@ async function start() {
     credentials: true,
   });
 
+  // Initialize Socket.io (before routes so it can be used in routes)
+  const io = new SocketIOServer(fastify.server, {
+    cors: {
+      origin: config.CORS_ORIGIN,
+      methods: ['GET', 'POST'],
+      credentials: true,
+    },
+  });
+
+  // Store io instance in fastify decorator for use in routes
+  fastify.decorate('io', io);
+
   // Health check route
   fastify.get('/health', async () => {
     return { status: 'ok', timestamp: new Date().toISOString() };
@@ -59,16 +71,7 @@ async function start() {
     await fastify.listen({ port: config.PORT, host: '0.0.0.0' });
     fastify.log.info(`🚀 Backend API server listening on http://localhost:${config.PORT}`);
 
-    // Initialize Socket.io
-    const io = new SocketIOServer(fastify.server, {
-      cors: {
-        origin: config.CORS_ORIGIN,
-        methods: ['GET', 'POST'],
-        credentials: true,
-      },
-    });
-
-    // Initialize socket handlers
+    // Initialize socket handlers (after server starts)
     initializeSocketHandlers(io, fastify);
 
     fastify.log.info(`🔌 Socket.io server initialized`);

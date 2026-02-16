@@ -90,6 +90,7 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
             lastSeenAt: device.lastSeenAt,
             createdAt: device.createdAt,
             updatedAt: device.updatedAt,
+            authToken: authToken, // Include authToken for Socket.io authentication
           },
         });
       } catch (error) {

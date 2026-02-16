@@ -573,7 +573,7 @@
       "Step 4: Verify messages received in correct order",
       "Step 5: Verify no messages lost or duplicated"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -585,7 +585,7 @@
       "Step 4: Verify permission.id returned",
       "Step 5: Verify permission stored in database"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -597,7 +597,7 @@
       "Step 4: Verify event contains permission ID",
       "Step 5: Verify device can proceed with action"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -609,7 +609,7 @@
       "Step 4: Verify event contains permission ID",
       "Step 5: Verify device cancels action"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -621,7 +621,7 @@
       "Step 4: Verify device status updates to 'offline'",
       "Step 5: Verify no memory leaks"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -634,7 +634,7 @@
       "Step 5: Verify device status restored to 'online'",
       "Step 6: Verify session still accessible"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

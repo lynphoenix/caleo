@@ -113,6 +113,7 @@ export async function permissionRoutes(fastify: FastifyInstance) {
       // Find permission
       const permission = await prisma.permission.findUnique({
         where: { id },
+        include: { session: { include: { device: true } } },
       });
 
       if (!permission) {
@@ -139,6 +140,26 @@ export async function permissionRoutes(fastify: FastifyInstance) {
           respondedAt: new Date(),
         },
       });
+
+      // Emit Socket.io event to notify device
+      const io = (fastify as any).io;
+      if (io) {
+        const eventName = body.approved ? 'permission:approved' : 'permission:rejected';
+        const deviceId = permission.session.deviceId;
+
+        io.to(`device:${deviceId}`).emit(eventName, {
+          permission: {
+            id: updatedPermission.id,
+            sessionId: updatedPermission.sessionId,
+            action: updatedPermission.action,
+            status: updatedPermission.status,
+            approved: updatedPermission.approved,
+            respondedAt: updatedPermission.respondedAt,
+          },
+        });
+
+        fastify.log.info(`Emitted ${eventName} to device ${deviceId}`);
+      }
 
       fastify.log.info(`Permission ${id} ${body.approved ? 'approved' : 'rejected'}`);
 

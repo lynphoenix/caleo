@@ -22,6 +22,13 @@ interface PermissionNotifyPayload {
   prompt: string;
 }
 
+interface PermissionRequestPayload {
+  sessionId: string;
+  action: string;
+  prompt: string;
+  timeout?: number;
+}
+
 // Store authenticated device sockets
 const deviceSockets = new Map<string, Socket>(); // deviceId -> socket
 
@@ -292,6 +299,138 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
       }
     });
 
+    // Permission request handler (creates permission in database)
+    socket.on('permission:request', async (payload: PermissionRequestPayload, callback) => {
+      try {
+        const { sessionId, action, prompt, timeout = 30000 } = payload;
+        const deviceId = (socket as any).deviceId;
+        const userId = (socket as any).userId;
+
+        if (!deviceId || !userId) {
+          socket.emit('permission:error', {
+            error: 'Device not authenticated',
+          });
+          if (callback) callback({ success: false, error: 'Not authenticated' });
+          return;
+        }
+
+        if (!sessionId || !action || !prompt) {
+          socket.emit('permission:error', {
+            error: 'sessionId, action, and prompt are required',
+          });
+          if (callback) callback({ success: false, error: 'Missing required fields' });
+          return;
+        }
+
+        // Verify session exists
+        const session = await prisma.session.findUnique({
+          where: { id: sessionId },
+        });
+
+        if (!session) {
+          socket.emit('permission:error', {
+            error: 'Session not found',
+          });
+          if (callback) callback({ success: false, error: 'Session not found' });
+          return;
+        }
+
+        // Create permission in database
+        const permission = await prisma.permission.create({
+          data: {
+            sessionId,
+            action,
+            prompt,
+            timeout,
+            status: 'pending',
+          },
+        });
+
+        // Emit permission:created event back to requester
+        socket.emit('permission:created', {
+          permission: {
+            id: permission.id,
+            sessionId: permission.sessionId,
+            action: permission.action,
+            prompt: permission.prompt,
+            status: permission.status,
+            timeout: permission.timeout,
+            requestedAt: permission.requestedAt,
+          },
+        });
+
+        // Also broadcast to all user's connected clients (web app)
+        io.to(`user:${userId}`).emit('permission:created', {
+          permission: {
+            id: permission.id,
+            sessionId: permission.sessionId,
+            action: permission.action,
+            prompt: permission.prompt,
+            status: permission.status,
+            timeout: permission.timeout,
+            requestedAt: permission.requestedAt,
+          },
+        });
+
+        if (callback) {
+          callback({
+            success: true,
+            permission: {
+              id: permission.id,
+              sessionId: permission.sessionId,
+              action: permission.action,
+              prompt: permission.prompt,
+              status: permission.status,
+              timeout: permission.timeout,
+              requestedAt: permission.requestedAt,
+            },
+          });
+        }
+
+        // Start timeout timer
+        if (timeout > 0) {
+          setTimeout(async () => {
+            try {
+              const currentPermission = await prisma.permission.findUnique({
+                where: { id: permission.id },
+              });
+
+              // Only update to timeout if still pending
+              if (currentPermission && currentPermission.status === 'pending') {
+                await prisma.permission.update({
+                  where: { id: permission.id },
+                  data: {
+                    status: 'timeout',
+                    respondedAt: new Date(),
+                  },
+                });
+
+                // Notify device about timeout
+                io.to(`device:${deviceId}`).emit('permission:timeout', {
+                  permission: {
+                    id: permission.id,
+                    sessionId: permission.sessionId,
+                  },
+                });
+
+                fastify.log.info(`Permission ${permission.id} timed out`);
+              }
+            } catch (error) {
+              fastify.log.error('Error handling permission timeout:', error);
+            }
+          }, timeout);
+        }
+
+        fastify.log.info(`Permission request created: ${permission.id}`);
+      } catch (error) {
+        fastify.log.error('Error in permission:request handler:', error);
+        socket.emit('permission:error', {
+          error: 'Failed to create permission request',
+        });
+        if (callback) callback({ success: false, error: 'Failed to create permission' });
+      }
+    });
+
     // Handle disconnection
     socket.on('disconnect', async () => {
       const deviceId = (socket as any).deviceId;
@@ -300,15 +439,17 @@ export function initializeSocketHandlers(io: SocketIOServer, fastify: FastifyIns
         // Remove from device sockets map
         deviceSockets.delete(deviceId);
 
-        // Optionally update device status to offline
-        // (or keep online with lastSeenAt for heartbeat-based detection)
+        // Update device status to offline
         try {
           await prisma.device.update({
             where: { id: deviceId },
             data: {
+              status: 'offline',
               lastSeenAt: new Date(),
             },
           });
+
+          fastify.log.info(`Device ${deviceId} set to offline`);
         } catch (error) {
           fastify.log.error('Error updating device on disconnect:', error);
         }
