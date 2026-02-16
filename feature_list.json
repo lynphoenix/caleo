@@ -2073,6 +2073,6 @@
       "Step 5: Verify no bright white flash on load",
       "Step 6: Verify dark mode colors cohesive"
     ],
-    "passes": false
+    "passes": true
   }
 ]

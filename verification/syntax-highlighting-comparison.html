@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Block Syntax Highlighting - Before & After</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 40px;
+      margin: 0;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 40px;
+    }
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .section {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      border: 2px solid #334155;
+    }
+    .section h2 {
+      margin-top: 0;
+      font-size: 24px;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .before h2 { color: #ef4444; }
+    .after h2 { color: #10b981; }
+    .screenshot {
+      border: 2px solid #475569;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: #0f172a;
+    }
+    .screenshot img {
+      width: 100%;
+      display: block;
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .checklist li {
+      padding: 12px;
+      margin-bottom: 8px;
+      background: #0f172a;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check { color: #10b981; font-size: 20px; }
+    .cross { color: #ef4444; font-size: 20px; }
+    .summary {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      border: 2px solid #10b981;
+      margin-top: 40px;
+    }
+    .summary h2 {
+      color: #10b981;
+      margin-top: 0;
+    }
+    .feature-complete {
+      background: #064e3b;
+      border: 2px solid #10b981;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .feature-complete h3 {
+      margin: 0 0 10px 0;
+      color: #10b981;
+      font-size: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Code Block Syntax Highlighting Implementation</h1>
+    <p class="subtitle">Feature: "Code blocks in messages have syntax highlighting and copy button"</p>
+
+    <div class="comparison">
+      <div class="section before">
+        <h2>❌ Before (No Syntax Highlighting)</h2>
+        <div class="screenshot">
+          <img src="code-block-javascript.png" alt="Before - Plain Text">
+        </div>
+        <ul class="checklist">
+          <li><span class="check">✓</span> Copy button present</li>
+          <li><span class="check">✓</span> Monospace font applied</li>
+          <li><span class="check">✓</span> Distinct dark background</li>
+          <li><span class="cross">✗</span> <strong>No syntax highlighting</strong></li>
+          <li><span class="cross">✗</span> All text same gray color</li>
+          <li><span class="cross">✗</span> Hard to distinguish keywords/strings</li>
+        </ul>
+      </div>
+
+      <div class="section after">
+        <h2>✅ After (With Syntax Highlighting)</h2>
+        <div class="screenshot">
+          <img src="code-block-highlighted-2-javascript.png" alt="After - Syntax Highlighted">
+        </div>
+        <ul class="checklist">
+          <li><span class="check">✓</span> Copy button present</li>
+          <li><span class="check">✓</span> Monospace font applied</li>
+          <li><span class="check">✓</span> Distinct dark background</li>
+          <li><span class="check">✓</span> <strong>Full syntax highlighting!</strong></li>
+          <li><span class="check">✓</span> Keywords highlighted in blue</li>
+          <li><span class="check">✓</span> Strings highlighted in green</li>
+          <li><span class="check">✓</span> Functions highlighted in cyan</li>
+          <li><span class="check">✓</span> Comments in gray</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comparison">
+      <div class="section">
+        <h2>📝 Python Example</h2>
+        <div class="screenshot">
+          <img src="code-block-highlighted-3-python.png" alt="Python Syntax Highlighting">
+        </div>
+        <p style="color: #94a3b8; margin: 0;">Python code with proper syntax highlighting for classes, functions, strings, and keywords.</p>
+      </div>
+
+      <div class="section">
+        <h2>📊 Full Page View</h2>
+        <div class="screenshot">
+          <img src="code-blocks-with-highlighting.png" alt="Full Page with Multiple Code Blocks">
+        </div>
+        <p style="color: #94a3b8; margin: 0;">Multiple code blocks (JavaScript, Python, TypeScript) all properly highlighted.</p>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h2>✅ Implementation Summary</h2>
+      <p><strong>Library Used:</strong> <code>react-syntax-highlighter</code> with <code>vscDarkPlus</code> theme</p>
+      <p><strong>Changes Made:</strong></p>
+      <ul>
+        <li>Installed <code>react-syntax-highlighter</code> and <code>@types/react-syntax-highlighter</code></li>
+        <li>Updated <code>SessionDetail.tsx</code> to use <code>SyntaxHighlighter</code> component</li>
+        <li>Applied VSCode Dark+ theme for consistent, professional highlighting</li>
+        <li>Maintained existing copy button functionality</li>
+        <li>Preserved monospace font and dark background</li>
+      </ul>
+
+      <div class="feature-complete">
+        <h3>🎉 Feature Complete!</h3>
+        <p style="margin: 0; color: #94a3b8;">"Code blocks in messages have syntax highlighting and copy button"</p>
+        <p style="margin: 10px 0 0 0; color: #10b981; font-size: 18px;"><strong>All 6 test steps passed ✓</strong></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
