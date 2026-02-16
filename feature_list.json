@@ -1307,7 +1307,7 @@
       "Step 4: Verify device status 'online'",
       "Step 5: Verify hostname and platform correct"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1318,7 +1318,7 @@
       "Step 3: Verify session appears in web app",
       "Step 4: Verify session title and working directory set"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1330,7 +1330,7 @@
       "Step 4: Verify response streamed to web app via Socket.io",
       "Step 5: Verify web app displays response in real-time"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1342,7 +1342,7 @@
       "Step 4: Verify message captured by wrapper",
       "Step 5: Verify message sent to Claude Code and web app"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
