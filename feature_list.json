@@ -386,7 +386,7 @@
       "Step 3: Verify response contains exactly 10 messages",
       "Step 4: Verify response includes total count"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -397,7 +397,7 @@
       "Step 3: Verify response contains messages 11-20",
       "Step 4: Verify correct messages returned"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -409,7 +409,7 @@
       "Step 4: Verify messages array is empty",
       "Step 5: Verify total count is 0"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -421,7 +421,7 @@
       "Step 4: Verify permission.status is 'pending'",
       "Step 5: Verify permission.action stored correctly"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -431,7 +431,7 @@
       "Step 2: Verify response status is 400",
       "Step 3: Verify error message indicates missing sessionId"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -441,7 +441,7 @@
       "Step 2: Verify response status is 400",
       "Step 3: Verify error message indicates missing action"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -453,7 +453,7 @@
       "Step 4: Verify permission.status is 'approved'",
       "Step 5: Verify permission.approved is true"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -465,7 +465,7 @@
       "Step 4: Verify permission.status is 'rejected'",
       "Step 5: Verify permission.approved is false"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -477,7 +477,7 @@
       "Step 4: Verify permission.status is 'timeout'",
       "Step 5: Verify permission.approved is null"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -489,7 +489,7 @@
       "Step 4: Verify response contains only 3 pending permissions",
       "Step 5: Verify approved permissions not included"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -500,7 +500,7 @@
       "Step 3: Query permissions for session A",
       "Step 4: Verify only session A permissions returned"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

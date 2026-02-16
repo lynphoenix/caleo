@@ -5,6 +5,7 @@ import config from './config';
 import deviceRoutes from './routes/devices';
 import sessionRoutes from './routes/sessions';
 import { messagesRoutes } from './routes/messages';
+import { permissionRoutes } from './routes/permissions';
 
 async function start() {
   const fastify = Fastify({
@@ -35,6 +36,7 @@ async function start() {
   await fastify.register(deviceRoutes);
   await fastify.register(sessionRoutes);
   await fastify.register(messagesRoutes);
+  await fastify.register(permissionRoutes);
 
   // API info route
   fastify.get('/api', async () => {
