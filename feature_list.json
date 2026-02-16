@@ -163,7 +163,7 @@
       "Step 2: Verify response status is 200",
       "Step 3: Verify device.platform is 'windows'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -175,7 +175,7 @@
       "Step 4: Verify lastSeenAt updated to recent timestamp",
       "Step 5: Verify device.status is 'online'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -186,7 +186,7 @@
       "Step 3: Verify both devices have same userId",
       "Step 4: Query user's devices, verify count is 2"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -197,7 +197,7 @@
       "Step 3: Verify response contains all 3 devices",
       "Step 4: Verify each device has required fields"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -209,7 +209,7 @@
       "Step 4: Verify device.status becomes 'offline'",
       "Step 5: Verify lastSeenAt timestamp is preserved"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
