@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import apiService from '../services/api';
 import socketService from '../services/socket';
+import { useDeviceStore } from '../stores/deviceStore';
+import { useSessionStore } from '../stores/sessionStore';
 import type { Device, Session } from '../types';
 
 interface SessionCardProps {
@@ -74,10 +76,18 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
   const navigate = useNavigate();
   const deviceId = propDeviceId || routeDeviceId;
 
-  const [device, setDevice] = useState<Device | null>(null);
-  const [sessions, setSessions] = useState<Session[]>([]);
+  // Local loading/error states for this component
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Use Zustand stores for data
+  const currentDevice = useDeviceStore((state) => state.currentDevice);
+  const setCurrentDevice = useDeviceStore((state) => state.setCurrentDevice);
+
+  const sessions = useSessionStore((state) => state.sessions);
+  const setSessions = useSessionStore((state) => state.setSessions);
+  const addSession = useSessionStore((state) => state.addSession);
+  const updateSession = useSessionStore((state) => state.updateSession);
 
   // Fetch device and sessions on mount
   useEffect(() => {
@@ -97,13 +107,12 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
     const handleSessionCreated = ({ session }: { session: Session }) => {
       console.log('New session created:', session);
       if (session.deviceId === deviceId) {
-        setSessions((prev) => {
-          // Check if session already exists
-          if (prev.some((s) => s.id === session.id)) {
-            return prev.map((s) => (s.id === session.id ? session : s));
-          }
-          return [...prev, session];
-        });
+        const existingSession = sessions.find((s) => s.id === session.id);
+        if (existingSession) {
+          updateSession(session.id, session);
+        } else {
+          addSession(session);
+        }
       }
     };
 
@@ -111,9 +120,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
     const handleSessionStatus = ({ session }: { session: Session }) => {
       console.log('Session status changed:', session);
       if (session.deviceId === deviceId) {
-        setSessions((prev) =>
-          prev.map((s) => (s.id === session.id ? { ...s, ...session } : s))
-        );
+        updateSession(session.id, session);
       }
     };
 
@@ -136,7 +143,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
 
       // Load device details
       const deviceResponse = await apiService.getDevice(deviceId);
-      setDevice(deviceResponse.device);
+      setCurrentDevice(deviceResponse.device);
 
       // Load sessions for this device
       const sessionsResponse = await apiService.getSessions(deviceId);
@@ -194,7 +201,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
     );
   }
 
-  if (!device) {
+  if (!currentDevice) {
     return (
       <div className="bg-gray-800 rounded-lg p-8 text-center">
         <p className="text-gray-400 text-lg">Device not found</p>
@@ -220,24 +227,24 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
             >
               ← Back to Devices
             </button>
-            <h1 className="text-3xl font-bold text-white">{device.hostname}</h1>
-            <p className="text-gray-400 mt-2 capitalize">{device.platform} · {device.type}</p>
+            <h1 className="text-3xl font-bold text-white">{currentDevice.hostname}</h1>
+            <p className="text-gray-400 mt-2 capitalize">{currentDevice.platform} · {currentDevice.type}</p>
           </div>
           <div className="text-right">
             <div className="flex items-center gap-2 justify-end mb-2">
               <span
                 className={`h-3 w-3 rounded-full ${
-                  device.status === 'online'
+                  currentDevice.status === 'online'
                     ? 'bg-green-500'
-                    : device.status === 'idle'
+                    : currentDevice.status === 'idle'
                     ? 'bg-yellow-500'
                     : 'bg-gray-500'
                 } animate-pulse`}
               />
-              <span className="text-sm text-gray-300 capitalize">{device.status}</span>
+              <span className="text-sm text-gray-300 capitalize">{currentDevice.status}</span>
             </div>
             <p className="text-xs text-gray-500">
-              Last seen: {new Date(device.lastSeenAt).toLocaleString()}
+              Last seen: {new Date(currentDevice.lastSeenAt).toLocaleString()}
             </p>
           </div>
         </div>
@@ -268,7 +275,7 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
               Sessions will appear here when you start Claude Code on this device
             </p>
             <div className="bg-gray-900 rounded p-4 text-left text-sm font-mono text-gray-400 max-w-md mx-auto">
-              <p className="text-gray-500 mb-2"># Start Claude Code on device "{device?.hostname}":</p>
+              <p className="text-gray-500 mb-2"># Start Claude Code on device "{currentDevice?.hostname}":</p>
               <p className="text-gray-300">claude-code</p>
               <p className="text-gray-500 mt-3 mb-2"># Or with a specific project:</p>
               <p className="text-gray-300">cd /path/to/project && claude-code</p>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import apiService from '../services/api';
 import socketService from '../services/socket';
+import { useDeviceStore } from '../stores/deviceStore';
 import type { Device } from '../types';
 
 interface DeviceCardProps {
@@ -71,10 +72,17 @@ interface DeviceListProps {
 }
 
 export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
-  const [devices, setDevices] = useState<Device[]>([]);
+  // Local loading/error states
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedDevice, setSelectedDevice] = useState<Device | null>(null);
+
+  // Use Zustand store for data
+  const devices = useDeviceStore((state) => state.devices);
+  const setDevices = useDeviceStore((state) => state.setDevices);
+  const updateDevice = useDeviceStore((state) => state.updateDevice);
+  const addDevice = useDeviceStore((state) => state.addDevice);
+  const currentDevice = useDeviceStore((state) => state.currentDevice);
+  const setCurrentDevice = useDeviceStore((state) => state.setCurrentDevice);
 
   // Fetch devices on mount
   useEffect(() => {
@@ -89,21 +97,19 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
     // Listen for new device registrations
     const handleDeviceRegistered = ({ device }: { device: Device }) => {
       console.log('New device registered:', device);
-      setDevices((prev) => {
-        // Check if device already exists
-        if (prev.some((d) => d.id === device.id)) {
-          return prev.map((d) => (d.id === device.id ? device : d));
-        }
-        return [...prev, device];
-      });
+      // Check if device already exists
+      const existingDevice = devices.find((d) => d.id === device.id);
+      if (existingDevice) {
+        updateDevice(device.id, device);
+      } else {
+        addDevice(device);
+      }
     };
 
     // Listen for device status changes
     const handleDeviceStatus = ({ device }: { device: Device }) => {
       console.log('Device status changed:', device);
-      setDevices((prev) =>
-        prev.map((d) => (d.id === device.id ? { ...d, ...device } : d))
-      );
+      updateDevice(device.id, device);
     };
 
     socketService.onDeviceRegistered(handleDeviceRegistered);
@@ -131,7 +137,7 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
   };
 
   const handleDeviceClick = (device: Device) => {
-    setSelectedDevice(device);
+    setCurrentDevice(device);
     // Call the parent's onClick handler if provided
     if (onDeviceClick) {
       onDeviceClick(device);
@@ -205,11 +211,11 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
         ))}
       </div>
 
-      {selectedDevice && (
+      {currentDevice && (
         <div className="mt-6 bg-gray-800 rounded-lg p-6 border border-gray-700">
           <h3 className="text-xl font-semibold mb-4">Selected Device</h3>
           <pre className="bg-gray-900 p-4 rounded text-sm overflow-x-auto">
-            {JSON.stringify(selectedDevice, null, 2)}
+            {JSON.stringify(currentDevice, null, 2)}
           </pre>
         </div>
       )}
