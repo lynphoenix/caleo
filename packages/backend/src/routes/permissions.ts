@@ -19,8 +19,8 @@ const respondPermissionSchema = z.object({
 const permissionQuerySchema = z.object({
   status: z.enum(['pending', 'approved', 'rejected', 'timeout']).optional(),
   sessionId: z.string().uuid().optional(),
-  limit: z.number().int().positive().max(1000).optional().default(50),
-  offset: z.number().int().nonnegative().optional().default(0),
+  limit: z.coerce.number().int().positive().max(1000).optional().default(50),
+  offset: z.coerce.number().int().nonnegative().optional().default(0),
 });
 
 export async function permissionRoutes(fastify: FastifyInstance) {
