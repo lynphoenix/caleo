@@ -1,0 +1,188 @@
+# Session 67 Quick Start Guide
+
+## Project Status
+
+**Overall Progress**: 172/173 features (99.4%)
+**Last Failing Feature**: #138 - "Frontend test coverage meets 70% threshold"
+**Current Frontend Coverage**: 29.59% (Target: 70%, Gap: 40.41 points)
+**Last Commit**: 759b7e9
+**All Tests**: 146 passing ✅
+**No Regressions**: ✅
+
+---
+
+## What Was Done in Session 66
+
+✅ Added 77 frontend tests (+18.13% coverage)
+✅ deviceStore.test.ts - 23 tests, 100% coverage
+✅ sessionStore.test.ts - 35 tests, 100% coverage
+✅ socket.test.ts - 19 tests, 88% coverage
+✅ App.test.tsx - 8 tests, 99% coverage
+
+**Result**: Frontend coverage increased from 11.46% → 29.59%
+
+---
+
+## What Needs to Be Done (Feature 138)
+
+### Goal: Reach 70% Frontend Coverage
+
+**Current**: 29.59%
+**Remaining Gap**: 40.41 percentage points
+
+### Untested Components (0% coverage, 1,533 lines):
+1. **DeviceList.tsx** (253 lines) - Device listing, clicks, real-time updates
+2. **DeviceDetail.tsx** (301 lines) - Device info, sessions, navigation
+3. **PermissionList.tsx** (302 lines) - Permission requests, actions
+4. **PermissionCard.tsx** (217 lines) - Individual permission display
+5. **SessionDetail.tsx** (460 lines) - Most complex, session management
+
+### Estimated Work
+- **50-80 additional tests** needed
+- **1-2 focused sessions** to complete
+- Each component needs 10-20 tests
+
+---
+
+## Recommended Approach for Session 67
+
+### Phase 1: Start Servers & Verify
+```bash
+./init.sh
+npm run dev  # Run in background
+sleep 10 && curl http://localhost:3001/health
+```
+
+### Phase 2: Component Testing Priority
+Focus on these in order (easiest → hardest):
+
+1. **DeviceList.tsx** (10-12 tests)
+   - Empty state
+   - Device rendering
+   - Click handlers
+   - Loading states
+
+2. **PermissionCard.tsx** (8-10 tests)
+   - Permission display
+   - Action buttons
+   - Status indicators
+
+3. **PermissionList.tsx** (10-12 tests)
+   - List rendering
+   - Empty state
+   - Real-time updates
+
+4. **DeviceDetail.tsx** (12-15 tests)
+   - Device info
+   - Sessions list
+   - Navigation
+   - API calls
+
+5. **SessionDetail.tsx** (15-20 tests) - MOST COMPLEX
+   - Message list
+   - Message sending
+   - Streaming
+   - Permissions
+   - Navigation
+
+**Target for Session 67**: Reach 45-50% coverage (Tests 1-3 complete)
+
+### Phase 3: Mocking Patterns to Reuse
+
+From Session 66, reuse these proven patterns:
+
+**Router mocking**:
+```typescript
+vi.mock('react-router-dom', () => ({
+  ...actual,
+  useNavigate: () => mockNavigate,
+  useParams: () => ({ deviceId: 'device-1' }),
+}));
+```
+
+**Store mocking**:
+```typescript
+beforeEach(() => {
+  useDeviceStore.setState({
+    devices: mockDevices,
+    currentDevice: null,
+  });
+});
+```
+
+**API mocking**:
+```typescript
+vi.mock('../services/api', () => ({
+  default: {
+    getDevices: vi.fn().mockResolvedValue(mockDevices),
+  },
+}));
+```
+
+### Phase 4: Run Coverage & Update
+
+After adding tests:
+```bash
+npm run test:coverage --prefix packages/app
+```
+
+Check if 70% reached:
+- If YES: Update feature_list.json, mark Feature 138 as passing
+- If NO: Document progress, commit, continue in Session 68
+
+---
+
+## Commands Quick Reference
+
+### Check Current Status
+```bash
+node check-status.js  # Shows 172/173 passing
+```
+
+### Run Tests
+```bash
+npm test --prefix packages/app  # Run all frontend tests
+npm run test:coverage --prefix packages/app  # With coverage
+```
+
+### Verify Servers
+```bash
+curl http://localhost:3001/health  # Backend
+curl http://localhost:8085  # Frontend
+```
+
+### Check Coverage
+```bash
+npm run test:coverage --prefix packages/app 2>&1 | grep "All files"
+```
+
+---
+
+## Test File Templates
+
+See existing test files for patterns:
+- `packages/app/src/__tests__/deviceStore.test.ts` - Store testing
+- `packages/app/src/__tests__/socket.test.ts` - Service mocking
+- `packages/app/src/__tests__/App.test.tsx` - Component testing
+
+---
+
+## Success Criteria for Session 67
+
+**Minimum**: Add 30+ tests, reach 40% coverage
+**Target**: Add 40+ tests, reach 45-50% coverage
+**Stretch**: Add 50+ tests, reach 55-60% coverage
+
+Remember: **Quality over quantity**. Maintain the high test quality from Session 66.
+
+---
+
+## Important Notes
+
+1. **All existing tests must keep passing** - No regressions
+2. **Use proper mocking** - Don't test implementation details
+3. **Focus on user behavior** - Test what users do, not internals
+4. **Document progress** - Update claude-progress.txt
+5. **Commit frequently** - After each component test suite
+
+Good luck with Session 67! 🚀
