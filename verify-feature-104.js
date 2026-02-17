@@ -22,9 +22,10 @@ async function testLoadingStates() {
 
     // Check DeviceList component
     const deviceListContent = fs.readFileSync('packages/app/src/components/DeviceList.tsx', 'utf8');
-    const hasDeviceListLoading = deviceListContent.includes('if (loading)') &&
-                                  deviceListContent.includes('animate-spin') &&
-                                  deviceListContent.includes('Loading devices');
+    const hasDeviceListLoading =
+      deviceListContent.includes('if (loading)') &&
+      deviceListContent.includes('animate-spin') &&
+      deviceListContent.includes('Loading devices');
 
     if (hasDeviceListLoading) {
       console.log('   ✅ DeviceList: Has loading state with spinner and text');
@@ -35,10 +36,14 @@ async function testLoadingStates() {
     }
 
     // Check SessionDetail component
-    const sessionDetailContent = fs.readFileSync('packages/app/src/components/SessionDetail.tsx', 'utf8');
-    const hasSessionDetailLoading = sessionDetailContent.includes('if (loading)') &&
-                                     sessionDetailContent.includes('animate-spin') &&
-                                     sessionDetailContent.includes('Loading session');
+    const sessionDetailContent = fs.readFileSync(
+      'packages/app/src/components/SessionDetail.tsx',
+      'utf8'
+    );
+    const hasSessionDetailLoading =
+      sessionDetailContent.includes('if (loading)') &&
+      sessionDetailContent.includes('animate-spin') &&
+      sessionDetailContent.includes('Loading session');
 
     if (hasSessionDetailLoading) {
       console.log('   ✅ SessionDetail: Has loading state with spinner and text');
@@ -49,10 +54,14 @@ async function testLoadingStates() {
     }
 
     // Check DeviceDetail component
-    const deviceDetailContent = fs.readFileSync('packages/app/src/components/DeviceDetail.tsx', 'utf8');
-    const hasDeviceDetailLoading = deviceDetailContent.includes('if (loading)') &&
-                                    deviceDetailContent.includes('animate-spin') &&
-                                    deviceDetailContent.includes('Loading device');
+    const deviceDetailContent = fs.readFileSync(
+      'packages/app/src/components/DeviceDetail.tsx',
+      'utf8'
+    );
+    const hasDeviceDetailLoading =
+      deviceDetailContent.includes('if (loading)') &&
+      deviceDetailContent.includes('animate-spin') &&
+      deviceDetailContent.includes('Loading device');
 
     if (hasDeviceDetailLoading) {
       console.log('   ✅ DeviceDetail: Has loading state with spinner and text');
@@ -69,7 +78,7 @@ async function testLoadingStates() {
     browser = await puppeteer.launch({
       headless: false,
       defaultViewport: { width: 1280, height: 800 },
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
 
     const page = await browser.newPage();
@@ -77,20 +86,21 @@ async function testLoadingStates() {
     console.log('   → Opening app at http://localhost:8085');
     await page.goto('http://localhost:8085', {
       waitUntil: 'networkidle0',
-      timeout: 15000
+      timeout: 15000,
     });
 
     // Take screenshot of loaded state
     await page.screenshot({
       path: 'verification/feature-104-loaded.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('   ✓ Screenshot saved: feature-104-loaded.png');
 
     // Verify the page loaded successfully
     const hasContent = await page.evaluate(() => {
-      return document.body.textContent.includes('Devices') ||
-             document.body.textContent.includes('Caleo');
+      return (
+        document.body.textContent.includes('Devices') || document.body.textContent.includes('Caleo')
+      );
     });
 
     if (hasContent) {
@@ -154,7 +164,7 @@ async function testLoadingStates() {
       offline: false,
       downloadThroughput: 10000, // 10kb/s
       uploadThroughput: 10000,
-      latency: 2000 // 2 seconds
+      latency: 2000, // 2 seconds
     });
 
     console.log('   → Reloading with simulated slow network (2s latency)...');
@@ -163,7 +173,7 @@ async function testLoadingStates() {
     const reloadPromise = page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
 
     // Give it a moment to start loading
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Try to capture the loading state
     try {
@@ -177,7 +187,7 @@ async function testLoadingStates() {
         // Take screenshot during loading
         await page.screenshot({
           path: 'verification/feature-104-loading-slow-network.png',
-          fullPage: true
+          fullPage: true,
         });
         console.log('   ✓ Screenshot saved: feature-104-loading-slow-network.png');
       } else {
@@ -197,19 +207,18 @@ async function testLoadingStates() {
       offline: false,
       downloadThroughput: -1,
       uploadThroughput: -1,
-      latency: 0
+      latency: 0,
     });
 
     // Final screenshot
     await page.screenshot({
       path: 'verification/feature-104-final.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('   ✓ Screenshot saved: feature-104-final.png');
 
     console.log('   ✅ Slow network test completed');
     testsPassed++;
-
   } catch (error) {
     console.error('\n❌ Test failed with error:', error.message);
     testsFailed++;
@@ -245,7 +254,7 @@ async function testLoadingStates() {
 }
 
 // Run the test
-testLoadingStates().catch(error => {
+testLoadingStates().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

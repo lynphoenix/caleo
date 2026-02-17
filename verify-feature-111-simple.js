@@ -5,19 +5,19 @@ async function testZustandSimple() {
 
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   const page = await browser.newPage();
 
   // Capture errors
-  page.on('console', msg => {
+  page.on('console', (msg) => {
     if (msg.type() === 'error') {
       console.log('   Console error:', msg.text());
     }
   });
 
-  page.on('pageerror', error => {
+  page.on('pageerror', (error) => {
     console.log('   Page error:', error.message);
   });
 
@@ -26,9 +26,9 @@ async function testZustandSimple() {
     console.log('Step 1: Loading app...');
     await page.goto('http://localhost:8085', {
       waitUntil: 'networkidle0',
-      timeout: 10000
+      timeout: 10000,
     });
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     await page.screenshot({ path: 'verification/zustand-step1-home.png' });
     console.log('   ✅ App loaded');
 
@@ -39,11 +39,14 @@ async function testZustandSimple() {
       throw new Error('No devices found');
     }
 
-    const firstDeviceId = await page.evaluate(el => el.getAttribute('data-device-id'), deviceCards[0]);
+    const firstDeviceId = await page.evaluate(
+      (el) => el.getAttribute('data-device-id'),
+      deviceCards[0]
+    );
     console.log(`   📝 Device ID: ${firstDeviceId}`);
 
     await deviceCards[0].click();
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     await page.screenshot({ path: 'verification/zustand-step2-detail.png' });
     console.log('   ✅ Device detail page loaded');
 
@@ -57,7 +60,7 @@ async function testZustandSimple() {
     // Step 3: Go back
     console.log('\nStep 3: Going back to device list...');
     await page.goBack();
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
     await page.screenshot({ path: 'verification/zustand-step3-back.png' });
     console.log('   ✅ Back at device list');
 
@@ -66,7 +69,7 @@ async function testZustandSimple() {
     const deviceSelector = `[data-device-id="${firstDeviceId}"]`;
     await page.waitForSelector(deviceSelector, { timeout: 5000 });
     await page.click(deviceSelector);
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
     await page.screenshot({ path: 'verification/zustand-step4-detail-again.png' });
     console.log('   ✅ Device detail page loaded again');
 
@@ -94,7 +97,6 @@ async function testZustandSimple() {
       console.log('❌ Feature 111 TEST FAILED');
       return 1;
     }
-
   } catch (error) {
     console.error('❌ Test failed:', error.message);
     await page.screenshot({ path: 'verification/zustand-error.png' });
@@ -105,8 +107,8 @@ async function testZustandSimple() {
 }
 
 testZustandSimple()
-  .then(code => process.exit(code))
-  .catch(err => {
+  .then((code) => process.exit(code))
+  .catch((err) => {
     console.error('Fatal error:', err);
     process.exit(1);
   });

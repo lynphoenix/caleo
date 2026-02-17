@@ -34,7 +34,7 @@ async function createSession(authToken: string, deviceId: string, title: string)
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       deviceId,
@@ -46,12 +46,17 @@ async function createSession(authToken: string, deviceId: string, title: string)
   return data.session;
 }
 
-async function createPermission(authToken: string, sessionId: string, action: string, timeout = 30000) {
+async function createPermission(
+  authToken: string,
+  sessionId: string,
+  action: string,
+  timeout = 30000
+) {
   const response = await fetch(`${API_BASE_URL}/api/permissions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       sessionId,
@@ -68,7 +73,7 @@ async function getPermission(authToken: string, permissionId: string) {
   const response = await fetch(`${API_BASE_URL}/api/permissions/${permissionId}`, {
     method: 'GET',
     headers: {
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
   });
   const data = await response.json();
@@ -271,8 +276,12 @@ test.describe('Permission Request and Approval Workflow', () => {
     }
 
     // Approve first, reject second, let third timeout
-    await page.locator(`[data-permission-id="${permissions[0].id}"] [data-action="approve"]`).click();
-    await page.locator(`[data-permission-id="${permissions[1].id}"] [data-action="reject"]`).click();
+    await page
+      .locator(`[data-permission-id="${permissions[0].id}"] [data-action="approve"]`)
+      .click();
+    await page
+      .locator(`[data-permission-id="${permissions[1].id}"] [data-action="reject"]`)
+      .click();
 
     await page.waitForTimeout(1000);
 
@@ -295,7 +304,7 @@ test.describe('Permission Request and Approval Workflow', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${authToken}`,
+        Authorization: `Bearer ${authToken}`,
       },
       body: JSON.stringify({
         sessionId: session.id,

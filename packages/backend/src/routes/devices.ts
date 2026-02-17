@@ -21,103 +21,100 @@ type DeviceRegistrationBody = z.infer<typeof DeviceRegistrationSchema>;
 export default async function deviceRoutes(fastify: FastifyInstance) {
   // POST /api/devices/register
   // Register a new device or update existing device status
-  fastify.post(
-    '/api/devices/register',
-    async (request: FastifyRequest, reply: FastifyReply) => {
-      try {
-        // Validate request body
-        const validatedData = DeviceRegistrationSchema.parse(request.body) as DeviceRegistrationBody;
-        const { authToken, hostname, platform, type } = validatedData;
+  fastify.post('/api/devices/register', async (request: FastifyRequest, reply: FastifyReply) => {
+    try {
+      // Validate request body
+      const validatedData = DeviceRegistrationSchema.parse(request.body) as DeviceRegistrationBody;
+      const { authToken, hostname, platform, type } = validatedData;
 
-        fastify.log.info({ authToken, hostname, platform, type }, 'Device registration request');
+      fastify.log.info({ authToken, hostname, platform, type }, 'Device registration request');
 
-        // Find or create user by authToken
-        let user = await prisma.user.findUnique({
-          where: { authToken },
-        });
+      // Find or create user by authToken
+      let user = await prisma.user.findUnique({
+        where: { authToken },
+      });
 
-        if (!user) {
-          fastify.log.info({ authToken }, 'Creating new user for authToken');
-          user = await prisma.user.create({
-            data: { authToken },
-          });
-        }
-
-        // Check if device already exists for this user and hostname
-        let device = await prisma.device.findFirst({
-          where: {
-            userId: user.id,
-            hostname,
-          },
-        });
-
-        if (device) {
-          // Device exists - update lastSeenAt and status
-          fastify.log.info({ deviceId: device.id }, 'Updating existing device');
-          device = await prisma.device.update({
-            where: { id: device.id },
-            data: {
-              status: 'online',
-              lastSeenAt: new Date(),
-              platform, // Update platform in case it changed
-              type, // Update type in case it changed
-            },
-          });
-        } else {
-          // Create new device
-          fastify.log.info({ userId: user.id, hostname }, 'Creating new device');
-          device = await prisma.device.create({
-            data: {
-              userId: user.id,
-              hostname,
-              platform,
-              type,
-              status: 'online',
-              lastSeenAt: new Date(),
-            },
-          });
-        }
-
-        fastify.log.info({ deviceId: device.id }, 'Device registered successfully');
-
-        return reply.status(200).send({
-          success: true,
-          device: {
-            id: device.id,
-            userId: device.userId,
-            hostname: device.hostname,
-            platform: device.platform,
-            type: device.type,
-            status: device.status,
-            lastSeenAt: device.lastSeenAt,
-            createdAt: device.createdAt,
-            updatedAt: device.updatedAt,
-            authToken: authToken, // Include authToken for Socket.io authentication
-          },
-        });
-      } catch (error) {
-        // Handle validation errors
-        if (error instanceof z.ZodError) {
-          const firstError = error.errors[0];
-          fastify.log.warn({ error: error.errors }, 'Validation error');
-          return reply.status(400).send({
-            success: false,
-            error: 'Validation error',
-            message: firstError.message,
-            details: error.errors,
-          });
-        }
-
-        // Handle other errors
-        fastify.log.error({ error }, 'Device registration error');
-        return reply.status(500).send({
-          success: false,
-          error: 'Internal server error',
-          message: 'Failed to register device',
+      if (!user) {
+        fastify.log.info({ authToken }, 'Creating new user for authToken');
+        user = await prisma.user.create({
+          data: { authToken },
         });
       }
+
+      // Check if device already exists for this user and hostname
+      let device = await prisma.device.findFirst({
+        where: {
+          userId: user.id,
+          hostname,
+        },
+      });
+
+      if (device) {
+        // Device exists - update lastSeenAt and status
+        fastify.log.info({ deviceId: device.id }, 'Updating existing device');
+        device = await prisma.device.update({
+          where: { id: device.id },
+          data: {
+            status: 'online',
+            lastSeenAt: new Date(),
+            platform, // Update platform in case it changed
+            type, // Update type in case it changed
+          },
+        });
+      } else {
+        // Create new device
+        fastify.log.info({ userId: user.id, hostname }, 'Creating new device');
+        device = await prisma.device.create({
+          data: {
+            userId: user.id,
+            hostname,
+            platform,
+            type,
+            status: 'online',
+            lastSeenAt: new Date(),
+          },
+        });
+      }
+
+      fastify.log.info({ deviceId: device.id }, 'Device registered successfully');
+
+      return reply.status(200).send({
+        success: true,
+        device: {
+          id: device.id,
+          userId: device.userId,
+          hostname: device.hostname,
+          platform: device.platform,
+          type: device.type,
+          status: device.status,
+          lastSeenAt: device.lastSeenAt,
+          createdAt: device.createdAt,
+          updatedAt: device.updatedAt,
+          authToken: authToken, // Include authToken for Socket.io authentication
+        },
+      });
+    } catch (error) {
+      // Handle validation errors
+      if (error instanceof z.ZodError) {
+        const firstError = error.errors[0];
+        fastify.log.warn({ error: error.errors }, 'Validation error');
+        return reply.status(400).send({
+          success: false,
+          error: 'Validation error',
+          message: firstError.message,
+          details: error.errors,
+        });
+      }
+
+      // Handle other errors
+      fastify.log.error({ error }, 'Device registration error');
+      return reply.status(500).send({
+        success: false,
+        error: 'Internal server error',
+        message: 'Failed to register device',
+      });
     }
-  );
+  });
 
   // GET /api/devices
   // List all devices (optionally filtered by authToken)
@@ -171,9 +168,7 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
 
   // GET /api/devices/:id
   // Get a specific device by ID
-  fastify.get(
-    '/api/devices/:id',
-    async (request: FastifyRequest, reply: FastifyReply) => {
+  fastify.get('/api/devices/:id', async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 
@@ -218,44 +213,45 @@ export default async function deviceRoutes(fastify: FastifyInstance) {
     '/api/devices/:id',
     { preHandler: [authenticateJWT, authorizeDeviceOwnership] },
     async (request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const { id } = request.params as { id: string };
-      const { status } = request.body as { status?: string };
+      try {
+        const { id } = request.params as { id: string };
+        const { status } = request.body as { status?: string };
 
-      if (status && !['online', 'offline'].includes(status)) {
-        return reply.status(400).send({
+        if (status && !['online', 'offline'].includes(status)) {
+          return reply.status(400).send({
+            success: false,
+            error: 'Validation error',
+            message: 'status must be one of: online, offline',
+          });
+        }
+
+        const device = await prisma.device.update({
+          where: { id },
+          data: {
+            ...(status && { status }),
+            lastSeenAt: new Date(),
+          },
+        });
+
+        return reply.status(200).send({
+          success: true,
+          device,
+        });
+      } catch (error: any) {
+        if (error.code === 'P2025') {
+          return reply.status(404).send({
+            success: false,
+            error: 'Device not found',
+          });
+        }
+
+        fastify.log.error({ error }, 'Error updating device');
+        return reply.status(500).send({
           success: false,
-          error: 'Validation error',
-          message: 'status must be one of: online, offline',
+          error: 'Internal server error',
+          message: 'Failed to update device',
         });
       }
-
-      const device = await prisma.device.update({
-        where: { id },
-        data: {
-          ...(status && { status }),
-          lastSeenAt: new Date(),
-        },
-      });
-
-      return reply.status(200).send({
-        success: true,
-        device,
-      });
-    } catch (error: any) {
-      if (error.code === 'P2025') {
-        return reply.status(404).send({
-          success: false,
-          error: 'Device not found',
-        });
-      }
-
-      fastify.log.error({ error }, 'Error updating device');
-      return reply.status(500).send({
-        success: false,
-        error: 'Internal server error',
-        message: 'Failed to update device',
-      });
     }
-  });
+  );
 }

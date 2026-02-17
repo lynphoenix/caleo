@@ -19,18 +19,20 @@ async function apiRequest(method, path, data) {
     const url = new URL(path, API_URL);
     const options = {
       method,
-      headers: {'Content-Type': 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
     };
 
     const req = http.request(url, options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const json = JSON.parse(body);
           if (res.statusCode >= 400) reject(new Error(`HTTP ${res.statusCode}`));
           else resolve(json);
-        } catch (e) { reject(e); }
+        } catch (e) {
+          reject(e);
+        }
       });
     });
 
@@ -47,10 +49,15 @@ async function testFrontendMessageReception() {
   console.log('📋 Setup: Creating device and session...');
   const authToken = 'frontend-test-' + Date.now();
   const device = await apiRequest('POST', '/api/devices/register', {
-    authToken, hostname: 'Frontend-Test', platform: 'macos', type: 'desktop',
+    authToken,
+    hostname: 'Frontend-Test',
+    platform: 'macos',
+    type: 'desktop',
   });
   const session = await apiRequest('POST', '/api/sessions', {
-    deviceId: device.device.id, title: 'Frontend Test', workingDirectory: '/test',
+    deviceId: device.device.id,
+    title: 'Frontend Test',
+    workingDirectory: '/test',
   });
   console.log(`   ✅ Device: ${device.device.id}`);
   console.log(`   ✅ Session: ${session.session.id}\n`);
@@ -113,31 +120,35 @@ async function testFrontendMessageReception() {
   const messageContent = '🎉 Test message from device at ' + new Date().toISOString();
 
   await new Promise((resolve, reject) => {
-    deviceSocket.emit('message:stream', {
-      sessionId: session.session.id,
-      role: 'user',
-      content: messageContent,
-      timestamp: new Date().toISOString(),
-    }, (response) => {
-      if (response?.success) {
-        console.log(`   ✅ Message sent: ${response.message.id}\n`);
-        resolve();
-      } else {
-        reject(new Error('Failed: ' + response?.error));
+    deviceSocket.emit(
+      'message:stream',
+      {
+        sessionId: session.session.id,
+        role: 'user',
+        content: messageContent,
+        timestamp: new Date().toISOString(),
+      },
+      (response) => {
+        if (response?.success) {
+          console.log(`   ✅ Message sent: ${response.message.id}\n`);
+          resolve();
+        } else {
+          reject(new Error('Failed: ' + response?.error));
+        }
       }
-    });
+    );
     setTimeout(() => reject(new Error('Timeout')), 5000);
   });
 
   // Step 6: Wait and verify frontend received the message
   console.log('6️⃣  Waiting for frontend to receive message...');
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  await new Promise((resolve) => setTimeout(resolve, 1000));
 
   if (receivedMessages.length === 0) {
     throw new Error('❌ Frontend did NOT receive any messages!');
   }
 
-  const received = receivedMessages.find(m => m.content === messageContent);
+  const received = receivedMessages.find((m) => m.content === messageContent);
   if (!received) {
     throw new Error('❌ Frontend did not receive the correct message!');
   }
@@ -159,7 +170,7 @@ async function testFrontendMessageReception() {
   console.log('   4. Frontend receives message in real-time ✅\n');
 }
 
-testFrontendMessageReception().catch(err => {
+testFrontendMessageReception().catch((err) => {
   console.error('\n❌ Test failed:', err.message);
   process.exit(1);
 });

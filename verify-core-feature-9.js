@@ -7,7 +7,7 @@ async function testDeviceRegistration() {
     authToken: 'test-token-' + Date.now(),
     hostname: 'Test-MacBook-Pro',
     platform: 'macos',
-    type: 'desktop'
+    type: 'desktop',
   });
 
   const options = {
@@ -17,8 +17,8 @@ async function testDeviceRegistration() {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Content-Length': Buffer.byteLength(payload)
-    }
+      'Content-Length': Buffer.byteLength(payload),
+    },
   };
 
   return new Promise((resolve, reject) => {

@@ -6,34 +6,37 @@ console.log('Testing servers are responding...\n');
 
 async function testEndpoint(port, path, name) {
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: 'localhost',
-      port: port,
-      path: path,
-      method: 'GET',
-      timeout: 5000
-    }, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode === 200 || res.statusCode === 304) {
-          console.log(`✅ ${name} - Status: ${res.statusCode}`);
-          if (data) {
-            try {
-              const parsed = JSON.parse(data);
-              if (parsed.status) {
-                console.log(`   Response: ${JSON.stringify(parsed, null, 2)}`);
+    const req = http.request(
+      {
+        hostname: 'localhost',
+        port: port,
+        path: path,
+        method: 'GET',
+        timeout: 5000,
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          if (res.statusCode === 200 || res.statusCode === 304) {
+            console.log(`✅ ${name} - Status: ${res.statusCode}`);
+            if (data) {
+              try {
+                const parsed = JSON.parse(data);
+                if (parsed.status) {
+                  console.log(`   Response: ${JSON.stringify(parsed, null, 2)}`);
+                }
+              } catch (e) {
+                // Not JSON, that's ok
               }
-            } catch (e) {
-              // Not JSON, that's ok
             }
+            resolve();
+          } else {
+            reject(new Error(`${name} returned status: ${res.statusCode}`));
           }
-          resolve();
-        } else {
-          reject(new Error(`${name} returned status: ${res.statusCode}`));
-        }
-      });
-    });
+        });
+      }
+    );
 
     req.on('error', (err) => {
       reject(new Error(`${name} error: ${err.message}`));

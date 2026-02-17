@@ -14,12 +14,7 @@ console.log('  ✅ validateConfig function exists');
 
 // Test 2: Validation checks for critical variables
 console.log('\nTest 2: Validation checks critical environment variables');
-const requiredChecks = [
-  'PORT',
-  'DATABASE_URL',
-  'JWT_SECRET',
-  'production'
-];
+const requiredChecks = ['PORT', 'DATABASE_URL', 'JWT_SECRET', 'production'];
 
 for (const check of requiredChecks) {
   if (!configContent.includes(check)) {
@@ -50,7 +45,7 @@ console.log('\nTest 5: .env.example files exist for guidance');
 const envExamples = [
   'packages/backend/.env.example',
   'packages/app/.env.example',
-  'packages/cli/.env.example'
+  'packages/cli/.env.example',
 ];
 
 for (const envFile of envExamples) {

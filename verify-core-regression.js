@@ -4,18 +4,22 @@ console.log('🧪 Core Feature Verification Test\n');
 
 async function testEndpoint(url, name) {
   return new Promise((resolve, reject) => {
-    http.get(url, (res) => {
-      if (res.statusCode === 200 || res.statusCode === 304) {
-        console.log(`✅ ${name} - Status: ${res.statusCode}`);
-        resolve();
-      } else {
-        reject(new Error(`${name} returned status: ${res.statusCode}`));
-      }
-      res.resume(); // Consume data
-    }).on('error', reject).setTimeout(5000).on('timeout', function() {
-      this.destroy();
-      reject(new Error(`${name} timeout`));
-    });
+    http
+      .get(url, (res) => {
+        if (res.statusCode === 200 || res.statusCode === 304) {
+          console.log(`✅ ${name} - Status: ${res.statusCode}`);
+          resolve();
+        } else {
+          reject(new Error(`${name} returned status: ${res.statusCode}`));
+        }
+        res.resume(); // Consume data
+      })
+      .on('error', reject)
+      .setTimeout(5000)
+      .on('timeout', function () {
+        this.destroy();
+        reject(new Error(`${name} timeout`));
+      });
   });
 }
 

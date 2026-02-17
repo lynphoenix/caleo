@@ -10,14 +10,14 @@ function makeRequest(url, options = {}) {
       method: options.method || 'GET',
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers
+        ...options.headers,
       },
-      timeout: 5000
+      timeout: 5000,
     };
 
     const req = http.request(reqOptions, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           const jsonData = data ? JSON.parse(data) : {};
@@ -52,8 +52,8 @@ async function test() {
         authToken: 'test-token-' + Date.now(),
         hostname: 'Test-Device',
         platform: 'macos',
-        type: 'desktop'
-      }
+        type: 'desktop',
+      },
     });
     console.log('✅ Device registered:', JSON.stringify(device, null, 2));
 

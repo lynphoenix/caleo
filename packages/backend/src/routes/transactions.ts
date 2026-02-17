@@ -21,7 +21,10 @@ export default async function transactionRoutes(fastify: FastifyInstance) {
     '/api/transactions/test-rollback',
     async (request: FastifyRequest, reply: FastifyReply) => {
       try {
-        const { authToken, deviceHostname } = request.body as { authToken: string; deviceHostname: string };
+        const { authToken, deviceHostname } = request.body as {
+          authToken: string;
+          deviceHostname: string;
+        };
 
         if (!authToken || !deviceHostname) {
           return reply.status(400).send({

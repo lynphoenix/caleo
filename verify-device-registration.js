@@ -139,7 +139,7 @@ async function testFeature11() {
   console.log('Step 1: Create user with auth token (implicit via registration)');
   console.log(`  Auth token: ${authToken}`);
 
-  console.log('\nStep 2: Register device with user\'s auth token');
+  console.log("\nStep 2: Register device with user's auth token");
   const payload = {
     authToken,
     hostname: 'User-Device',
@@ -207,7 +207,10 @@ async function testFeature12() {
 
   console.log('\nStep 3: Verify error message mentions authToken');
   const errorMessage = response.data.message || response.data.error || '';
-  if (errorMessage.toLowerCase().includes('authtoken') || errorMessage.toLowerCase().includes('required')) {
+  if (
+    errorMessage.toLowerCase().includes('authtoken') ||
+    errorMessage.toLowerCase().includes('required')
+  ) {
     console.log(`  ✅ Error message mentions authToken: "${errorMessage}"`);
   } else {
     console.log(`  ❌ Error message doesn't mention authToken: "${errorMessage}"`);
@@ -357,7 +360,6 @@ async function runAllTests() {
 
     // Test Feature 15 (independent)
     results[15] = await testFeature15();
-
   } catch (error) {
     console.error('\n❌ Test error:', error);
   } finally {

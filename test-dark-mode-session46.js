@@ -32,7 +32,6 @@ async function testDarkMode() {
       console.log('4. Check localStorage for "caleo-theme" key');
       console.log('5. Verify no white flash on load');
       console.log('6. Test all pages in both modes');
-
     } else {
       console.log('❌ Frontend returned:', response.status);
     }

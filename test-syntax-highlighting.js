@@ -13,11 +13,16 @@ async function testSyntaxHighlighting() {
     await page.waitForTimeout(3000);
 
     // Take an updated full page screenshot
-    await page.screenshot({ path: 'verification/code-blocks-with-highlighting.png', fullPage: true });
+    await page.screenshot({
+      path: 'verification/code-blocks-with-highlighting.png',
+      fullPage: true,
+    });
     console.log('✓ Screenshot saved: code-blocks-with-highlighting.png');
 
     // Check for syntax highlighter elements
-    const syntaxHighlighter = await page.locator('.language-javascript, .language-python, .language-typescript').count();
+    const syntaxHighlighter = await page
+      .locator('.language-javascript, .language-python, .language-typescript')
+      .count();
     console.log(`\nFound ${syntaxHighlighter} syntax-highlighted code blocks`);
 
     // Take close-up screenshots of each code block
@@ -28,8 +33,13 @@ async function testSyntaxHighlighting() {
       await codeBlocks[i].scrollIntoViewIfNeeded();
       await page.waitForTimeout(500);
 
-      const language = await codeBlocks[i].locator('.text-gray-400.font-mono').first().textContent();
-      await codeBlocks[i].screenshot({ path: `verification/code-block-highlighted-${i + 1}-${language}.png` });
+      const language = await codeBlocks[i]
+        .locator('.text-gray-400.font-mono')
+        .first()
+        .textContent();
+      await codeBlocks[i].screenshot({
+        path: `verification/code-block-highlighted-${i + 1}-${language}.png`,
+      });
       console.log(`✓ Screenshot saved: code-block-highlighted-${i + 1}-${language}.png`);
     }
 
@@ -65,7 +75,6 @@ async function testSyntaxHighlighting() {
       console.log('❌ Syntax highlighting NOT detected');
       console.log('   - All text appears to be the same color');
     }
-
   } catch (error) {
     console.error('Error:', error);
   } finally {

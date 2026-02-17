@@ -1,0 +1,21 @@
+Fix TypeScript compilation errors in backend logging
+
+Fixed Pino logger call signatures across backend codebase:
+- Changed from log.method(msg, obj) to log.method(obj, msg)
+- Fixed null vs undefined type mismatches for JWT email parameter
+- All backend files now compile without TypeScript errors
+
+Files modified:
+- socket/handlers.ts: 10 logging calls fixed
+- routes/permissions.ts: 6 logging calls fixed
+- routes/auth.ts: 2 null coalescing fixes for email parameter
+
+Impact:
+- Backend builds successfully with tsc
+- Test coverage collection now works properly
+- No functional changes, only type safety improvements
+
+Note: Test coverage is still at 6.9% (need more tests to reach 70%)
+Test isolation issues remain a blocker for comprehensive test suite.
+
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>

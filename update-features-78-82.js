@@ -9,13 +9,13 @@ const featuresToUpdate = [
   'Frontend session list updates in real-time when new session created',
   'Frontend session card shows session title',
   'Frontend session card shows working directory',
-  'Frontend session card shows status badge'
+  'Frontend session card shows status badge',
 ];
 
 let updated = 0;
 
 // Update features
-featureList.forEach(feature => {
+featureList.forEach((feature) => {
   if (featuresToUpdate.includes(feature.description)) {
     feature.passes = true;
     updated++;
@@ -30,10 +30,10 @@ console.log(`\n✅ Updated ${updated} features to passing`);
 
 // Count totals
 const total = featureList.length;
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const failing = total - passing;
 
 console.log(`\n📊 Feature Status:`);
 console.log(`   Total: ${total}`);
-console.log(`   Passing: ${passing} (${((passing/total)*100).toFixed(1)}%)`);
+console.log(`   Passing: ${passing} (${((passing / total) * 100).toFixed(1)}%)`);
 console.log(`   Failing: ${failing}`);

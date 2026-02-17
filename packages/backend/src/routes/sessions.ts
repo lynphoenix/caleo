@@ -38,14 +38,14 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
 
       // Verify device exists
       const device = await prisma.device.findUnique({
-        where: { id: body.deviceId }
+        where: { id: body.deviceId },
       });
 
       if (!device) {
         return reply.code(404).send({
           success: false,
           error: 'Device not found',
-          message: `Device with id ${body.deviceId} does not exist`
+          message: `Device with id ${body.deviceId} does not exist`,
         });
       }
 
@@ -57,26 +57,25 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
           workingDirectory: body.workingDirectory,
           status: 'active',
           startedAt: new Date(),
-        }
+        },
       });
 
       fastify.log.info(`Session created: ${session.id}`);
 
       return reply.code(201).send({
         success: true,
-        session
+        session,
       });
-
     } catch (error: any) {
       if (error instanceof z.ZodError) {
         fastify.log.error('Validation error');
         return reply.code(400).send({
           success: false,
           error: 'Validation error',
-          details: error.errors.map(e => ({
+          details: error.errors.map((e) => ({
             field: e.path.join('.'),
-            message: e.message
-          }))
+            message: e.message,
+          })),
         });
       }
 
@@ -84,7 +83,7 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
       return reply.code(500).send({
         success: false,
         error: 'Internal server error',
-        message: error.message
+        message: error.message,
       });
     }
   });
@@ -117,10 +116,10 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
               id: true,
               hostname: true,
               platform: true,
-              status: true
-            }
-          }
-        }
+              status: true,
+            },
+          },
+        },
       });
 
       const total = await prisma.session.count({ where });
@@ -130,19 +129,18 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
         sessions,
         total,
         limit: query.limit || 50,
-        offset: query.offset || 0
+        offset: query.offset || 0,
       });
-
     } catch (error: any) {
       if (error instanceof z.ZodError) {
         fastify.log.error('Validation error');
         return reply.code(400).send({
           success: false,
           error: 'Validation error',
-          details: error.errors.map(e => ({
+          details: error.errors.map((e) => ({
             field: e.path.join('.'),
-            message: e.message
-          }))
+            message: e.message,
+          })),
         });
       }
 
@@ -150,15 +148,13 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
       return reply.code(500).send({
         success: false,
         error: 'Internal server error',
-        message: error.message
+        message: error.message,
       });
     }
   });
 
   // GET /api/sessions/:id - Get session details
-  fastify.get(
-    '/api/sessions/:id',
-    async (request: FastifyRequest, reply: FastifyReply) => {
+  fastify.get('/api/sessions/:id', async (request: FastifyRequest, reply: FastifyReply) => {
     try {
       const { id } = request.params as { id: string };
 
@@ -171,7 +167,7 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
         return reply.code(200).send({
           success: true,
           session: cachedSession,
-          cached: true
+          cached: true,
         });
       }
 
@@ -185,17 +181,17 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
               id: true,
               hostname: true,
               platform: true,
-              status: true
-            }
-          }
-        }
+              status: true,
+            },
+          },
+        },
       });
 
       if (!session) {
         return reply.code(404).send({
           success: false,
           error: 'Session not found',
-          message: `Session with id ${id} does not exist`
+          message: `Session with id ${id} does not exist`,
         });
       }
 
@@ -204,15 +200,14 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
 
       return reply.code(200).send({
         success: true,
-        session
+        session,
       });
-
     } catch (error: any) {
       fastify.log.error('Error getting session:', error);
       return reply.code(500).send({
         success: false,
         error: 'Internal server error',
-        message: error.message
+        message: error.message,
       });
     }
   });
@@ -222,123 +217,123 @@ export default async function sessionRoutes(fastify: FastifyInstance) {
     '/api/sessions/:id',
     { preHandler: [authenticateJWT, authorizeSessionOwnership] },
     async (request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const { id } = request.params as { id: string };
-      const body = updateSessionSchema.parse(request.body);
+      try {
+        const { id } = request.params as { id: string };
+        const body = updateSessionSchema.parse(request.body);
 
-      fastify.log.info(`Updating session: ${id}`);
+        fastify.log.info(`Updating session: ${id}`);
 
-      // Check if session exists
-      const existingSession = await prisma.session.findUnique({
-        where: { id }
-      });
-
-      if (!existingSession) {
-        return reply.code(404).send({
-          success: false,
-          error: 'Session not found',
-          message: `Session with id ${id} does not exist`
+        // Check if session exists
+        const existingSession = await prisma.session.findUnique({
+          where: { id },
         });
-      }
 
-      // Build update data
-      const updateData: any = {};
-
-      if (body.status) {
-        updateData.status = body.status;
-
-        // If stopping, set endedAt
-        if (body.status === 'stopped' && !existingSession.endedAt) {
-          updateData.endedAt = new Date();
+        if (!existingSession) {
+          return reply.code(404).send({
+            success: false,
+            error: 'Session not found',
+            message: `Session with id ${id} does not exist`,
+          });
         }
-      }
 
-      if (body.title) {
-        updateData.title = body.title;
-      }
+        // Build update data
+        const updateData: any = {};
 
-      if (body.endedAt) {
-        updateData.endedAt = new Date(body.endedAt);
-      }
+        if (body.status) {
+          updateData.status = body.status;
 
-      // Update session
-      const session = await prisma.session.update({
-        where: { id },
-        data: updateData
-      });
+          // If stopping, set endedAt
+          if (body.status === 'stopped' && !existingSession.endedAt) {
+            updateData.endedAt = new Date();
+          }
+        }
 
-      // Invalidate cache
-      await cacheService.invalidateSession(id);
+        if (body.title) {
+          updateData.title = body.title;
+        }
 
-      fastify.log.info(`Session updated: ${id}`);
+        if (body.endedAt) {
+          updateData.endedAt = new Date(body.endedAt);
+        }
 
-      return reply.code(200).send({
-        success: true,
-        session
-      });
+        // Update session
+        const session = await prisma.session.update({
+          where: { id },
+          data: updateData,
+        });
 
-    } catch (error: any) {
-      if (error instanceof z.ZodError) {
-        fastify.log.error('Validation error');
-        return reply.code(400).send({
+        // Invalidate cache
+        await cacheService.invalidateSession(id);
+
+        fastify.log.info(`Session updated: ${id}`);
+
+        return reply.code(200).send({
+          success: true,
+          session,
+        });
+      } catch (error: any) {
+        if (error instanceof z.ZodError) {
+          fastify.log.error('Validation error');
+          return reply.code(400).send({
+            success: false,
+            error: 'Validation error',
+            details: error.errors.map((e) => ({
+              field: e.path.join('.'),
+              message: e.message,
+            })),
+          });
+        }
+
+        fastify.log.error('Error updating session:', error);
+        return reply.code(500).send({
           success: false,
-          error: 'Validation error',
-          details: error.errors.map(e => ({
-            field: e.path.join('.'),
-            message: e.message
-          }))
+          error: 'Internal server error',
+          message: error.message,
         });
       }
-
-      fastify.log.error('Error updating session:', error);
-      return reply.code(500).send({
-        success: false,
-        error: 'Internal server error',
-        message: error.message
-      });
     }
-  });
+  );
 
   // DELETE /api/sessions/:id - Delete session (requires authentication and ownership)
   fastify.delete(
     '/api/sessions/:id',
     { preHandler: [authenticateJWT, authorizeSessionOwnership] },
     async (request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const { id } = request.params as { id: string };
+      try {
+        const { id } = request.params as { id: string };
 
-      fastify.log.info(`Deleting session: ${id}`);
+        fastify.log.info(`Deleting session: ${id}`);
 
-      const session = await prisma.session.findUnique({
-        where: { id }
-      });
+        const session = await prisma.session.findUnique({
+          where: { id },
+        });
 
-      if (!session) {
-        return reply.code(404).send({
+        if (!session) {
+          return reply.code(404).send({
+            success: false,
+            error: 'Session not found',
+            message: `Session with id ${id} does not exist`,
+          });
+        }
+
+        await prisma.session.delete({
+          where: { id },
+        });
+
+        fastify.log.info(`Session deleted: ${id}`);
+
+        return reply.code(200).send({
+          success: true,
+          message: 'Session deleted successfully',
+        });
+      } catch (error: any) {
+        fastify.log.error('Error deleting session:', error);
+        return reply.code(500).send({
           success: false,
-          error: 'Session not found',
-          message: `Session with id ${id} does not exist`
+          error: 'Internal server error',
+          message: error.message,
         });
       }
-
-      await prisma.session.delete({
-        where: { id }
-      });
-
-      fastify.log.info(`Session deleted: ${id}`);
-
-      return reply.code(200).send({
-        success: true,
-        message: 'Session deleted successfully'
-      });
-
-    } catch (error: any) {
-      fastify.log.error('Error deleting session:', error);
-      return reply.code(500).send({
-        success: false,
-        error: 'Internal server error',
-        message: error.message
-      });
     }
-  });
+  );
 }

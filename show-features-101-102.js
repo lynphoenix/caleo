@@ -2,7 +2,7 @@ const fs = require('fs');
 
 const data = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
-[100, 101].forEach(idx => {
+[100, 101].forEach((idx) => {
   const test = data[idx];
   console.log(`\n${'='.repeat(70)}`);
   console.log(`Feature ${idx + 1}: ${test.description}`);

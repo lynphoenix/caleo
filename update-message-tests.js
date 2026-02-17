@@ -8,12 +8,12 @@ const messagingTests = [
   'Multiple messages stream in correct order',
   'Long messages display correctly with scrolling',
   'Message timestamps display correctly',
-  'Auto-scroll to latest message'
+  'Auto-scroll to latest message',
 ];
 
 let updated = 0;
-data.forEach(test => {
-  if (messagingTests.some(t => test.description.includes(t))) {
+data.forEach((test) => {
+  if (messagingTests.some((t) => test.description.includes(t))) {
     if (!test.passes) {
       test.passes = true;
       updated++;
@@ -26,6 +26,6 @@ fs.writeFileSync('feature_list.json', JSON.stringify(data, null, 2));
 console.log('\n✅ Updated', updated, 'message streaming tests to passing');
 
 // Show progress
-const passing = data.filter(t => t.passes).length;
+const passing = data.filter((t) => t.passes).length;
 const total = data.length;
-console.log(`📊 Progress: ${passing}/${total} (${(passing/total*100).toFixed(1)}%)`);
+console.log(`📊 Progress: ${passing}/${total} (${((passing / total) * 100).toFixed(1)}%)`);

@@ -1,7 +1,7 @@
 const http = require('http');
 
 console.log('🧪 Testing Features 71-72: Frontend Device List');
-console.log('=' .repeat(70));
+console.log('='.repeat(70));
 
 let testsRun = 0;
 let testsPassed = 0;

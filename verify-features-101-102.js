@@ -10,16 +10,18 @@ function makeRequest(method, path, data = null) {
       method,
       headers: {
         'Content-Type': 'application/json',
-      }
+      },
     };
 
     const req = http.request(options, (res) => {
       let responseData = '';
-      res.on('data', (chunk) => { responseData += chunk; });
+      res.on('data', (chunk) => {
+        responseData += chunk;
+      });
       res.on('end', () => {
         resolve({
           statusCode: res.statusCode,
-          body: responseData ? JSON.parse(responseData) : null
+          body: responseData ? JSON.parse(responseData) : null,
         });
       });
     });
@@ -44,7 +46,7 @@ async function testFeature101() {
       authToken: 'test-timeout-' + Date.now(),
       hostname: 'timeout-test-device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (deviceResponse.statusCode !== 200) {
@@ -57,7 +59,7 @@ async function testFeature101() {
     const sessionResponse = await makeRequest('POST', '/api/sessions', {
       deviceId,
       title: 'Timeout Test Session',
-      workingDirectory: '/tmp/timeout-test'
+      workingDirectory: '/tmp/timeout-test',
     });
 
     if (sessionResponse.statusCode !== 201 && sessionResponse.statusCode !== 200) {
@@ -73,7 +75,7 @@ async function testFeature101() {
       sessionId,
       action: 'git_commit',
       prompt: 'Test timeout: should expire in 100ms',
-      timeout: 100
+      timeout: 100,
     });
 
     if (permissionResponse.statusCode !== 201) {
@@ -86,7 +88,7 @@ async function testFeature101() {
 
     // Step 3: Wait 150ms for timeout
     console.log('\nStep 3: Waiting 200ms for permission to timeout...');
-    await new Promise(resolve => setTimeout(resolve, 200));
+    await new Promise((resolve) => setTimeout(resolve, 200));
 
     // Step 4: Verify permission status is 'timeout'
     console.log('\nStep 4: Fetching permission to verify timeout status...');
@@ -112,7 +114,6 @@ async function testFeature101() {
       console.log('\n❌ Feature 101 TEST FAILED');
       return false;
     }
-
   } catch (error) {
     console.error('\n❌ Feature 101 TEST FAILED:', error.message);
     return false;
@@ -132,7 +133,7 @@ async function testFeature102() {
       authToken: 'test-notification-' + Date.now(),
       hostname: 'notification-test-device',
       platform: 'linux',
-      type: 'server'
+      type: 'server',
     });
 
     const deviceId = deviceResponse.body.device.id;
@@ -141,7 +142,7 @@ async function testFeature102() {
     const sessionResponse = await makeRequest('POST', '/api/sessions', {
       deviceId,
       title: 'Notification Test Session',
-      workingDirectory: '/tmp/notification-test'
+      workingDirectory: '/tmp/notification-test',
     });
 
     const sessionId = sessionResponse.body.session.id;
@@ -153,7 +154,7 @@ async function testFeature102() {
       sessionId,
       action: 'file_delete',
       prompt: 'Delete important file?',
-      timeout: 30000
+      timeout: 30000,
     });
 
     if (permissionResponse.statusCode !== 201) {
@@ -172,7 +173,7 @@ async function testFeature102() {
     }
 
     const permissions = listResponse.body.permissions;
-    const found = permissions.some(p => p.id === permissionId);
+    const found = permissions.some((p) => p.id === permissionId);
 
     if (found) {
       console.log('✅ Permission appears in pending list');
@@ -188,7 +189,6 @@ async function testFeature102() {
       console.log('\n❌ Feature 102 TEST FAILED');
       return false;
     }
-
   } catch (error) {
     console.error('\n❌ Feature 102 TEST FAILED:', error.message);
     return false;
@@ -201,7 +201,7 @@ async function runTests() {
 
   const results = {
     feature101: await testFeature101(),
-    feature102: await testFeature102()
+    feature102: await testFeature102(),
   };
 
   console.log('\n' + '='.repeat(70));

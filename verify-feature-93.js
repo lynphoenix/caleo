@@ -5,10 +5,14 @@ async function makeRequest(options, data = null) {
   return new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', (chunk) => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
-          resolve({ status: res.statusCode, data: body ? JSON.parse(body) : null, headers: res.headers });
+          resolve({
+            status: res.statusCode,
+            data: body ? JSON.parse(body) : null,
+            headers: res.headers,
+          });
         } catch (e) {
           resolve({ status: res.statusCode, data: body, headers: res.headers });
         }
@@ -32,7 +36,7 @@ async function verifyFeature93() {
       hostname: 'localhost',
       port: 8085,
       path: '/',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (frontendRes.status === 200) {
@@ -44,18 +48,21 @@ async function verifyFeature93() {
 
     // Step 2: Create test device and session with code block message
     console.log('Step 2: Create test device and session...');
-    const deviceRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/devices/register',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    }, {
-      authToken: 'test-feature-93-token',
-      hostname: 'Feature-93-Test-Device',
-      platform: 'macos',
-      type: 'desktop'
-    });
+    const deviceRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/devices/register',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      {
+        authToken: 'test-feature-93-token',
+        hostname: 'Feature-93-Test-Device',
+        platform: 'macos',
+        type: 'desktop',
+      }
+    );
 
     if (deviceRes.status !== 200) {
       console.log(`❌ Device registration failed: ${deviceRes.status}`);
@@ -66,20 +73,23 @@ async function verifyFeature93() {
 
     // Step 3: Create session
     console.log('Step 3: Create session...');
-    const sessionRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/sessions',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer test-feature-93-token`
+    const sessionRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/sessions',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer test-feature-93-token`,
+        },
+      },
+      {
+        deviceId,
+        title: 'Test Session with Code Blocks',
+        workingDirectory: '/test',
       }
-    }, {
-      deviceId,
-      title: 'Test Session with Code Blocks',
-      workingDirectory: '/test'
-    });
+    );
 
     if (sessionRes.status !== 201) {
       console.log(`❌ Session creation failed: ${sessionRes.status}`);
@@ -90,20 +100,24 @@ async function verifyFeature93() {
 
     // Step 4: Add message with code block
     console.log('Step 4: Add message with code block...');
-    const messageRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: `/api/sessions/${sessionId}/messages`,
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer test-feature-93-token`
+    const messageRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: `/api/sessions/${sessionId}/messages`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer test-feature-93-token`,
+        },
+      },
+      {
+        role: 'assistant',
+        content:
+          'Here is a JavaScript example:\n\n```javascript\nfunction hello() {\n  console.log("Hello, World!");\n}\n```\n\nAnd a Python example:\n\n```python\ndef hello():\n    print("Hello, World!")\n```',
+        timestamp: new Date().toISOString(),
       }
-    }, {
-      role: 'assistant',
-      content: 'Here is a JavaScript example:\n\n```javascript\nfunction hello() {\n  console.log("Hello, World!");\n}\n```\n\nAnd a Python example:\n\n```python\ndef hello():\n    print("Hello, World!")\n```',
-      timestamp: new Date().toISOString()
-    });
+    );
 
     if (messageRes.status !== 201) {
       console.log(`❌ Message creation failed: ${messageRes.status}`);
@@ -124,12 +138,13 @@ async function verifyFeature93() {
     const sessionDetailContent = fs.readFileSync(sessionDetailPath, 'utf8');
 
     // Check for code block rendering
-    const hasCodeBlockRegex = sessionDetailContent.includes('```') &&
-                               sessionDetailContent.includes('codeBlockRegex');
-    const hasCopyButton = sessionDetailContent.includes('Copy') &&
-                         sessionDetailContent.includes('clipboard');
-    const hasTestId = sessionDetailContent.includes('copy-code-button') ||
-                     sessionDetailContent.includes('data-testid');
+    const hasCodeBlockRegex =
+      sessionDetailContent.includes('```') && sessionDetailContent.includes('codeBlockRegex');
+    const hasCopyButton =
+      sessionDetailContent.includes('Copy') && sessionDetailContent.includes('clipboard');
+    const hasTestId =
+      sessionDetailContent.includes('copy-code-button') ||
+      sessionDetailContent.includes('data-testid');
 
     if (hasCodeBlockRegex) {
       console.log('✅ Code block regex detection implemented');
@@ -159,7 +174,6 @@ async function verifyFeature93() {
     console.log('\nResult: ' + (passed ? '✅ PASS' : '❌ FAIL'));
 
     return passed;
-
   } catch (error) {
     console.error('❌ Verification error:', error.message);
     return false;
@@ -167,8 +181,8 @@ async function verifyFeature93() {
 }
 
 verifyFeature93()
-  .then(passed => process.exit(passed ? 0 : 1))
-  .catch(error => {
+  .then((passed) => process.exit(passed ? 0 : 1))
+  .catch((error) => {
     console.error('Fatal error:', error);
     process.exit(1);
   });

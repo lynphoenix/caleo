@@ -28,8 +28,10 @@ const passingTests = [
   142, // E2E test: Permission color coding by action type - PASSING
 ];
 
-passingTests.forEach(num => {
-  const feature = features.find(f => f.description.includes(`E2E test`) && features.indexOf(f) === num - 1);
+passingTests.forEach((num) => {
+  const feature = features.find(
+    (f) => f.description.includes(`E2E test`) && features.indexOf(f) === num - 1
+  );
   if (feature) {
     feature.passes = true;
   }
@@ -38,4 +40,6 @@ passingTests.forEach(num => {
 fs.writeFileSync('feature_list.json', JSON.stringify(features, null, 2));
 
 console.log(`✅ Updated ${passingTests.length} E2E test features as passing`);
-console.log(`Current progress: ${features.filter(f => f.passes).length}/${features.length} (${((features.filter(f => f.passes).length / features.length) * 100).toFixed(1)}%)`);
+console.log(
+  `Current progress: ${features.filter((f) => f.passes).length}/${features.length} (${((features.filter((f) => f.passes).length / features.length) * 100).toFixed(1)}%)`
+);

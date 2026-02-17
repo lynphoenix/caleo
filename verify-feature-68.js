@@ -1,7 +1,7 @@
 const http = require('http');
 
 console.log('🧪 Testing Feature 68: Frontend Vite dev server starts on port 8085');
-console.log('=' .repeat(70));
+console.log('='.repeat(70));
 
 // Step 1 & 2: Verify server listening on port 8085
 console.log('\n📍 Step 1-2: Verify server listening on port 8085...');
@@ -11,7 +11,7 @@ const options = {
   port: 8085,
   path: '/',
   method: 'GET',
-  timeout: 5000
+  timeout: 5000,
 };
 
 const req = http.request(options, (res) => {
@@ -47,13 +47,13 @@ const req = http.request(options, (res) => {
     }
 
     // Check for root div (React mounting point)
-    if (data.includes('id="root"') || data.includes('id=\'root\'')) {
+    if (data.includes('id="root"') || data.includes("id='root'")) {
       console.log('✅ React root element detected');
     }
 
-    console.log('\n' + '=' .repeat(70));
+    console.log('\n' + '='.repeat(70));
     console.log('✅ Feature 68 PASSED: Frontend Vite dev server working correctly');
-    console.log('=' .repeat(70));
+    console.log('='.repeat(70));
   });
 });
 

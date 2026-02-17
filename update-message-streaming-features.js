@@ -13,8 +13,8 @@ const fixedTests = [
 
 let updatedCount = 0;
 
-featureList.forEach(feature => {
-  fixedTests.forEach(testName => {
+featureList.forEach((feature) => {
+  fixedTests.forEach((testName) => {
     if (feature.description.includes(testName)) {
       if (!feature.passes) {
         console.log(`✅ Marking as passing: ${feature.description}`);
@@ -32,7 +32,7 @@ if (updatedCount > 0) {
   console.log(`\n✅ Updated ${updatedCount} features to passing`);
 
   // Count total passing
-  const passingCount = featureList.filter(f => f.passes).length;
+  const passingCount = featureList.filter((f) => f.passes).length;
   const totalCount = featureList.length;
   const percentage = ((passingCount / totalCount) * 100).toFixed(1);
 

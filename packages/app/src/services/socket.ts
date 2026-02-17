@@ -100,7 +100,10 @@ class SocketService {
   }
 
   // Subscribe to session updates (required to receive message:received events)
-  subscribeToSession(sessionId: string, callback?: (result: { success: boolean; error?: string }) => void): void {
+  subscribeToSession(
+    sessionId: string,
+    callback?: (result: { success: boolean; error?: string }) => void
+  ): void {
     if (!this.socket) {
       console.error('Socket not initialized');
       if (callback) callback({ success: false, error: 'Socket not initialized' });
@@ -118,7 +121,10 @@ class SocketService {
   }
 
   // Unsubscribe from session updates
-  unsubscribeFromSession(sessionId: string, callback?: (result: { success: boolean }) => void): void {
+  unsubscribeFromSession(
+    sessionId: string,
+    callback?: (result: { success: boolean }) => void
+  ): void {
     if (!this.socket) {
       return;
     }

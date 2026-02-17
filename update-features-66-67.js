@@ -15,7 +15,7 @@ console.log('✅ Feature 66: Database transaction rollback on error');
 console.log('✅ Feature 67: Database transaction commit on success');
 
 // Count progress
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const total = featureList.length;
 const percent = ((passing / total) * 100).toFixed(1);
 

@@ -5,7 +5,7 @@ const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find and update device registration E2E tests
 let updated = 0;
-featureList.forEach(feature => {
+featureList.forEach((feature) => {
   if (
     feature.description === 'E2E test: Complete device registration workflow' ||
     feature.description === 'E2E test: Multiple devices appear in correct order' ||
@@ -24,6 +24,8 @@ fs.writeFileSync('feature_list.json', JSON.stringify(featureList, null, 2));
 console.log(`\n✅ Updated ${updated} features to passing`);
 
 // Count totals
-const totalPassing = featureList.filter(f => f.passes).length;
+const totalPassing = featureList.filter((f) => f.passes).length;
 const totalFeatures = featureList.length;
-console.log(`📊 Progress: ${totalPassing}/${totalFeatures} (${((totalPassing / totalFeatures) * 100).toFixed(1)}%)`);
+console.log(
+  `📊 Progress: ${totalPassing}/${totalFeatures} (${((totalPassing / totalFeatures) * 100).toFixed(1)}%)`
+);

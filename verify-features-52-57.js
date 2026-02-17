@@ -11,8 +11,8 @@ async function createDevice() {
       authToken: `test-token-${Date.now()}-${Math.random()}`,
       hostname: `Test-Device-${Date.now()}`,
       platform: 'macos',
-      type: 'desktop'
-    })
+      type: 'desktop',
+    }),
   });
   const data = await response.json();
   return { device: data.device, authToken: data.device.authToken };
@@ -24,13 +24,13 @@ async function createSession(authToken, deviceId) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       deviceId,
       title: 'Test Session',
-      workingDirectory: '/test'
-    })
+      workingDirectory: '/test',
+    }),
   });
   const data = await response.json();
   return data.session;
@@ -62,7 +62,7 @@ async function testFeature52() {
     // Connect socket
     const socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -87,16 +87,16 @@ async function testFeature52() {
         sessionId: session.id,
         role: 'user',
         content: `Message ${i}`,
-        timestamp: new Date().toISOString()
+        timestamp: new Date().toISOString(),
       };
       messages.push(message);
       socket.emit('message:stream', message);
       // Small delay to ensure order
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
     }
 
     // Wait for all messages to be received
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     // Step 4: Verify all messages received
     if (receivedMessages.length !== 5) {
@@ -118,7 +118,6 @@ async function testFeature52() {
     socket.close();
     console.log('✅ Feature 52: PASS - Messages maintain order');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 52: FAIL - ${error.message}`);
     return false;
@@ -135,7 +134,7 @@ async function testFeature53() {
 
     const socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -147,7 +146,7 @@ async function testFeature53() {
       sessionId: session.id,
       action: 'git_commit',
       prompt: 'Commit changes?',
-      timeout: 30000
+      timeout: 30000,
     };
 
     socket.emit('permission:request', permissionData);
@@ -163,12 +162,9 @@ async function testFeature53() {
     }
 
     // Step 5: Verify permission stored in database
-    const checkResponse = await fetch(
-      `${BACKEND_URL}/api/permissions/${response.permission.id}`,
-      {
-        headers: { 'Authorization': `Bearer ${authToken}` }
-      }
-    );
+    const checkResponse = await fetch(`${BACKEND_URL}/api/permissions/${response.permission.id}`, {
+      headers: { Authorization: `Bearer ${authToken}` },
+    });
 
     if (!checkResponse.ok) {
       socket.close();
@@ -179,7 +175,6 @@ async function testFeature53() {
     socket.close();
     console.log('✅ Feature 53: PASS - Permission request works');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 53: FAIL - ${error.message}`);
     return false;
@@ -196,7 +191,7 @@ async function testFeature54() {
 
     const socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -208,7 +203,7 @@ async function testFeature54() {
       sessionId: session.id,
       action: 'git_commit',
       prompt: 'Commit?',
-      timeout: 30000
+      timeout: 30000,
     });
 
     const createResponse = await waitForEvent(socket, 'permission:created');
@@ -222,12 +217,12 @@ async function testFeature54() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${authToken}`
+        Authorization: `Bearer ${authToken}`,
       },
       body: JSON.stringify({
         approved: true,
-        respondedAt: new Date().toISOString()
-      })
+        respondedAt: new Date().toISOString(),
+      }),
     });
 
     // Step 3: Device receives permission:approved event
@@ -243,7 +238,6 @@ async function testFeature54() {
     socket.close();
     console.log('✅ Feature 54: PASS - Permission approval notification works');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 54: FAIL - ${error.message}`);
     return false;
@@ -260,7 +254,7 @@ async function testFeature55() {
 
     const socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -272,7 +266,7 @@ async function testFeature55() {
       sessionId: session.id,
       action: 'git_push',
       prompt: 'Push to remote?',
-      timeout: 30000
+      timeout: 30000,
     });
 
     const createResponse = await waitForEvent(socket, 'permission:created');
@@ -286,12 +280,12 @@ async function testFeature55() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${authToken}`
+        Authorization: `Bearer ${authToken}`,
       },
       body: JSON.stringify({
         approved: false,
-        respondedAt: new Date().toISOString()
-      })
+        respondedAt: new Date().toISOString(),
+      }),
     });
 
     // Step 3: Device receives permission:rejected event
@@ -307,7 +301,6 @@ async function testFeature55() {
     socket.close();
     console.log('✅ Feature 55: PASS - Permission rejection notification works');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 55: FAIL - ${error.message}`);
     return false;
@@ -323,7 +316,7 @@ async function testFeature56() {
 
     const socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     // Step 1: Connect and authenticate
@@ -333,7 +326,7 @@ async function testFeature56() {
 
     // Verify device is online
     let statusCheck = await fetch(`${BACKEND_URL}/api/devices/${device.id}`, {
-      headers: { 'Authorization': `Bearer ${authToken}` }
+      headers: { Authorization: `Bearer ${authToken}` },
     });
     let statusData = await statusCheck.json();
 
@@ -347,11 +340,11 @@ async function testFeature56() {
     socket.close();
 
     // Wait for disconnect processing
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Step 4: Verify device status updates to offline
     statusCheck = await fetch(`${BACKEND_URL}/api/devices/${device.id}`, {
-      headers: { 'Authorization': `Bearer ${authToken}` }
+      headers: { Authorization: `Bearer ${authToken}` },
     });
     statusData = await statusCheck.json();
 
@@ -362,7 +355,6 @@ async function testFeature56() {
 
     console.log('✅ Feature 56: PASS - Disconnect cleanup works');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 56: FAIL - ${error.message}`);
     return false;
@@ -379,7 +371,7 @@ async function testFeature57() {
     // Step 1: Connect and authenticate
     let socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -391,12 +383,12 @@ async function testFeature57() {
 
     // Step 3: Disconnect
     socket.close();
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     // Step 4: Reconnect with same auth
     socket = io(BACKEND_URL, {
       transports: ['websocket'],
-      reconnection: false
+      reconnection: false,
     });
 
     await waitForEvent(socket, 'connect');
@@ -405,7 +397,7 @@ async function testFeature57() {
 
     // Step 5: Verify device status restored
     const statusCheck = await fetch(`${BACKEND_URL}/api/devices/${device.id}`, {
-      headers: { 'Authorization': `Bearer ${authToken}` }
+      headers: { Authorization: `Bearer ${authToken}` },
     });
     const statusData = await statusCheck.json();
 
@@ -417,7 +409,7 @@ async function testFeature57() {
 
     // Step 6: Verify session still accessible
     const sessionCheck = await fetch(`${BACKEND_URL}/api/sessions/${session.id}`, {
-      headers: { 'Authorization': `Bearer ${authToken}` }
+      headers: { Authorization: `Bearer ${authToken}` },
     });
 
     if (!sessionCheck.ok) {
@@ -429,7 +421,6 @@ async function testFeature57() {
     socket.close();
     console.log('✅ Feature 57: PASS - Reconnection restores state');
     return true;
-
   } catch (error) {
     console.log(`❌ Feature 57: FAIL - ${error.message}`);
     return false;
@@ -447,14 +438,14 @@ async function main() {
     54: await testFeature54(),
     55: await testFeature55(),
     56: await testFeature56(),
-    57: await testFeature57()
+    57: await testFeature57(),
   };
 
   console.log('\n==================================================');
   console.log('📊 TEST SUMMARY');
   console.log('==================================================');
 
-  const passed = Object.values(results).filter(r => r).length;
+  const passed = Object.values(results).filter((r) => r).length;
   const total = Object.keys(results).length;
 
   Object.entries(results).forEach(([feature, pass]) => {
@@ -466,7 +457,7 @@ async function main() {
   process.exit(passed === total ? 0 : 1);
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

@@ -16,7 +16,7 @@ async function testCLI() {
       hostname: 'localhost',
       port: 3001,
       path: '/health',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (health.status !== 200) {
@@ -50,7 +50,6 @@ async function testCLI() {
     console.log('   requires manual testing or more complex automation.\n');
 
     process.exit(0);
-
   } catch (error) {
     console.error('\n❌ CLI TEST FAILED');
     console.error('Error:', error.message);
@@ -63,13 +62,15 @@ function httpRequest(options, data = null) {
   return new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           resolve({
             status: res.statusCode,
             headers: res.headers,
-            body: res.headers['content-type']?.includes('application/json') ? JSON.parse(body) : body
+            body: res.headers['content-type']?.includes('application/json')
+              ? JSON.parse(body)
+              : body,
           });
         } catch (e) {
           resolve({ status: res.statusCode, headers: res.headers, body });

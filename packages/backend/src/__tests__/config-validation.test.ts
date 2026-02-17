@@ -49,8 +49,7 @@ describe('Backend Configuration Validation', () => {
     test('database URL is valid', () => {
       expect(config.DATABASE_URL).toBeTruthy();
       expect(
-        config.DATABASE_URL.startsWith('file:') ||
-        config.DATABASE_URL.startsWith('postgresql://')
+        config.DATABASE_URL.startsWith('file:') || config.DATABASE_URL.startsWith('postgresql://')
       ).toBe(true);
     });
   });

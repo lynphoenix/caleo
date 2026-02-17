@@ -10,9 +10,7 @@ const fs = require('fs');
 const features = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find and update Feature 140
-const feature140 = features.find((f) =>
-  f.description.includes('npm run dev starts all packages')
-);
+const feature140 = features.find((f) => f.description.includes('npm run dev starts all packages'));
 if (feature140) {
   feature140.passes = true;
   console.log('✅ Updated Feature 140: npm run dev starts all packages concurrently');
@@ -30,4 +28,6 @@ if (feature141) {
 fs.writeFileSync('feature_list.json', JSON.stringify(features, null, 2));
 
 console.log('\n✅ feature_list.json updated successfully');
-console.log(`Progress: ${features.filter((f) => f.passes).length}/${features.length} features passing`);
+console.log(
+  `Progress: ${features.filter((f) => f.passes).length}/${features.length} features passing`
+);

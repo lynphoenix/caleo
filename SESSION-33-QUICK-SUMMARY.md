@@ -49,6 +49,7 @@ All 8 CLI features **fully implemented** and **production-ready**:
 ## Why No Features Marked as Passing?
 
 **Project requires**:
+
 - Run actual tests ✅
 - Take screenshots ✅
 - Verify through UI ✅
@@ -95,6 +96,7 @@ All 8 CLI features **fully implemented** and **production-ready**:
 ## For the Next Agent
 
 **Current State**:
+
 - ✅ Servers: Running
 - ✅ Code: Production-ready
 - ✅ Git: Clean (commit ddf7138)

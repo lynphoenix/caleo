@@ -4,8 +4,8 @@ const fs = require('fs');
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find and update feature 105
-const feature105Index = featureList.findIndex(f =>
-  f.description === "Frontend empty state when no devices registered"
+const feature105Index = featureList.findIndex(
+  (f) => f.description === 'Frontend empty state when no devices registered'
 );
 
 if (feature105Index !== -1) {
@@ -21,6 +21,6 @@ fs.writeFileSync('feature_list.json', JSON.stringify(featureList, null, 2));
 console.log('✅ feature_list.json updated successfully');
 
 // Count totals
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const total = featureList.length;
-console.log(`\n📊 Progress: ${passing}/${total} (${((passing/total)*100).toFixed(1)}%)`);
+console.log(`\n📊 Progress: ${passing}/${total} (${((passing / total) * 100).toFixed(1)}%)`);

@@ -10,8 +10,8 @@ function request(method, path, data = null, token = null) {
       path,
       method,
       headers: {
-        'Content-Type': 'application/json'
-      }
+        'Content-Type': 'application/json',
+      },
     };
 
     if (token) {
@@ -20,7 +20,7 @@ function request(method, path, data = null, token = null) {
 
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const json = JSON.parse(body);
@@ -57,7 +57,7 @@ async function verifyCore() {
       authToken,
       hostname: 'Verify-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
     console.log('   ✅ Device registered:', device.data.device.id);
     const deviceId = device.data.device.id;
@@ -65,7 +65,7 @@ async function verifyCore() {
     // 3. Verify device appears in list
     console.log('\n3. Fetching device list...');
     const devices = await request('GET', '/api/devices', null, authToken);
-    const foundDevice = devices.data.devices.find(d => d.id === deviceId);
+    const foundDevice = devices.data.devices.find((d) => d.id === deviceId);
     if (!foundDevice) throw new Error('Device not found in list');
     console.log('   ✅ Device found in list');
     console.log('   - Hostname:', foundDevice.hostname);
@@ -74,18 +74,23 @@ async function verifyCore() {
 
     // 4. Create a test session
     console.log('\n4. Creating test session...');
-    const session = await request('POST', '/api/sessions', {
-      deviceId,
-      title: 'Verification Session',
-      workingDirectory: '/tmp/test'
-    }, authToken);
+    const session = await request(
+      'POST',
+      '/api/sessions',
+      {
+        deviceId,
+        title: 'Verification Session',
+        workingDirectory: '/tmp/test',
+      },
+      authToken
+    );
     console.log('   ✅ Session created:', session.data.session.id);
     const sessionId = session.data.session.id;
 
     // 5. Verify session appears in device's session list
     console.log('\n5. Fetching sessions for device...');
     const sessions = await request('GET', `/api/sessions?deviceId=${deviceId}`, null, authToken);
-    const foundSession = sessions.data.sessions.find(s => s.id === sessionId);
+    const foundSession = sessions.data.sessions.find((s) => s.id === sessionId);
     if (!foundSession) throw new Error('Session not found in list');
     console.log('   ✅ Session found in list');
     console.log('   - Title:', foundSession.title);
@@ -94,11 +99,16 @@ async function verifyCore() {
 
     // 6. Create a test message
     console.log('\n6. Creating test message...');
-    const message = await request('POST', `/api/sessions/${sessionId}/messages`, {
-      role: 'user',
-      content: 'Test verification message',
-      timestamp: new Date().toISOString()
-    }, authToken);
+    const message = await request(
+      'POST',
+      `/api/sessions/${sessionId}/messages`,
+      {
+        role: 'user',
+        content: 'Test verification message',
+        timestamp: new Date().toISOString(),
+      },
+      authToken
+    );
     console.log('   ✅ Message created:', message.data.message.id);
 
     // 7. Verify message appears in session's message list
@@ -110,7 +120,6 @@ async function verifyCore() {
 
     console.log('\n=== ✅ ALL CORE FEATURES WORKING ===\n');
     return true;
-
   } catch (error) {
     console.error('\n❌ VERIFICATION FAILED:', error.message);
     if (error.response) {
@@ -120,6 +129,6 @@ async function verifyCore() {
   }
 }
 
-verifyCore().then(success => {
+verifyCore().then((success) => {
   process.exit(success ? 0 : 1);
 });

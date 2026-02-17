@@ -70,26 +70,39 @@ function HomePage() {
       </div>
 
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-lg border border-gray-200 dark:border-gray-700">
-        <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Getting Started</h2>
+        <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">
+          Getting Started
+        </h2>
         <div className="space-y-4">
           <div>
-            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">1. Backend Setup</h3>
+            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">
+              1. Backend Setup
+            </h3>
             <p className="text-gray-700 dark:text-gray-300">
-              The backend API is running on <code className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-gray-900 dark:text-gray-100">http://localhost:3001</code>
+              The backend API is running on{' '}
+              <code className="bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-gray-900 dark:text-gray-100">
+                http://localhost:3001
+              </code>
             </p>
           </div>
 
           <div>
-            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">2. Device Registration</h3>
+            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">
+              2. Device Registration
+            </h3>
             <p className="text-gray-700 dark:text-gray-300">
-              Install and run the CLI wrapper to register your device and start managing Claude Code sessions.
+              Install and run the CLI wrapper to register your device and start managing Claude Code
+              sessions.
             </p>
           </div>
 
           <div>
-            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">3. Monitor Sessions</h3>
+            <h3 className="text-lg font-medium text-primary-600 dark:text-primary-400 mb-2">
+              3. Monitor Sessions
+            </h3>
             <p className="text-gray-700 dark:text-gray-300">
-              View real-time session output, approve permissions, and control Claude Code from anywhere.
+              View real-time session output, approve permissions, and control Claude Code from
+              anywhere.
             </p>
           </div>
         </div>
@@ -97,7 +110,9 @@ function HomePage() {
 
       <div className="mt-8 text-center text-gray-500 dark:text-gray-500">
         <p>Caleo v1.0.0 - Under Active Development</p>
-        <p className="text-sm mt-2">Built with Claude Code&apos;s autonomous development capabilities</p>
+        <p className="text-sm mt-2">
+          Built with Claude Code&apos;s autonomous development capabilities
+        </p>
       </div>
     </main>
   );
@@ -115,7 +130,9 @@ function App() {
             <header className="mb-12 flex items-center justify-between">
               <div>
                 <h1 className="text-4xl font-bold mb-2">Caleo</h1>
-                <p className="text-gray-600 dark:text-gray-400">Multi-Device Claude Code Remote Management System</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Multi-Device Claude Code Remote Management System
+                </p>
               </div>
               <ThemeToggle />
             </header>

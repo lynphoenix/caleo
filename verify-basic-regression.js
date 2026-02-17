@@ -5,33 +5,37 @@ const http = require('http');
 // Test 1: Backend health endpoint
 function testBackendHealth() {
   return new Promise((resolve) => {
-    http.get('http://localhost:3001/health', (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        console.log('✅ Test 1: Backend health check');
-        console.log(`   Status: ${res.statusCode}`);
-        console.log(`   Response: ${data.substring(0, 100)}`);
-        resolve(res.statusCode === 200);
+    http
+      .get('http://localhost:3001/health', (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          console.log('✅ Test 1: Backend health check');
+          console.log(`   Status: ${res.statusCode}`);
+          console.log(`   Response: ${data.substring(0, 100)}`);
+          resolve(res.statusCode === 200);
+        });
+      })
+      .on('error', (e) => {
+        console.log('❌ Test 1 FAILED:', e.message);
+        resolve(false);
       });
-    }).on('error', (e) => {
-      console.log('❌ Test 1 FAILED:', e.message);
-      resolve(false);
-    });
   });
 }
 
 // Test 2: Frontend loads
 function testFrontendLoads() {
   return new Promise((resolve) => {
-    http.get('http://localhost:8085/', (res) => {
-      console.log('✅ Test 2: Frontend loads');
-      console.log(`   Status: ${res.statusCode}`);
-      resolve(res.statusCode === 200);
-    }).on('error', (e) => {
-      console.log('❌ Test 2 FAILED:', e.message);
-      resolve(false);
-    });
+    http
+      .get('http://localhost:8085/', (res) => {
+        console.log('✅ Test 2: Frontend loads');
+        console.log(`   Status: ${res.statusCode}`);
+        resolve(res.statusCode === 200);
+      })
+      .on('error', (e) => {
+        console.log('❌ Test 2 FAILED:', e.message);
+        resolve(false);
+      });
   });
 }
 

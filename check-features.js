@@ -14,7 +14,7 @@ for (let i = 82; i < 88; i++) {
 }
 
 console.log('\nSearching for "clicking session card"...');
-const feature83 = data.find(f => f.description.includes('clicking session card'));
+const feature83 = data.find((f) => f.description.includes('clicking session card'));
 if (feature83) {
   console.log('Found at index:', data.indexOf(feature83));
 }

@@ -24,7 +24,10 @@ async function verifyCodeBlocks() {
       await page.waitForTimeout(2000);
 
       // Take a screenshot
-      await page.screenshot({ path: 'verification/session-detail-before-code-blocks.png', fullPage: true });
+      await page.screenshot({
+        path: 'verification/session-detail-before-code-blocks.png',
+        fullPage: true,
+      });
       console.log('✓ Screenshot saved: session-detail-before-code-blocks.png');
 
       // Check if there are any code blocks
@@ -48,7 +51,6 @@ async function verifyCodeBlocks() {
     }
 
     console.log('\n✅ Verification complete! Check the verification/ folder for screenshots.');
-
   } catch (error) {
     console.error('Error:', error);
   } finally {

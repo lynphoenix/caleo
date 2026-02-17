@@ -11,5 +11,7 @@ fs.writeFileSync('feature_list.json', JSON.stringify(features, null, 2));
 console.log('✅ Updated Features 47-51 to passes: true');
 
 // Count passing tests
-const passing = features.filter(f => f.passes).length;
-console.log(`\n📊 Progress: ${passing}/${features.length} features passing (${(passing/features.length*100).toFixed(1)}%)`);
+const passing = features.filter((f) => f.passes).length;
+console.log(
+  `\n📊 Progress: ${passing}/${features.length} features passing (${((passing / features.length) * 100).toFixed(1)}%)`
+);

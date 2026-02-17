@@ -6,26 +6,29 @@ console.log('=== Verifying Caleo Application ===\n');
 function testBackend() {
   return new Promise((resolve, reject) => {
     console.log('Test 1: Backend Health Check...');
-    const req = http.request({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/health',
-      method: 'GET',
-      timeout: 5000
-    }, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode === 200) {
-          console.log('✅ Backend is responding on port 3001');
-          console.log(`   Response: ${data}\n`);
-          resolve(true);
-        } else {
-          console.log(`❌ Backend returned status ${res.statusCode}\n`);
-          resolve(false);
-        }
-      });
-    });
+    const req = http.request(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/health',
+        method: 'GET',
+        timeout: 5000,
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            console.log('✅ Backend is responding on port 3001');
+            console.log(`   Response: ${data}\n`);
+            resolve(true);
+          } else {
+            console.log(`❌ Backend returned status ${res.statusCode}\n`);
+            resolve(false);
+          }
+        });
+      }
+    );
 
     req.on('error', (err) => {
       console.log(`❌ Backend connection failed: ${err.message}\n`);
@@ -46,24 +49,27 @@ function testBackend() {
 function testFrontend() {
   return new Promise((resolve, reject) => {
     console.log('Test 2: Frontend Server Check...');
-    const req = http.request({
-      hostname: 'localhost',
-      port: 8085,
-      path: '/',
-      method: 'GET',
-      timeout: 5000
-    }, (res) => {
-      if (res.statusCode === 200) {
-        console.log('✅ Frontend is serving on port 8085');
-        console.log(`   Content-Type: ${res.headers['content-type']}\n`);
-        resolve(true);
-      } else {
-        console.log(`❌ Frontend returned status ${res.statusCode}\n`);
-        resolve(false);
+    const req = http.request(
+      {
+        hostname: 'localhost',
+        port: 8085,
+        path: '/',
+        method: 'GET',
+        timeout: 5000,
+      },
+      (res) => {
+        if (res.statusCode === 200) {
+          console.log('✅ Frontend is serving on port 8085');
+          console.log(`   Content-Type: ${res.headers['content-type']}\n`);
+          resolve(true);
+        } else {
+          console.log(`❌ Frontend returned status ${res.statusCode}\n`);
+          resolve(false);
+        }
+        // Consume response
+        res.on('data', () => {});
       }
-      // Consume response
-      res.on('data', () => {});
-    });
+    );
 
     req.on('error', (err) => {
       console.log(`❌ Frontend connection failed: ${err.message}\n`);

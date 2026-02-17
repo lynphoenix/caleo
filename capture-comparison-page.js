@@ -10,10 +10,9 @@ async function captureComparison() {
 
     await page.screenshot({
       path: 'verification/syntax-highlighting-final-comparison.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('✅ Comparison screenshot saved: syntax-highlighting-final-comparison.png');
-
   } catch (error) {
     console.error('Error:', error);
   } finally {

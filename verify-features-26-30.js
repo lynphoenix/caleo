@@ -8,7 +8,7 @@ async function makeRequest(method, path, body = null) {
   const url = `${BASE_URL}${path}`;
   const options = {
     method,
-    headers: { 'Content-Type': 'application/json' }
+    headers: { 'Content-Type': 'application/json' },
   };
   if (body) {
     options.body = JSON.stringify(body);
@@ -24,7 +24,7 @@ async function createTestDevice(hostname = 'test-device') {
     authToken: `test-token-${Date.now()}`,
     hostname,
     platform: 'macos',
-    type: 'desktop'
+    type: 'desktop',
   });
   return result.data.device;
 }
@@ -34,7 +34,7 @@ async function createTestSession(deviceId, overrides = {}) {
     deviceId,
     title: 'Test Session',
     workingDirectory: '/test',
-    ...overrides
+    ...overrides,
   });
   return result.data.session;
 }
@@ -71,8 +71,8 @@ async function runTests() {
 
     console.log('\nStep 4: Verify only device A sessions returned');
     const deviceASessionIds = [sessionA1.id, sessionA2.id];
-    const returnedIds = resultA.data.sessions.map(s => s.id);
-    const allASessionsPresent = deviceASessionIds.every(id => returnedIds.includes(id));
+    const returnedIds = resultA.data.sessions.map((s) => s.id);
+    const allASessionsPresent = deviceASessionIds.every((id) => returnedIds.includes(id));
     if (allASessionsPresent) {
       console.log(`  ✅ All device A sessions present`);
     } else {
@@ -80,7 +80,7 @@ async function runTests() {
     }
 
     console.log('\nStep 5: Verify device B sessions not included');
-    const hasBSession = resultA.data.sessions.some(s => s.id === sessionB1.id);
+    const hasBSession = resultA.data.sessions.some((s) => s.id === sessionB1.id);
     if (!hasBSession) {
       console.log(`  ✅ Device B sessions not included`);
     } else {
@@ -105,7 +105,7 @@ async function runTests() {
 
     console.log('\nStep 2: Send PATCH /api/sessions/:id with status="paused"');
     const updateResult = await makeRequest('PATCH', `/api/sessions/${session.id}`, {
-      status: 'paused'
+      status: 'paused',
     });
     console.log(`  Response status: ${updateResult.status}`);
 
@@ -125,7 +125,7 @@ async function runTests() {
 
     console.log('\nStep 5: Query database, verify status persisted');
     const dbSession = await prisma.session.findUnique({
-      where: { id: session.id }
+      where: { id: session.id },
     });
     if (dbSession.status === 'paused') {
       console.log(`  ✅ Database status is "paused"`);
@@ -151,7 +151,7 @@ async function runTests() {
 
     console.log('\nStep 2: Send PATCH /api/sessions/:id with status="stopped"');
     const updateResult = await makeRequest('PATCH', `/api/sessions/${session.id}`, {
-      status: 'stopped'
+      status: 'stopped',
     });
     console.log(`  Response status: ${updateResult.status}`);
 
@@ -191,7 +191,7 @@ async function runTests() {
     const device = await createTestDevice('test-device-29');
     const session = await createTestSession(device.id, {
       title: 'Detailed Test Session',
-      workingDirectory: '/home/user/project'
+      workingDirectory: '/home/user/project',
     });
     console.log(`  ✅ Session created: ${session.id}`);
 
@@ -200,8 +200,19 @@ async function runTests() {
     console.log(`  Response status: ${detailResult.status}`);
 
     console.log('\nStep 3: Verify response contains all session fields');
-    const requiredFields = ['id', 'deviceId', 'title', 'workingDirectory', 'status', 'startedAt', 'createdAt', 'updatedAt'];
-    const missingFields = requiredFields.filter(field => !detailResult.data.session.hasOwnProperty(field));
+    const requiredFields = [
+      'id',
+      'deviceId',
+      'title',
+      'workingDirectory',
+      'status',
+      'startedAt',
+      'createdAt',
+      'updatedAt',
+    ];
+    const missingFields = requiredFields.filter(
+      (field) => !detailResult.data.session.hasOwnProperty(field)
+    );
     if (missingFields.length === 0) {
       console.log(`  ✅ All required fields present`);
     } else {
@@ -212,7 +223,9 @@ async function runTests() {
     if (detailResult.data.session.title === 'Detailed Test Session') {
       console.log(`  ✅ Title is correct`);
     } else {
-      throw new Error(`Title is "${detailResult.data.session.title}", expected "Detailed Test Session"`);
+      throw new Error(
+        `Title is "${detailResult.data.session.title}", expected "Detailed Test Session"`
+      );
     }
     if (detailResult.data.session.workingDirectory === '/home/user/project') {
       console.log(`  ✅ workingDirectory is correct`);
@@ -252,7 +265,10 @@ async function runTests() {
 
     console.log('\nStep 3: Verify error message indicates session not found');
     const errorMessage = detailResult.data.error || detailResult.data.message || '';
-    if (errorMessage.toLowerCase().includes('session') && errorMessage.toLowerCase().includes('not found')) {
+    if (
+      errorMessage.toLowerCase().includes('session') &&
+      errorMessage.toLowerCase().includes('not found')
+    ) {
       console.log(`  ✅ Error message: "${errorMessage}"`);
     } else {
       throw new Error(`Error message doesn't indicate session not found: "${errorMessage}"`);
@@ -269,16 +285,16 @@ async function runTests() {
   console.log('========================================');
   console.log('Test Summary');
   console.log('========================================');
-  results.forEach(r => {
+  results.forEach((r) => {
     console.log(`Feature ${r.feature}: ${r.passed ? '✅ PASS' : '❌ FAIL'}`);
   });
-  console.log(`\nTotal: ${results.filter(r => r.passed).length}/${results.length} tests passed`);
+  console.log(`\nTotal: ${results.filter((r) => r.passed).length}/${results.length} tests passed`);
 
   await prisma.$disconnect();
-  process.exit(results.every(r => r.passed) ? 0 : 1);
+  process.exit(results.every((r) => r.passed) ? 0 : 1);
 }
 
-runTests().catch(error => {
+runTests().catch((error) => {
   console.error('Test execution failed:', error);
   prisma.$disconnect();
   process.exit(1);

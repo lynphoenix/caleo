@@ -8,13 +8,13 @@ function testEndpoint(path, method = 'GET') {
       path: path,
       method: method,
       headers: {
-        'Content-Type': 'application/json'
-      }
+        'Content-Type': 'application/json',
+      },
     };
 
     const req = http.request(options, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         resolve({ status: res.statusCode, data });
       });
@@ -36,7 +36,7 @@ async function main() {
       hostname: 'localhost',
       port: 8085,
       path: '/',
-      method: 'GET'
+      method: 'GET',
     };
 
     const req = http.request(options, (res) => {
@@ -53,10 +53,12 @@ async function main() {
   });
 }
 
-main().then(() => {
-  console.log('\n✅ Core verification complete - servers are running');
-  process.exit(0);
-}).catch(err => {
-  console.error('❌ Verification failed:', err.message);
-  process.exit(1);
-});
+main()
+  .then(() => {
+    console.log('\n✅ Core verification complete - servers are running');
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error('❌ Verification failed:', err.message);
+    process.exit(1);
+  });

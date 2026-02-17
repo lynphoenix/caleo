@@ -16,7 +16,7 @@ const featureDescriptions = [
 
 let updatedCount = 0;
 
-featureList.forEach(feature => {
+featureList.forEach((feature) => {
   if (featureDescriptions.includes(feature.description) && !feature.passes) {
     feature.passes = true;
     updatedCount++;
@@ -29,7 +29,7 @@ fs.writeFileSync('feature_list.json', JSON.stringify(featureList, null, 2));
 console.log(`\n📝 Updated ${updatedCount} features to passing status`);
 
 // Count total passing
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const total = featureList.length;
 const percentage = ((passing / total) * 100).toFixed(1);
 

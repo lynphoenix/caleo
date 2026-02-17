@@ -6,7 +6,7 @@ function testServer(port, name) {
   return new Promise((resolve) => {
     const req = http.get(`http://localhost:${port}/health`, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         console.log(`✅ ${name} (port ${port}): Status ${res.statusCode}`);
         if (data) console.log(`   Response: ${data.substring(0, 100)}`);

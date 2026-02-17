@@ -30,17 +30,17 @@ async function main() {
       hostname: 'localhost',
       port: 3001,
       path: '/health',
-      method: 'GET'
+      method: 'GET',
     }),
     testEndpoint('Frontend', {
       hostname: 'localhost',
       port: 8085,
       path: '/',
-      method: 'GET'
-    })
+      method: 'GET',
+    }),
   ]);
 
-  const allPassed = results.every(r => r);
+  const allPassed = results.every((r) => r);
   console.log(allPassed ? '\n✅ All servers responding' : '\n❌ Some servers failed');
   process.exit(allPassed ? 0 : 1);
 }

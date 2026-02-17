@@ -13,13 +13,13 @@ function makeRequest(method, path, data = null, headers = {}) {
       method: method,
       headers: {
         'Content-Type': 'application/json',
-        ...headers
-      }
+        ...headers,
+      },
     };
 
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const jsonBody = body ? JSON.parse(body) : {};
@@ -49,7 +49,7 @@ async function testFeature21() {
       authToken: `test-session-${Date.now()}`,
       hostname: 'Test-Session-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (deviceRes.status !== 200) {
@@ -63,7 +63,7 @@ async function testFeature21() {
     const sessionRes = await makeRequest('POST', '/api/sessions', {
       deviceId: deviceId,
       title: 'Test Session',
-      workingDirectory: '/Users/test/project'
+      workingDirectory: '/Users/test/project',
     });
 
     console.log(`  Response status: ${sessionRes.status}`);
@@ -105,7 +105,7 @@ async function testFeature22() {
     console.log('Step 1: Send POST /api/sessions with non-existent deviceId');
     const sessionRes = await makeRequest('POST', '/api/sessions', {
       deviceId: '00000000-0000-0000-0000-000000000000',
-      title: 'Test Session'
+      title: 'Test Session',
     });
 
     console.log(`  Response status: ${sessionRes.status}`);
@@ -137,7 +137,7 @@ async function testFeature23() {
     console.log('Step 1: Send POST /api/sessions with non-existent deviceId');
     const sessionRes = await makeRequest('POST', '/api/sessions', {
       deviceId: '99999999-9999-9999-9999-999999999999',
-      title: 'Test Session'
+      title: 'Test Session',
     });
 
     console.log(`  Response status: ${sessionRes.status}`);
@@ -173,7 +173,7 @@ async function testFeature24() {
       authToken: `test-wd-${Date.now()}`,
       hostname: 'Test-WD-Device',
       platform: 'linux',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     const deviceId = deviceRes.body.device.id;
@@ -181,7 +181,7 @@ async function testFeature24() {
     const sessionRes = await makeRequest('POST', '/api/sessions', {
       deviceId: deviceId,
       title: 'Test Session with WD',
-      workingDirectory: '/test/path'
+      workingDirectory: '/test/path',
     });
 
     if (sessionRes.status !== 201) {
@@ -199,7 +199,7 @@ async function testFeature24() {
 
     console.log('\nStep 3: Query database, verify workingDirectory stored correctly');
     const session = await prisma.session.findUnique({
-      where: { id: sessionId }
+      where: { id: sessionId },
     });
 
     if (session.workingDirectory !== '/test/path') {
@@ -224,7 +224,7 @@ async function testFeature25() {
       authToken: `test-list-${Date.now()}`,
       hostname: 'Test-List-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     const deviceId = deviceRes.body.device.id;
@@ -237,7 +237,7 @@ async function testFeature25() {
       const res = await makeRequest('POST', '/api/sessions', {
         deviceId: deviceId,
         title: `Session ${i}`,
-        workingDirectory: `/test/session${i}`
+        workingDirectory: `/test/session${i}`,
       });
 
       if (res.status !== 201) {
@@ -292,7 +292,7 @@ async function runAllTests() {
     22: await testFeature22(),
     23: await testFeature23(),
     24: await testFeature24(),
-    25: await testFeature25()
+    25: await testFeature25(),
   };
 
   console.log('\n========================================');
@@ -310,7 +310,7 @@ async function runAllTests() {
   process.exit(totalPassed === 5 ? 0 : 1);
 }
 
-runAllTests().catch(error => {
+runAllTests().catch((error) => {
   console.error('Fatal error:', error);
   prisma.$disconnect();
   process.exit(1);

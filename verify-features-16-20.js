@@ -13,13 +13,13 @@ function makeRequest(method, path, data = null, headers = {}) {
       method: method,
       headers: {
         'Content-Type': 'application/json',
-        ...headers
-      }
+        ...headers,
+      },
     };
 
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const jsonBody = body ? JSON.parse(body) : {};
@@ -42,7 +42,7 @@ function makeRequest(method, path, data = null, headers = {}) {
 
 // Helper to wait
 function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function testFeature16() {
@@ -54,7 +54,7 @@ async function testFeature16() {
       authToken: `test-windows-${Date.now()}`,
       hostname: 'Test-Windows-PC',
       platform: 'windows',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     console.log(`  Response status: ${res.status}`);
@@ -91,7 +91,7 @@ async function testFeature17() {
       authToken,
       hostname,
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (res1.status !== 200) {
@@ -112,7 +112,7 @@ async function testFeature17() {
       authToken,
       hostname,
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (res2.status !== 200) {
@@ -155,7 +155,7 @@ async function testFeature18() {
       authToken,
       hostname: 'Device-1',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (res1.status !== 200) {
@@ -170,7 +170,7 @@ async function testFeature18() {
       authToken,
       hostname: 'Device-2',
       platform: 'linux',
-      type: 'laptop'
+      type: 'laptop',
     });
 
     if (res2.status !== 200) {
@@ -181,13 +181,15 @@ async function testFeature18() {
 
     console.log('\nStep 3: Verify both devices have same userId');
     if (res1.body.device.userId !== res2.body.device.userId) {
-      throw new Error(`UserIds don't match: ${res1.body.device.userId} vs ${res2.body.device.userId}`);
+      throw new Error(
+        `UserIds don't match: ${res1.body.device.userId} vs ${res2.body.device.userId}`
+      );
     }
     console.log(`  ✅ Both devices have userId: ${userId}`);
 
-    console.log('\nStep 4: Query user\'s devices, verify count is 2');
+    console.log("\nStep 4: Query user's devices, verify count is 2");
     const devices = await prisma.device.findMany({
-      where: { userId }
+      where: { userId },
     });
 
     if (devices.length < 2) {
@@ -217,7 +219,7 @@ async function testFeature19() {
         authToken,
         hostname: `List-Device-${i}`,
         platform: i === 1 ? 'macos' : i === 2 ? 'linux' : 'windows',
-        type: 'desktop'
+        type: 'desktop',
       });
 
       if (res.status !== 200) {
@@ -275,7 +277,7 @@ async function testFeature20() {
       authToken,
       hostname: 'Test-Offline-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (res1.status !== 200) {
@@ -293,7 +295,7 @@ async function testFeature20() {
 
     console.log('\nStep 3: Manually update status to offline (simulating timeout)');
     const res2 = await makeRequest('PATCH', `/api/devices/${deviceId}`, {
-      status: 'offline'
+      status: 'offline',
     });
 
     if (res2.status !== 200) {
@@ -303,7 +305,7 @@ async function testFeature20() {
 
     console.log('\nStep 4: Verify device.status becomes "offline"');
     const device = await prisma.device.findUnique({
-      where: { id: deviceId }
+      where: { id: deviceId },
     });
 
     if (device.status !== 'offline') {
@@ -336,7 +338,7 @@ async function runAllTests() {
     17: await testFeature17(),
     18: await testFeature18(),
     19: await testFeature19(),
-    20: await testFeature20()
+    20: await testFeature20(),
   };
 
   console.log('\n========================================');
@@ -354,7 +356,7 @@ async function runAllTests() {
   process.exit(totalPassed === 5 ? 0 : 1);
 }
 
-runAllTests().catch(error => {
+runAllTests().catch((error) => {
   console.error('Fatal error:', error);
   prisma.$disconnect();
   process.exit(1);

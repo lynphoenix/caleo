@@ -35,7 +35,10 @@ function SessionCard({ session, onClick }: SessionCardProps) {
           <h3 className="font-semibold text-lg text-white mb-1" data-testid="session-title">
             {session.title || 'Untitled Session'}
           </h3>
-          <p className="text-sm text-gray-400 font-mono truncate" data-testid="session-working-directory">
+          <p
+            className="text-sm text-gray-400 font-mono truncate"
+            data-testid="session-working-directory"
+          >
             📁 {session.workingDirectory || '/'}
           </p>
         </div>
@@ -228,7 +231,9 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
               ← Back to Devices
             </button>
             <h1 className="text-3xl font-bold text-white">{currentDevice.hostname}</h1>
-            <p className="text-gray-400 mt-2 capitalize">{currentDevice.platform} · {currentDevice.type}</p>
+            <p className="text-gray-400 mt-2 capitalize">
+              {currentDevice.platform} · {currentDevice.type}
+            </p>
           </div>
           <div className="text-right">
             <div className="flex items-center gap-2 justify-end mb-2">
@@ -237,8 +242,8 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
                   currentDevice.status === 'online'
                     ? 'bg-green-500'
                     : currentDevice.status === 'idle'
-                    ? 'bg-yellow-500'
-                    : 'bg-gray-500'
+                      ? 'bg-yellow-500'
+                      : 'bg-gray-500'
                 } animate-pulse`}
               />
               <span className="text-sm text-gray-300 capitalize">{currentDevice.status}</span>
@@ -275,7 +280,9 @@ export default function DeviceDetail({ deviceId: propDeviceId }: DeviceDetailPro
               Sessions will appear here when you start Claude Code on this device
             </p>
             <div className="bg-gray-900 rounded p-4 text-left text-sm font-mono text-gray-400 max-w-md mx-auto">
-              <p className="text-gray-500 mb-2"># Start Claude Code on device &quot;{currentDevice?.hostname}&quot;:</p>
+              <p className="text-gray-500 mb-2">
+                # Start Claude Code on device &quot;{currentDevice?.hostname}&quot;:
+              </p>
               <p className="text-gray-300">claude-code</p>
               <p className="text-gray-500 mt-3 mb-2"># Or with a specific project:</p>
               <p className="text-gray-300">cd /path/to/project && claude-code</p>

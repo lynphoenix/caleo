@@ -30,10 +30,11 @@ async function verifyDatabaseConnection() {
     console.log('\nStep 3: Verify database migrations');
 
     // Query the database to verify tables exist
-    const result = await prisma.$queryRaw`SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;`;
+    const result =
+      await prisma.$queryRaw`SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;`;
     console.log('  ✅ Database tables found:', result.length);
 
-    const tableNames = result.map(r => r.name);
+    const tableNames = result.map((r) => r.name);
     const expectedTables = ['users', 'devices', 'sessions', 'messages', 'permissions'];
 
     console.log('\nStep 4: Verify all tables created correctly');

@@ -6,21 +6,24 @@ console.log('Testing servers are responding...\n');
 
 async function testEndpoint(port, path, name) {
   return new Promise((resolve, reject) => {
-    const req = http.request({
-      hostname: 'localhost',
-      port: port,
-      path: path,
-      method: 'GET',
-      timeout: 5000
-    }, (res) => {
-      if (res.statusCode === 200 || res.statusCode === 304) {
-        console.log(`✅ ${name} - Status: ${res.statusCode}`);
-        resolve();
-      } else {
-        reject(new Error(`${name} returned status: ${res.statusCode}`));
+    const req = http.request(
+      {
+        hostname: 'localhost',
+        port: port,
+        path: path,
+        method: 'GET',
+        timeout: 5000,
+      },
+      (res) => {
+        if (res.statusCode === 200 || res.statusCode === 304) {
+          console.log(`✅ ${name} - Status: ${res.statusCode}`);
+          resolve();
+        } else {
+          reject(new Error(`${name} returned status: ${res.statusCode}`));
+        }
+        res.resume(); // Consume response data
       }
-      res.resume(); // Consume response data
-    });
+    );
 
     req.on('error', (err) => {
       reject(new Error(`${name} error: ${err.message}`));

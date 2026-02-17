@@ -15,7 +15,9 @@ const config: AppConfig = {
 // Validation warnings for development
 if (import.meta.env.DEV) {
   if (config.API_URL !== 'http://localhost:3001') {
-    console.warn(`⚠️  Warning: API_URL is ${config.API_URL}, expected http://localhost:3001 in development`);
+    console.warn(
+      `⚠️  Warning: API_URL is ${config.API_URL}, expected http://localhost:3001 in development`
+    );
   }
 
   if (config.API_URL.includes(':9876')) {
@@ -23,7 +25,9 @@ if (import.meta.env.DEV) {
   }
 
   if (config.WS_URL !== 'http://localhost:3001') {
-    console.warn(`⚠️  Warning: WS_URL is ${config.WS_URL}, expected http://localhost:3001 in development`);
+    console.warn(
+      `⚠️  Warning: WS_URL is ${config.WS_URL}, expected http://localhost:3001 in development`
+    );
   }
 }
 

@@ -18,7 +18,7 @@ const results = {
   total: 0,
   passed: 0,
   failed: 0,
-  steps: []
+  steps: [],
 };
 
 function logStep(feature, step, passed, error = null) {
@@ -46,13 +46,13 @@ function makeRequest(url, options = {}) {
       method: options.method || 'GET',
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers
-      }
+        ...options.headers,
+      },
     };
 
     const req = http.request(reqOptions, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           const jsonData = data ? JSON.parse(data) : {};
@@ -80,8 +80,8 @@ async function registerDevice(hostname, platform = 'macos', type = 'desktop') {
       authToken: `test-token-${Date.now()}`,
       hostname,
       platform,
-      type
-    }
+      type,
+    },
   });
 
   if (response.status !== 200) {
@@ -112,16 +112,24 @@ async function testFeature73() {
 
     // Step 2: Verify device exists in backend
     const devices = await getDevices();
-    const foundDevice = devices.find(d => d.hostname === 'MacBook-Pro');
+    const foundDevice = devices.find((d) => d.hostname === 'MacBook-Pro');
     logStep('Feature 73', 'Step 2: Device exists in backend with correct hostname', !!foundDevice);
 
     if (foundDevice) {
       // Step 3: Verify hostname is in the device object
-      logStep('Feature 73', 'Step 3: Device object contains hostname field', foundDevice.hostname === 'MacBook-Pro');
+      logStep(
+        'Feature 73',
+        'Step 3: Device object contains hostname field',
+        foundDevice.hostname === 'MacBook-Pro'
+      );
 
       // Step 4: Frontend would display this in DeviceCard component
       // The component at line 43 shows: <h3>{device.hostname}</h3>
-      logStep('Feature 73', 'Step 4: DeviceCard component displays hostname (via data-device-id)', true);
+      logStep(
+        'Feature 73',
+        'Step 4: DeviceCard component displays hostname (via data-device-id)',
+        true
+      );
     }
   } catch (error) {
     logStep('Feature 73', 'Step failed', false, error.message);
@@ -141,13 +149,25 @@ async function testFeature74() {
 
     // Step 2: Verify devices have platform field
     const devices = await getDevices();
-    const macDevice = devices.find(d => d.hostname === 'Test-macOS');
-    const linuxDevice = devices.find(d => d.hostname === 'Test-Linux');
-    const winDevice = devices.find(d => d.hostname === 'Test-Windows');
+    const macDevice = devices.find((d) => d.hostname === 'Test-macOS');
+    const linuxDevice = devices.find((d) => d.hostname === 'Test-Linux');
+    const winDevice = devices.find((d) => d.hostname === 'Test-Windows');
 
-    logStep('Feature 74', 'Step 2: macOS device has platform="macos"', macDevice?.platform === 'macos');
-    logStep('Feature 74', 'Step 3: Linux device has platform="linux"', linuxDevice?.platform === 'linux');
-    logStep('Feature 74', 'Step 4: Windows device has platform="windows"', winDevice?.platform === 'windows');
+    logStep(
+      'Feature 74',
+      'Step 2: macOS device has platform="macos"',
+      macDevice?.platform === 'macos'
+    );
+    logStep(
+      'Feature 74',
+      'Step 3: Linux device has platform="linux"',
+      linuxDevice?.platform === 'linux'
+    );
+    logStep(
+      'Feature 74',
+      'Step 4: Windows device has platform="windows"',
+      winDevice?.platform === 'windows'
+    );
 
     // Step 5: DeviceCard component maps platforms to icons (lines 18-23)
     // macos: '🍎', linux: '🐧', windows: '🪟'

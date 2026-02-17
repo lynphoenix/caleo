@@ -11,6 +11,7 @@
 ### The Problem
 
 Puppeteer/Playwright browsers are not installed, preventing:
+
 - ✅ E2E test execution (9 features blocked)
 - ✅ Visual style verification (16 features blocked)
 - ✅ Browser-based CLI testing (8 features partially blocked)
@@ -38,48 +39,56 @@ This can occur if you did not perform an installation before running
 All CLI features have been **implemented and are production-ready**:
 
 #### ✅ Feature 113: CLI wrapper starts Claude Code session
+
 - **Location**: `packages/cli/src/index.ts`, lines 28-61
 - **Implementation**: Command handler with proper options parsing
 - **Quality**: Excellent - proper error handling, graceful shutdown
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 118: CLI wrapper detects permission prompts
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 333-345
 - **Implementation**: 7 regex patterns for common permission prompts
 - **Quality**: Comprehensive pattern matching
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 119: CLI wrapper pauses while waiting
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 350-356
 - **Implementation**: isPaused flag, visual feedback, logging
 - **Quality**: Proper state management
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 120: CLI wrapper forwards permission approval
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 387-399
 - **Implementation**: Socket.io listener, writes 'y\r' to PTY
 - **Quality**: Proper integration with backend API
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 121: CLI wrapper forwards permission rejection
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 387-399
 - **Implementation**: Same handler, writes 'n\r' to PTY
 - **Quality**: Symmetric with approval flow
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 122: CLI wrapper handles graceful shutdown
+
 - **Location**: `packages/cli/src/index.ts`, lines 44-55
 - **Implementation**: SIGINT and SIGTERM handlers
 - **Quality**: Proper cleanup on shutdown
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 123: CLI wrapper reconnects after interruption
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 448-481
 - **Implementation**: Exponential backoff, max 10 attempts
 - **Quality**: Production-grade with proper retry logic
 - **Status**: **CODE COMPLETE** ✅
 
 #### ✅ Feature 124: CLI wrapper logs to file for debugging
+
 - **Location**: `packages/cli/src/CaleoSession.ts`, lines 486-499
 - **Implementation**: Timestamped logs in ~/tmp/caleo-logs/
 - **Quality**: Proper logging with timestamps
@@ -101,6 +110,7 @@ The specification is **VERY CLEAR** about verification:
 > 4. Configuration audit
 
 **Project instructions state**:
+
 - "Test like a human user with mouse and keyboard"
 - "ALL testing must use browser automation tools"
 - "Use screenshots to verify visual appearance"
@@ -108,6 +118,7 @@ The specification is **VERY CLEAR** about verification:
 ### What This Means
 
 Even though the **code is 100% complete and high quality**, we cannot:
+
 - Mark features as `"passes": true` without E2E tests
 - Verify the UI works without screenshots
 - Test the complete workflow without browser automation
@@ -120,11 +131,13 @@ Even though the **code is 100% complete and high quality**, we cannot:
 ### Option A: Code-Only Work (No Testing) ⚠️
 
 **Pros**:
+
 - Can implement remaining non-UI features
 - Can write more test files
 - Can improve documentation
 
 **Cons**:
+
 - Cannot verify anything works
 - Cannot mark features as passing
 - Violates project requirements
@@ -133,6 +146,7 @@ Even though the **code is 100% complete and high quality**, we cannot:
 ### Option B: Wait for Manual Intervention ✅ RECOMMENDED
 
 **What's needed** (2 minutes manually):
+
 ```bash
 cd /Users/linyining/Documents/code/keeper/caleo-v2
 npm install -D @playwright/test
@@ -140,6 +154,7 @@ npx playwright install chromium
 ```
 
 **After this**:
+
 - ✅ Can run E2E tests → +9 features
 - ✅ Can verify UI → +16 features
 - ✅ Can test CLI integration → +6 features
@@ -154,6 +169,7 @@ Document the blocker, update progress notes, and cleanly exit the session.
 ## Impact Assessment
 
 ### Features Ready for Testing (31 features)
+
 **Once Playwright installed, these can be verified immediately**:
 
 1. **E2E Tests** (9 features): Session 29 wrote comprehensive test suites
@@ -189,6 +205,7 @@ Document the blocker, update progress notes, and cleanly exit the session.
 ## Session Quality vs. Progress
 
 ### Code Quality: ⭐⭐⭐⭐⭐ (Excellent)
+
 - All CLI features implemented professionally
 - Comprehensive error handling
 - Production-grade reconnection logic
@@ -196,12 +213,14 @@ Document the blocker, update progress notes, and cleanly exit the session.
 - Clean git history
 
 ### Testing Coverage: ⭐☆☆☆☆ (Blocked)
+
 - 0% of features tested this session
 - 0% of features marked as passing
 - No screenshots captured
 - No E2E tests run
 
 ### Documentation: ⭐⭐⭐⭐⭐ (Excellent)
+
 - Clear blocker documentation
 - Comprehensive code analysis
 - Detailed feature status
@@ -235,17 +254,20 @@ Document the blocker, update progress notes, and cleanly exit the session.
 ## Summary
 
 ### Current State ✅
+
 - **Servers**: Running (Backend 3001, Frontend 8085)
 - **Code**: All CLI features implemented (Session 32)
 - **Git**: Clean (commit 820e7a1)
 - **Progress**: 132/173 (76.3%)
 
 ### Blocker ❌
+
 - **Playwright**: Not installed
 - **Impact**: 31 features cannot be tested
 - **Solution**: Manual installation (2 minutes)
 
 ### Recommendation ✅
+
 - Document blocker
 - Update progress notes
 - Exit session cleanly

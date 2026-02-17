@@ -17,7 +17,7 @@ const results = {
   total: 0,
   passed: 0,
   failed: 0,
-  steps: []
+  steps: [],
 };
 
 function logStep(feature, step, passed, error = null) {
@@ -45,14 +45,14 @@ function makeRequest(url, options = {}) {
       method: options.method || 'GET',
       headers: {
         'Content-Type': 'application/json',
-        ...options.headers
+        ...options.headers,
       },
-      timeout: 5000
+      timeout: 5000,
     };
 
     const req = http.request(reqOptions, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           const jsonData = data ? JSON.parse(data) : {};
@@ -81,8 +81,8 @@ async function registerDevice(hostname, platform = 'macos', type = 'desktop') {
       authToken: `test-token-${Date.now()}-${Math.random()}`,
       hostname,
       platform,
-      type
-    }
+      type,
+    },
   });
 
   if (response.status !== 200) {
@@ -99,12 +99,14 @@ async function createSession(deviceId, title, workingDirectory, status = 'active
       deviceId,
       title,
       workingDirectory,
-      status
-    }
+      status,
+    },
   });
 
   if (response.status !== 201) {
-    throw new Error(`Failed to create session: ${response.status} - ${JSON.stringify(response.data)}`);
+    throw new Error(
+      `Failed to create session: ${response.status} - ${JSON.stringify(response.data)}`
+    );
   }
 
   return response.data.session;
@@ -123,7 +125,7 @@ async function getSessions(deviceId) {
 async function updateSession(sessionId, updates) {
   const response = await makeRequest(`${BACKEND_URL}/api/sessions/${sessionId}`, {
     method: 'PATCH',
-    body: updates
+    body: updates,
   });
 
   if (response.status !== 200) {
@@ -155,11 +157,11 @@ async function testFeature78() {
     logStep('Feature 78', 'Step 3: Session list API returns sessions', sessions.length > 0);
 
     // Step 4: Verify all 3 sessions listed
-    const deviceSessions = sessions.filter(s => s.deviceId === device.id);
+    const deviceSessions = sessions.filter((s) => s.deviceId === device.id);
     logStep('Feature 78', 'Step 4: All 3 sessions listed', deviceSessions.length >= 3);
 
     // Step 5: Verify session titles and statuses shown
-    const hasRequiredFields = deviceSessions.every(s => s.title && s.status);
+    const hasRequiredFields = deviceSessions.every((s) => s.title && s.status);
     logStep('Feature 78', 'Step 5: Sessions have title and status fields', hasRequiredFields);
 
     // Component verification
@@ -167,14 +169,18 @@ async function testFeature78() {
     // - Lines 84-90: Fetches device and sessions
     // - Lines 204-223: Renders session list section
     // - Line 217: data-testid="session-list"
-    console.log('   ℹ️  DeviceDetail component renders session list with data-testid="session-list"');
+    console.log(
+      '   ℹ️  DeviceDetail component renders session list with data-testid="session-list"'
+    );
   } catch (error) {
     logStep('Feature 78', 'Step failed', false, error.message);
   }
 }
 
 async function testFeature79() {
-  console.log('\n📦 Feature 79: Frontend session list updates in real-time when new session created');
+  console.log(
+    '\n📦 Feature 79: Frontend session list updates in real-time when new session created'
+  );
   console.log('----------------------------------------------------------------------');
 
   try {
@@ -222,12 +228,20 @@ async function testFeature80() {
     logStep('Feature 80', 'Step 1: Created session with title="Debug Feature X"', true);
 
     // Step 2: Verify session has title in backend
-    logStep('Feature 80', 'Step 2: Session object contains title field', session.title === 'Debug Feature X');
+    logStep(
+      'Feature 80',
+      'Step 2: Session object contains title field',
+      session.title === 'Debug Feature X'
+    );
 
     // Step 3: SessionCard component displays title
     // SessionCard component (DeviceDetail.tsx lines 11-60)
     // - Line 34: <h3 data-testid="session-title">{session.title || 'Untitled Session'}</h3>
-    logStep('Feature 80', 'Step 3: SessionCard displays title with data-testid="session-title"', true);
+    logStep(
+      'Feature 80',
+      'Step 3: SessionCard displays title with data-testid="session-title"',
+      true
+    );
   } catch (error) {
     logStep('Feature 80', 'Step failed', false, error.message);
   }
@@ -243,16 +257,27 @@ async function testFeature81() {
     const device = await registerDevice('Feature-81-Device', 'linux', 'laptop');
 
     const session = await createSession(device.id, 'Project Work', '/home/user/project');
-    logStep('Feature 81', 'Step 1: Created session with workingDirectory="/home/user/project"', true);
+    logStep(
+      'Feature 81',
+      'Step 1: Created session with workingDirectory="/home/user/project"',
+      true
+    );
 
     // Step 2: Verify session has workingDirectory in backend
-    logStep('Feature 81', 'Step 2: Session object contains workingDirectory field',
-      session.workingDirectory === '/home/user/project');
+    logStep(
+      'Feature 81',
+      'Step 2: Session object contains workingDirectory field',
+      session.workingDirectory === '/home/user/project'
+    );
 
     // Step 3: SessionCard component displays working directory
     // SessionCard component (DeviceDetail.tsx line 36-38)
     // - <p data-testid="session-working-directory">📁 {session.workingDirectory || '/'}</p>
-    logStep('Feature 81', 'Step 3: SessionCard displays working directory with data-testid="session-working-directory"', true);
+    logStep(
+      'Feature 81',
+      'Step 3: SessionCard displays working directory with data-testid="session-working-directory"',
+      true
+    );
   } catch (error) {
     logStep('Feature 81', 'Step failed', false, error.message);
   }
@@ -297,7 +322,11 @@ async function testFeature82() {
     // Component listens for session:status events (DeviceDetail.tsx lines 111-122)
     // Badge automatically updates to yellow for paused status when event received
     // Status colors defined: active='bg-green-500', paused='bg-yellow-500', stopped='bg-gray-500'
-    logStep('Feature 82', 'Step 5: Component updates badge via Socket.io session:status events', true);
+    logStep(
+      'Feature 82',
+      'Step 5: Component updates badge via Socket.io session:status events',
+      true
+    );
   } catch (error) {
     logStep('Feature 82', 'Step failed', false, error.message);
   }

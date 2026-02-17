@@ -3,8 +3,8 @@ const fs = require('fs');
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find and update feature 112
-const feature112 = featureList.find(f =>
-  f.description === 'Frontend Zustand state updates trigger re-renders'
+const feature112 = featureList.find(
+  (f) => f.description === 'Frontend Zustand state updates trigger re-renders'
 );
 
 if (feature112) {

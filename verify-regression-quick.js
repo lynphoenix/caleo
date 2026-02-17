@@ -4,14 +4,16 @@ const http = require('http');
 async function verifyBackend() {
   console.log('✓ Verifying backend health...');
   return new Promise((resolve, reject) => {
-    http.get('http://localhost:3001/health', (res) => {
-      if (res.statusCode === 200) {
-        console.log('✓ Backend is healthy (port 3001)');
-        resolve(true);
-      } else {
-        reject(new Error(`Backend returned ${res.statusCode}`));
-      }
-    }).on('error', reject);
+    http
+      .get('http://localhost:3001/health', (res) => {
+        if (res.statusCode === 200) {
+          console.log('✓ Backend is healthy (port 3001)');
+          resolve(true);
+        } else {
+          reject(new Error(`Backend returned ${res.statusCode}`));
+        }
+      })
+      .on('error', reject);
   });
 }
 
@@ -19,7 +21,7 @@ async function verifyFrontend() {
   console.log('\n✓ Verifying frontend loads...');
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   try {
@@ -34,7 +36,7 @@ async function verifyFrontend() {
     console.log(`✓ Page title: ${title}`);
 
     // Look for device list component
-    const hasDeviceList = await page.$('[data-testid="device-list"]') !== null;
+    const hasDeviceList = (await page.$('[data-testid="device-list"]')) !== null;
     console.log(`✓ Device list component present: ${hasDeviceList}`);
 
     return true;

@@ -20,7 +20,7 @@ function makeRequest(method, path, body = null) {
 
     const req = http.request(options, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           resolve({
@@ -171,8 +171,12 @@ async function runTests() {
     console.log('  • packages/backend/src/routes/sessions.ts (MODIFIED)\n');
 
     console.log('Current Status:');
-    console.log(`  Redis: ${health.data.cache.enabled ? 'Connected ✅' : 'Not connected (graceful fallback active) ⚠️'}`);
-    console.log(`  Cache: ${health.data.cache.enabled ? 'Enabled ✅' : 'Disabled (direct DB access) ⚠️'}`);
+    console.log(
+      `  Redis: ${health.data.cache.enabled ? 'Connected ✅' : 'Not connected (graceful fallback active) ⚠️'}`
+    );
+    console.log(
+      `  Cache: ${health.data.cache.enabled ? 'Enabled ✅' : 'Disabled (direct DB access) ⚠️'}`
+    );
     console.log('  Application: Running normally ✅\n');
 
     console.log('Production Readiness:');
@@ -194,13 +198,12 @@ async function runTests() {
     console.log('═══════════════════════════════════════════════════════════\n');
 
     return true;
-
   } catch (error) {
     console.error('❌ Verification failed:', error.message);
     return false;
   }
 }
 
-runTests().then(success => {
+runTests().then((success) => {
   process.exit(success ? 0 : 1);
 });

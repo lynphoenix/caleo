@@ -15,7 +15,7 @@ console.log('✅ Feature 101: Frontend permission card shows timeout status');
 console.log('✅ Feature 102: Frontend notification appears for new permission request');
 
 // Count progress
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const total = featureList.length;
 const percent = ((passing / total) * 100).toFixed(1);
 

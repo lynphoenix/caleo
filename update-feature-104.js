@@ -4,8 +4,8 @@ const fs = require('fs');
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find and update feature 104
-const feature104Index = featureList.findIndex(f =>
-  f.description === "Frontend loading states during API requests"
+const feature104Index = featureList.findIndex(
+  (f) => f.description === 'Frontend loading states during API requests'
 );
 
 if (feature104Index !== -1) {

@@ -1,7 +1,7 @@
 const http = require('http');
 
 console.log('🧪 Testing Features 68-70: Frontend Infrastructure');
-console.log('=' .repeat(70));
+console.log('='.repeat(70));
 
 let testsRun = 0;
 let testsPassed = 0;
@@ -27,7 +27,7 @@ function httpGet(port, path = '/') {
         port,
         path,
         method: 'GET',
-        timeout: 5000
+        timeout: 5000,
       },
       (res) => {
         let data = '';

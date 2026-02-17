@@ -77,7 +77,6 @@ export class CaleoSession {
       console.log(chalk.cyan('\n📱 Session is now visible in the web app!\n'));
 
       this.isRunning = true;
-
     } catch (error) {
       console.error(chalk.red('❌ Failed to start session:'), error);
       throw error;
@@ -141,7 +140,7 @@ export class CaleoSession {
       throw new Error(`Device registration failed: ${response.statusText}`);
     }
 
-    const data = await response.json() as { device: Device };
+    const data = (await response.json()) as { device: Device };
     return data.device;
   }
 
@@ -157,7 +156,7 @@ export class CaleoSession {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${this.options.authToken}`,
+        Authorization: `Bearer ${this.options.authToken}`,
       },
       body: JSON.stringify({
         deviceId: this.device.id,
@@ -170,7 +169,7 @@ export class CaleoSession {
       throw new Error(`Session creation failed: ${response.statusText}`);
     }
 
-    const data = await response.json() as { session: Session };
+    const data = (await response.json()) as { session: Session };
     return data.session;
   }
 
@@ -186,7 +185,7 @@ export class CaleoSession {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${this.options.authToken}`,
+        Authorization: `Bearer ${this.options.authToken}`,
       },
       body: JSON.stringify({ status }),
     });
@@ -341,7 +340,7 @@ export class CaleoSession {
       /confirm (.*?)\?/i,
     ];
 
-    return permissionPatterns.some(pattern => pattern.test(output));
+    return permissionPatterns.some((pattern) => pattern.test(output));
   }
 
   /**
@@ -366,7 +365,7 @@ export class CaleoSession {
 
       // Flush any buffered output
       if (this.outputBuffer.length > 0) {
-        this.outputBuffer.forEach(data => {
+        this.outputBuffer.forEach((data) => {
           if (this.ptyProcess) {
             this.ptyProcess.write(data);
           }
@@ -392,7 +391,9 @@ export class CaleoSession {
         const response = approved ? 'y\r' : 'n\r';
         this.ptyProcess.write(response);
 
-        console.log(chalk.cyan(`\n📱 Permission ${approved ? 'approved' : 'rejected'} from web app\n`));
+        console.log(
+          chalk.cyan(`\n📱 Permission ${approved ? 'approved' : 'rejected'} from web app\n`)
+        );
 
         // Resume PTY
         this.resumePTY();
@@ -419,7 +420,7 @@ export class CaleoSession {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.options.authToken}`,
+          Authorization: `Bearer ${this.options.authToken}`,
         },
         body: JSON.stringify({
           sessionId: this.session.id,
@@ -433,8 +434,10 @@ export class CaleoSession {
         console.error(chalk.red('Failed to create permission request'));
         this.resumePTY();
       } else {
-        const data = await response.json();
-        console.log(chalk.cyan(`\n📱 Permission request sent to web app (ID: ${data.permission.id})\n`));
+        const data = (await response.json()) as { permission: { id: string } };
+        console.log(
+          chalk.cyan(`\n📱 Permission request sent to web app (ID: ${data.permission.id})\n`)
+        );
       }
     } catch (error) {
       console.error(chalk.red('Error creating permission request:'), error);
@@ -456,11 +459,15 @@ export class CaleoSession {
 
       if (this.isRunning && this.reconnectAttempts < this.maxReconnectAttempts) {
         this.reconnectAttempts++;
-        console.log(chalk.yellow(`Attempting to reconnect... (${this.reconnectAttempts}/${this.maxReconnectAttempts})`));
+        console.log(
+          chalk.yellow(
+            `Attempting to reconnect... (${this.reconnectAttempts}/${this.maxReconnectAttempts})`
+          )
+        );
 
         setTimeout(() => {
           if (this.isRunning) {
-            this.connectSocket().catch(error => {
+            this.connectSocket().catch((error) => {
               console.error(chalk.red('Reconnection failed:'), error);
             });
           }

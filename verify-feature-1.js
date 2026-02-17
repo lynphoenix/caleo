@@ -36,57 +36,61 @@ function checkPortListening(port) {
 
 async function testHealth() {
   return new Promise((resolve, reject) => {
-    http.get('http://localhost:3001/health', (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const parsed = JSON.parse(data);
-          if (parsed.status === 'ok') {
-            console.log('  ✅ Health endpoint returns ok status');
-            console.log(`  ✅ Server timestamp: ${parsed.timestamp}`);
-            resolve(true);
-          } else {
-            console.log('  ❌ Health endpoint returned unexpected status:', parsed);
+    http
+      .get('http://localhost:3001/health', (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          try {
+            const parsed = JSON.parse(data);
+            if (parsed.status === 'ok') {
+              console.log('  ✅ Health endpoint returns ok status');
+              console.log(`  ✅ Server timestamp: ${parsed.timestamp}`);
+              resolve(true);
+            } else {
+              console.log('  ❌ Health endpoint returned unexpected status:', parsed);
+              resolve(false);
+            }
+          } catch (e) {
+            console.log('  ❌ Failed to parse health response:', e.message);
             resolve(false);
           }
-        } catch (e) {
-          console.log('  ❌ Failed to parse health response:', e.message);
-          resolve(false);
-        }
+        });
+      })
+      .on('error', (e) => {
+        console.log('  ❌ Health check failed:', e.message);
+        resolve(false);
       });
-    }).on('error', (e) => {
-      console.log('  ❌ Health check failed:', e.message);
-      resolve(false);
-    });
   });
 }
 
 async function testAPI() {
   return new Promise((resolve, reject) => {
-    http.get('http://localhost:3001/api', (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const parsed = JSON.parse(data);
-          if (parsed.name === 'Caleo API') {
-            console.log('  ✅ API endpoint is accessible');
-            console.log(`  ✅ API version: ${parsed.version}`);
-            resolve(true);
-          } else {
-            console.log('  ❌ API endpoint returned unexpected data:', parsed);
+    http
+      .get('http://localhost:3001/api', (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          try {
+            const parsed = JSON.parse(data);
+            if (parsed.name === 'Caleo API') {
+              console.log('  ✅ API endpoint is accessible');
+              console.log(`  ✅ API version: ${parsed.version}`);
+              resolve(true);
+            } else {
+              console.log('  ❌ API endpoint returned unexpected data:', parsed);
+              resolve(false);
+            }
+          } catch (e) {
+            console.log('  ❌ Failed to parse API response:', e.message);
             resolve(false);
           }
-        } catch (e) {
-          console.log('  ❌ Failed to parse API response:', e.message);
-          resolve(false);
-        }
+        });
+      })
+      .on('error', (e) => {
+        console.log('  ❌ API request failed:', e.message);
+        resolve(false);
       });
-    }).on('error', (e) => {
-      console.log('  ❌ API request failed:', e.message);
-      resolve(false);
-    });
   });
 }
 

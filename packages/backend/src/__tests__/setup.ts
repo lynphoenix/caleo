@@ -35,7 +35,7 @@ beforeAll(async () => {
   try {
     await execAsync('npx prisma migrate deploy', {
       cwd: path.join(__dirname, '../..'),
-      env: { ...process.env, DATABASE_URL: 'file:./test.db' }
+      env: { ...process.env, DATABASE_URL: 'file:./test.db' },
     });
   } catch (error) {
     console.error('Failed to run migrations for test database:', error);

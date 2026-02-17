@@ -3,7 +3,7 @@
 const fs = require('fs');
 const data = JSON.parse(fs.readFileSync('feature_list.json', 'utf-8'));
 
-const passingFunctional = data.filter(f => f.passes && f.category === 'functional').slice(0, 5);
+const passingFunctional = data.filter((f) => f.passes && f.category === 'functional').slice(0, 5);
 
 console.log('First 5 passing functional features:\n');
 passingFunctional.forEach((f, i) => {

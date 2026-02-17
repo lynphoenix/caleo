@@ -23,8 +23,16 @@ program
   .description('Start a new Claude Code session with remote monitoring')
   .option('-d, --directory <path>', 'Working directory for the session', process.cwd())
   .option('-t, --title <title>', 'Session title', 'Claude Code Session')
-  .option('--api-url <url>', 'Backend API URL', process.env.CALEO_API_URL || 'http://localhost:3001')
-  .option('--auth-token <token>', 'Authentication token', process.env.CALEO_AUTH_TOKEN || generateDeviceToken())
+  .option(
+    '--api-url <url>',
+    'Backend API URL',
+    process.env.CALEO_API_URL || 'http://localhost:3001'
+  )
+  .option(
+    '--auth-token <token>',
+    'Authentication token',
+    process.env.CALEO_AUTH_TOKEN || generateDeviceToken()
+  )
   .action(async (options) => {
     console.log(chalk.cyan('🚀 Starting Caleo CLI Wrapper...\n'));
 
@@ -53,7 +61,6 @@ program
         await session.stop();
         process.exit(0);
       });
-
     } catch (error) {
       console.error(chalk.red('❌ Error starting session:'), error);
       process.exit(1);

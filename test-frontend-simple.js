@@ -7,7 +7,7 @@ const options = {
   port: 8085,
   path: '/',
   method: 'GET',
-  timeout: 5000
+  timeout: 5000,
 };
 
 const req = http.request(options, (res) => {
@@ -15,7 +15,9 @@ const req = http.request(options, (res) => {
   console.log('Status:', res.statusCode);
 
   let data = '';
-  res.on('data', (chunk) => { data += chunk; });
+  res.on('data', (chunk) => {
+    data += chunk;
+  });
   res.on('end', () => {
     if (data.includes('<!doctype html') || data.includes('<!DOCTYPE html')) {
       console.log('✅ HTML page loaded successfully');

@@ -8,7 +8,7 @@ async function makeRequest(method, path, body = null) {
   const url = `${BASE_URL}${path}`;
   const options = {
     method,
-    headers: { 'Content-Type': 'application/json' }
+    headers: { 'Content-Type': 'application/json' },
   };
   if (body) {
     options.body = JSON.stringify(body);
@@ -24,7 +24,7 @@ async function createTestDevice(hostname = 'test-device') {
     authToken: `test-token-${Date.now()}`,
     hostname,
     platform: 'macos',
-    type: 'desktop'
+    type: 'desktop',
   });
   return result.data.device;
 }
@@ -34,7 +34,7 @@ async function createTestSession(deviceId, overrides = {}) {
     deviceId,
     title: 'Test Session',
     workingDirectory: '/test',
-    ...overrides
+    ...overrides,
   });
   return result.data.session;
 }
@@ -43,7 +43,7 @@ async function createTestMessage(sessionId, overrides = {}) {
   const result = await makeRequest('POST', `/api/sessions/${sessionId}/messages`, {
     role: 'user',
     content: 'Test message',
-    ...overrides
+    ...overrides,
   });
   return result.data.message;
 }
@@ -69,7 +69,7 @@ async function runTests() {
     console.log('\nStep 2: Send POST /api/sessions/:id/messages with message data');
     const createResult = await makeRequest('POST', `/api/sessions/${session.id}/messages`, {
       role: 'user',
-      content: 'Hello, this is a test message'
+      content: 'Hello, this is a test message',
     });
     console.log(`  Response status: ${createResult.status}`);
 
@@ -111,7 +111,7 @@ async function runTests() {
     console.log('Step 1: Create message with role="user"');
     const createResult = await makeRequest('POST', `/api/sessions/${session.id}/messages`, {
       role: 'user',
-      content: 'User message'
+      content: 'User message',
     });
     console.log(`  Response status: ${createResult.status}`);
 
@@ -146,7 +146,7 @@ async function runTests() {
     console.log('Step 1: Create message with role="assistant"');
     const createResult = await makeRequest('POST', `/api/sessions/${session.id}/messages`, {
       role: 'assistant',
-      content: 'Assistant message'
+      content: 'Assistant message',
     });
     console.log(`  Response status: ${createResult.status}`);
 
@@ -181,7 +181,7 @@ async function runTests() {
     console.log('Step 1: Create message with role="system"');
     const createResult = await makeRequest('POST', `/api/sessions/${session.id}/messages`, {
       role: 'system',
-      content: 'System message'
+      content: 'System message',
     });
     console.log(`  Response status: ${createResult.status}`);
 
@@ -219,7 +219,7 @@ async function runTests() {
     for (let i = 1; i <= 5; i++) {
       await createTestMessage(session.id, {
         role: i % 2 === 0 ? 'assistant' : 'user',
-        content: `Message ${i}`
+        content: `Message ${i}`,
       });
     }
     console.log(`  ✅ Added 5 messages`);
@@ -239,7 +239,7 @@ async function runTests() {
     const messages = listResult.data.messages;
     let ordered = true;
     for (let i = 1; i < messages.length; i++) {
-      if (new Date(messages[i].timestamp) < new Date(messages[i-1].timestamp)) {
+      if (new Date(messages[i].timestamp) < new Date(messages[i - 1].timestamp)) {
         ordered = false;
         break;
       }
@@ -261,16 +261,16 @@ async function runTests() {
   console.log('========================================');
   console.log('Test Summary');
   console.log('========================================');
-  results.forEach(r => {
+  results.forEach((r) => {
     console.log(`Feature ${r.feature}: ${r.passed ? '✅ PASS' : '❌ FAIL'}`);
   });
-  console.log(`\nTotal: ${results.filter(r => r.passed).length}/${results.length} tests passed`);
+  console.log(`\nTotal: ${results.filter((r) => r.passed).length}/${results.length} tests passed`);
 
   await prisma.$disconnect();
-  process.exit(results.every(r => r.passed) ? 0 : 1);
+  process.exit(results.every((r) => r.passed) ? 0 : 1);
 }
 
-runTests().catch(error => {
+runTests().catch((error) => {
   console.error('Test execution failed:', error);
   prisma.$disconnect();
   process.exit(1);

@@ -16,13 +16,15 @@ function httpRequest(options, data = null) {
   return new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           resolve({
             status: res.statusCode,
             headers: res.headers,
-            body: res.headers['content-type']?.includes('application/json') ? JSON.parse(body) : body
+            body: res.headers['content-type']?.includes('application/json')
+              ? JSON.parse(body)
+              : body,
           });
         } catch (e) {
           resolve({ status: res.statusCode, headers: res.headers, body });
@@ -45,7 +47,7 @@ async function testZustandReRenders() {
       hostname: 'localhost',
       port: 3001,
       path: '/health',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (health.status !== 200) {
@@ -60,7 +62,7 @@ async function testZustandReRenders() {
       hostname: 'localhost',
       port: 8085,
       path: '/',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (frontend.status !== 200) {
@@ -87,13 +89,13 @@ async function testZustandReRenders() {
     const deviceStore = fs.readFileSync(deviceStorePath, 'utf8');
     const sessionStore = fs.readFileSync(sessionStorePath, 'utf8');
 
-    if (!deviceStore.includes('from \'zustand\'')) {
+    if (!deviceStore.includes("from 'zustand'")) {
       throw new Error('deviceStore does not import zustand');
     }
     if (!deviceStore.includes('create<')) {
       throw new Error('deviceStore does not use create<>');
     }
-    if (!sessionStore.includes('from \'zustand\'')) {
+    if (!sessionStore.includes("from 'zustand'")) {
       throw new Error('sessionStore does not import zustand');
     }
     if (!sessionStore.includes('create<')) {
@@ -111,7 +113,9 @@ async function testZustandReRenders() {
     }
 
     const deviceList = fs.readFileSync(deviceListPath, 'utf8');
-    const deviceDetail = fs.existsSync(deviceDetailPath) ? fs.readFileSync(deviceDetailPath, 'utf8') : '';
+    const deviceDetail = fs.existsSync(deviceDetailPath)
+      ? fs.readFileSync(deviceDetailPath, 'utf8')
+      : '';
 
     if (!deviceList.includes('useDeviceStore')) {
       throw new Error('DeviceList does not use useDeviceStore');
@@ -141,7 +145,6 @@ async function testZustandReRenders() {
     console.log('✓ No full page reload needed\n');
 
     process.exit(0);
-
   } catch (error) {
     console.error('\n❌ VERIFICATION FAILED');
     console.error('Error:', error.message);

@@ -102,7 +102,6 @@ try {
   global.testToken = token;
   global.testUserId = payload.userId;
   global.testEmail = testEmail;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 58 - ${error.message}\n`);
 }
@@ -140,7 +139,6 @@ try {
 
   console.log('✅ PASSED: Feature 59\n');
   results[59] = true;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 59 - ${error.message}\n`);
 }
@@ -161,7 +159,7 @@ try {
   console.log(`  ✅ Expired token created: ${expiredToken.substring(0, 20)}...\n`);
 
   console.log('Step 2: Wait for token to expire (2 seconds)');
-  await new Promise(resolve => setTimeout(resolve, 2000));
+  await new Promise((resolve) => setTimeout(resolve, 2000));
   console.log('  ✅ Waited 2 seconds\n');
 
   console.log('Step 3: Call /api/auth/verify with expired token');
@@ -185,7 +183,6 @@ try {
 
   console.log('✅ PASSED: Feature 60\n');
   results[60] = true;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 60 - ${error.message}\n`);
 }
@@ -212,14 +209,16 @@ try {
 
   console.log('Step 4: Verify error message indicates invalid token');
   const errorMessage = verifyRes.data.error || verifyRes.data.message || '';
-  if (!errorMessage.toLowerCase().includes('invalid') && !errorMessage.toLowerCase().includes('malformed')) {
+  if (
+    !errorMessage.toLowerCase().includes('invalid') &&
+    !errorMessage.toLowerCase().includes('malformed')
+  ) {
     throw new Error(`Error message does not mention invalid/malformed: ${errorMessage}`);
   }
   console.log(`  ✅ Error message: "${errorMessage}"\n`);
 
   console.log('✅ PASSED: Feature 61\n');
   results[61] = true;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 61 - ${error.message}\n`);
 }

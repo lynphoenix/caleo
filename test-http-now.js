@@ -4,7 +4,7 @@ function testBackend() {
   return new Promise((resolve) => {
     const req = http.get('http://localhost:3001/health', (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         console.log('✅ Backend responding:', res.statusCode);
         console.log('Response:', data.substring(0, 100));

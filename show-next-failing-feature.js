@@ -2,7 +2,7 @@ const fs = require('fs');
 
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf-8'));
 
-const failingFeatures = featureList.filter(f => !f.passes);
+const failingFeatures = featureList.filter((f) => !f.passes);
 
 if (failingFeatures.length === 0) {
   console.log('🎉 All features passing!');

@@ -5,6 +5,7 @@ A production-grade system for remotely managing and monitoring Claude Code sessi
 ## 🎯 Project Overview
 
 Caleo enables you to:
+
 - **Monitor** Claude Code sessions across multiple devices in real-time
 - **Control** Claude Code remotely from a web dashboard
 - **Approve/reject** permission prompts from anywhere
@@ -14,6 +15,7 @@ Caleo enables you to:
 ## 🏗️ Architecture
 
 ### Frontend (Web App)
+
 - **Framework**: React 18 with TypeScript
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS
@@ -22,6 +24,7 @@ Caleo enables you to:
 - **Port**: 8085
 
 ### Backend (API)
+
 - **Framework**: Fastify with TypeScript
 - **Database**: PostgreSQL (production) / SQLite (development)
 - **ORM**: Prisma
@@ -31,11 +34,13 @@ Caleo enables you to:
 - **Port**: 3001
 
 ### CLI Wrapper
+
 - **Language**: TypeScript (Node.js)
 - **Terminal**: node-pty
 - **Process Management**: Child processes
 
 ### Testing
+
 - **Backend**: Jest + Supertest
 - **Frontend**: Vitest + React Testing Library
 - **E2E**: Playwright (Chromium, Firefox)
@@ -53,12 +58,14 @@ Caleo enables you to:
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone <repository-url>
    cd caleo-v2
    ```
 
 2. **Run setup script**
+
    ```bash
    ./init.sh
    ```
@@ -70,6 +77,7 @@ Caleo enables you to:
    - Verify system requirements
 
 3. **Start development servers**
+
    ```bash
    npm run dev
    ```
@@ -115,11 +123,13 @@ caleo-v2/
 Caleo has comprehensive test coverage with 200+ test cases defined in `feature_list.json`.
 
 ### Run All Tests
+
 ```bash
 npm test
 ```
 
 ### Run Specific Test Suites
+
 ```bash
 npm run test:backend   # Backend unit + integration tests
 npm run test:frontend  # Frontend component tests
@@ -127,11 +137,13 @@ npm run test:e2e       # End-to-end tests
 ```
 
 ### Check Test Coverage
+
 ```bash
 npm run test:coverage
 ```
 
 ### Test Requirements
+
 - Overall coverage: ≥ 70%
 - Authentication: ≥ 90%
 - Real-time communication: ≥ 80%
@@ -140,6 +152,7 @@ npm run test:coverage
 ## 🔧 Development Commands
 
 ### Start Development Servers
+
 ```bash
 npm run dev              # All services
 npm run dev:backend      # Backend only (port 3001)
@@ -148,6 +161,7 @@ npm run dev:cli          # CLI wrapper only
 ```
 
 ### Build Production
+
 ```bash
 npm run build            # Build all packages
 npm run build:backend    # Backend only
@@ -155,6 +169,7 @@ npm run build:frontend   # Frontend only
 ```
 
 ### Code Quality
+
 ```bash
 npm run lint             # Lint all packages
 npm run format           # Format all code with Prettier
@@ -162,6 +177,7 @@ npm run type-check       # TypeScript type checking
 ```
 
 ### Database
+
 ```bash
 npm run db:migrate       # Run database migrations
 npm run db:generate      # Generate Prisma client
@@ -177,10 +193,7 @@ The project uses `feature_list.json` to track implementation progress:
 {
   "category": "functional",
   "description": "Brief description of feature",
-  "steps": [
-    "Step 1: Action to take",
-    "Step 2: Verification step"
-  ],
+  "steps": ["Step 1: Action to take", "Step 2: Verification step"],
   "passes": false
 }
 ```
@@ -202,6 +215,7 @@ The project uses `feature_list.json` to track implementation progress:
 ## 🔐 Configuration
 
 ### Backend (`packages/backend/.env`)
+
 ```bash
 PORT=3001
 DATABASE_URL="postgresql://user:password@localhost:5432/caleo"
@@ -212,6 +226,7 @@ CORS_ORIGIN="http://localhost:8085"
 ```
 
 ### Frontend (`packages/app/.env`)
+
 ```bash
 VITE_API_URL=http://localhost:3001
 VITE_WS_URL=http://localhost:3001
@@ -220,21 +235,25 @@ VITE_WS_URL=http://localhost:3001
 ## 🐛 Troubleshooting
 
 ### Backend won't start
+
 - Check PORT is 3001 in `packages/backend/.env`
 - Verify database connection string
 - Ensure PostgreSQL/SQLite is accessible
 
 ### Frontend can't connect to backend
+
 - Verify `VITE_API_URL` is `http://localhost:3001`
 - Check CORS settings in backend
 - Ensure backend is running
 
 ### Socket.io connection issues
+
 - Verify `VITE_WS_URL` matches backend port
 - Check firewall settings
 - Ensure Socket.io server started correctly
 
 ### Tests failing
+
 - Run `npm run test:coverage` to see what's missing
 - Check `feature_list.json` for expected behavior
 - Verify test database is clean

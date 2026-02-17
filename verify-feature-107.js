@@ -82,7 +82,7 @@ async function testFeature107() {
     console.log('✓ Page loaded');
 
     // Wait a moment for any loading states
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Step 4: Take screenshot of the page
     console.log('\nStep 4: Taking screenshot...');
@@ -102,7 +102,7 @@ async function testFeature107() {
     console.log('✓ Empty state element found');
 
     // Check for the emoji illustration
-    const emptyStateText = await page.$eval('[data-testid="no-messages"]', el => el.textContent);
+    const emptyStateText = await page.$eval('[data-testid="no-messages"]', (el) => el.textContent);
     console.log(`✓ Empty state text: "${emptyStateText}"`);
 
     if (!emptyStateText.includes('💬')) {
@@ -146,7 +146,7 @@ async function testFeature107() {
     });
 
     // Wait a moment to capture any delayed errors
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     if (logs.length > 0) {
       console.log('⚠️  Console errors detected:');

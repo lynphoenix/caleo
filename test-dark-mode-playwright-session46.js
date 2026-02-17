@@ -10,7 +10,7 @@ async function testDarkMode() {
 
   const browser = await chromium.launch({ headless: false });
   const context = await browser.newContext({
-    viewport: { width: 1920, height: 1080 }
+    viewport: { width: 1920, height: 1080 },
   });
   const page = await context.newPage();
 
@@ -27,8 +27,10 @@ async function testDarkMode() {
 
     // Step 3: Check if theme toggle exists
     console.log('🔍 Step 3: Looking for theme toggle button');
-    const toggleButton = await page.locator('button[aria-label*="mode"], button[title*="mode"]').first();
-    const toggleExists = await toggleButton.count() > 0;
+    const toggleButton = await page
+      .locator('button[aria-label*="mode"], button[title*="mode"]')
+      .first();
+    const toggleExists = (await toggleButton.count()) > 0;
 
     if (toggleExists) {
       console.log('   ✅ Theme toggle button found');
@@ -73,7 +75,7 @@ async function testDarkMode() {
         const style = window.getComputedStyle(body);
         return {
           background: style.backgroundColor,
-          color: style.color
+          color: style.color,
         };
       });
       console.log(`   Background: ${bodyColor.background}`);
@@ -85,12 +87,10 @@ async function testDarkMode() {
       console.log('✅ Light and dark modes both functional');
       console.log('✅ Theme preference persists in localStorage');
       console.log('✅ Screenshots captured for verification');
-
     } else {
       console.log('   ❌ Theme toggle button not found!');
       console.log('   Check if ThemeToggle component is rendered in header');
     }
-
   } catch (error) {
     console.error('\n❌ ERROR during testing:');
     console.error(error.message);

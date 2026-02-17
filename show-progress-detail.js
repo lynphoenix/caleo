@@ -1,12 +1,14 @@
 const fs = require('fs');
 
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
-const passing = featureList.filter(f => f.passes);
-const failing = featureList.filter(f => !f.passes);
+const passing = featureList.filter((f) => f.passes);
+const failing = featureList.filter((f) => !f.passes);
 
 console.log(`\n📊 Progress Summary:`);
 console.log(`Total: ${featureList.length} features`);
-console.log(`Passing: ${passing.length} (${(passing.length/featureList.length*100).toFixed(1)}%)`);
+console.log(
+  `Passing: ${passing.length} (${((passing.length / featureList.length) * 100).toFixed(1)}%)`
+);
 console.log(`Failing: ${failing.length}\n`);
 
 console.log('Last 5 completed features:\n');

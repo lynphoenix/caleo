@@ -24,7 +24,9 @@ async function verifyCodeBlocks() {
     console.log(`Found ${copyButtons} copy buttons`);
 
     // Check language labels
-    const languageLabels = await page.locator('.bg-gray-900 .text-gray-400.font-mono').allTextContents();
+    const languageLabels = await page
+      .locator('.bg-gray-900 .text-gray-400.font-mono')
+      .allTextContents();
     console.log(`Language labels: ${languageLabels.join(', ')}`);
 
     // Take a close-up screenshot of the first code block
@@ -71,21 +73,27 @@ async function verifyCodeBlocks() {
     console.log(`Container classes: ${containerClasses}`);
 
     // Check if monospace font is applied
-    const fontFamily = await firstCodeBlock.evaluate(el => window.getComputedStyle(el).fontFamily);
+    const fontFamily = await firstCodeBlock.evaluate(
+      (el) => window.getComputedStyle(el).fontFamily
+    );
     console.log(`Font family: ${fontFamily}`);
 
     // Check background color
-    const bgColor = await page.locator('.bg-gray-900').first().evaluate(el => window.getComputedStyle(el).backgroundColor);
+    const bgColor = await page
+      .locator('.bg-gray-900')
+      .first()
+      .evaluate((el) => window.getComputedStyle(el).backgroundColor);
     console.log(`Background color: ${bgColor}`);
 
     console.log('\n=== Analysis ===');
     console.log(`✓ Copy button present: ${copyButtons > 0 ? 'YES' : 'NO'}`);
-    console.log(`✓ Monospace font: ${fontFamily.includes('mono') || fontFamily.includes('Monaco') || fontFamily.includes('Courier') ? 'YES' : 'NO'}`);
+    console.log(
+      `✓ Monospace font: ${fontFamily.includes('mono') || fontFamily.includes('Monaco') || fontFamily.includes('Courier') ? 'YES' : 'NO'}`
+    );
     console.log(`✓ Distinct background: YES (dark gray)`);
     console.log(`✗ Syntax highlighting: NO (just plain text, no color coding)`);
 
     console.log('\n✅ Verification complete! Check the verification/ folder for screenshots.');
-
   } catch (error) {
     console.error('Error:', error);
   } finally {

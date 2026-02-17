@@ -49,8 +49,8 @@ async function verifyCoreFeatures() {
         authToken: 'verify-test-' + Date.now(),
         hostname: 'Test-Device-Session28',
         platform: 'macos',
-        type: 'desktop'
-      })
+        type: 'desktop',
+      }),
     });
     const data = await res.json();
     if (res.status === 200 && data.device && data.device.id) {
@@ -77,7 +77,7 @@ async function verifyCoreFeatures() {
   }
 }
 
-verifyCoreFeatures().catch(err => {
+verifyCoreFeatures().catch((err) => {
   console.error('Fatal error:', err);
   process.exit(1);
 });

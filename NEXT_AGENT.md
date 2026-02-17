@@ -3,6 +3,7 @@
 ## What's Been Done ✅
 
 The Caleo project foundation is complete with:
+
 - ✅ 200 test cases in `feature_list.json`
 - ✅ Complete monorepo structure (backend, frontend, CLI)
 - ✅ All configuration files (TypeScript, testing, linting)
@@ -13,18 +14,23 @@ The Caleo project foundation is complete with:
 ## First Steps
 
 1. **Install dependencies**:
+
    ```bash
    ./init.sh
    ```
+
    Or manually:
+
    ```bash
    npm install
    ```
 
 2. **Start development servers**:
+
    ```bash
    npm run dev
    ```
+
    This starts:
    - Backend: http://localhost:3001
    - Frontend: http://localhost:8085
@@ -38,6 +44,7 @@ The Caleo project foundation is complete with:
 Start with **Feature 1** in `feature_list.json`:
 
 ### Priority Order:
+
 1. Configuration validation tests (Features 1-5) - CRITICAL
 2. Device registration API (Features 9-20)
 3. Session management API (Features 21-30)
@@ -47,6 +54,7 @@ Start with **Feature 1** in `feature_list.json`:
 ### Implementation Pattern:
 
 For each feature:
+
 ```bash
 # 1. Read the feature from feature_list.json
 # 2. Create test file (TDD approach)
@@ -57,6 +65,7 @@ For each feature:
 ```
 
 ### Example - Feature 1:
+
 ```typescript
 // packages/backend/src/__tests__/config-validation.test.ts
 import config from '../config';

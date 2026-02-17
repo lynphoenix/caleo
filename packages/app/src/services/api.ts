@@ -4,10 +4,7 @@ import type { Device, Session, Message, Permission } from '../types';
 const API_BASE = config.API_URL;
 
 class ApiService {
-  private async request<T>(
-    endpoint: string,
-    options: RequestInit = {}
-  ): Promise<T> {
+  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     try {
       const response = await fetch(`${API_BASE}${endpoint}`, {
         ...options,
@@ -64,10 +61,7 @@ class ApiService {
     });
   }
 
-  async updateDeviceStatus(
-    id: string,
-    status: Device['status']
-  ): Promise<{ device: Device }> {
+  async updateDeviceStatus(id: string, status: Device['status']): Promise<{ device: Device }> {
     return this.request(`/api/devices/${id}`, {
       method: 'PATCH',
       body: JSON.stringify({ status }),
@@ -117,9 +111,7 @@ class ApiService {
     options: { limit?: number; offset?: number } = {}
   ): Promise<{ messages: Message[]; total: number }> {
     const { limit = 50, offset = 0 } = options;
-    return this.request(
-      `/api/sessions/${sessionId}/messages?limit=${limit}&offset=${offset}`
-    );
+    return this.request(`/api/sessions/${sessionId}/messages?limit=${limit}&offset=${offset}`);
   }
 
   async createMessage(data: {
@@ -146,10 +138,7 @@ class ApiService {
     return this.request(`/api/permissions${query}`);
   }
 
-  async respondToPermission(
-    id: string,
-    approved: boolean
-  ): Promise<{ permission: Permission }> {
+  async respondToPermission(id: string, approved: boolean): Promise<{ permission: Permission }> {
     return this.request(`/api/permissions/${id}/respond`, {
       method: 'POST',
       body: JSON.stringify({ approved, respondedAt: new Date().toISOString() }),

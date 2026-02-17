@@ -1,7 +1,7 @@
 const fs = require('fs');
 
 const data = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
-const failing = data.filter(f => !f.passes);
+const failing = data.filter((f) => !f.passes);
 
 console.log('=== Next 10 Features to Implement ===\n');
 failing.slice(0, 10).forEach((f, idx) => {

@@ -13,8 +13,8 @@ data.forEach((test, idx) => {
 fs.writeFileSync('feature_list.json', JSON.stringify(data, null, 2));
 
 // Show progress
-const passing = data.filter(t => t.passes).length;
+const passing = data.filter((t) => t.passes).length;
 const total = data.length;
 const remaining = total - passing;
-console.log(`\n📊 Progress: ${passing}/${total} (${(passing/total*100).toFixed(1)}%)`);
+console.log(`\n📊 Progress: ${passing}/${total} (${((passing / total) * 100).toFixed(1)}%)`);
 console.log(`📋 Remaining: ${remaining} features`);

@@ -149,12 +149,15 @@ async function testFeature37() {
 
     // Step 2: Send GET /api/sessions/:id/messages?limit=10&offset=10
     console.log('Step 2: Send GET /api/sessions/:id/messages?limit=10&offset=10');
-    const { status, data } = await makeRequest(`/api/sessions/${session.id}/messages?limit=10&offset=10`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${device.authToken}`,
-      },
-    });
+    const { status, data } = await makeRequest(
+      `/api/sessions/${session.id}/messages?limit=10&offset=10`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${device.authToken}`,
+        },
+      }
+    );
     console.log(`  Response status: ${status}\n`);
 
     // Step 3: Verify response contains messages 11-20

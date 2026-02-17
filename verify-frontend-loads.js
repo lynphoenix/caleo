@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
 
     // Check for console errors
     const errors = [];
-    page.on('console', msg => {
+    page.on('console', (msg) => {
       if (msg.type() === 'error') {
         errors.push(msg.text());
       }
@@ -42,13 +42,12 @@ const { chromium } = require('playwright');
 
     if (errors.length > 0) {
       console.log('\n⚠️  Console errors detected:');
-      errors.forEach(err => console.log('  -', err));
+      errors.forEach((err) => console.log('  -', err));
     } else {
       console.log('\n✅ No console errors detected');
     }
 
     console.log('\n✅ Frontend verification PASSED - App loads successfully');
-
   } catch (error) {
     console.error('❌ Frontend verification FAILED:', error.message);
     process.exit(1);

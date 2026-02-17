@@ -6,7 +6,7 @@ function testServer() {
     port: 3001,
     path: '/health',
     method: 'GET',
-    timeout: 5000
+    timeout: 5000,
   };
 
   return new Promise((resolve, reject) => {

@@ -21,7 +21,7 @@ console.log('  - Feature 64: Redis cache stores and retrieves session data → P
 console.log('  - Feature 65: Redis cache expiration removes stale data → PASSING');
 
 // Count progress
-const passing = features.filter(f => f.passes).length;
+const passing = features.filter((f) => f.passes).length;
 const total = features.length;
 const percentage = ((passing / total) * 100).toFixed(1);
 

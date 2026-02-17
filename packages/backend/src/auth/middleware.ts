@@ -12,10 +12,7 @@ declare module 'fastify' {
  * Middleware to authenticate JWT tokens
  * Adds the decoded user payload to request.user
  */
-export async function authenticateJWT(
-  request: FastifyRequest,
-  reply: FastifyReply
-): Promise<void> {
+export async function authenticateJWT(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   try {
     const authHeader = request.headers.authorization;
     const token = extractTokenFromHeader(authHeader);

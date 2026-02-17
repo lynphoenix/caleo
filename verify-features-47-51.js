@@ -11,7 +11,7 @@ const BACKEND_URL = 'http://localhost:3001';
 
 // Test utilities
 function sleep(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function createTestDevice() {
@@ -39,7 +39,7 @@ async function createTestSession(deviceId, authToken) {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       deviceId,
@@ -280,7 +280,7 @@ async function testFeature50() {
         where: { sessionId },
       });
 
-      if (messages.length > 0 && messages.some(m => m.content === 'Test message from device')) {
+      if (messages.length > 0 && messages.some((m) => m.content === 'Test message from device')) {
         console.log(`  ✅ Message persisted to database (${messages.length} message(s) found)`);
       } else {
         console.log(`  ❌ Message not found in database`);
@@ -380,7 +380,7 @@ async function testFeature51() {
         console.log(`  ✅ All 3 clients received message (${receivedMessages.length} total)`);
       } else {
         console.log(`  ❌ Only ${receivedMessages.length} clients received message`);
-        sockets.forEach(s => s.disconnect());
+        sockets.forEach((s) => s.disconnect());
         deviceSocket?.disconnect();
         resolve(false);
         return;
@@ -388,20 +388,20 @@ async function testFeature51() {
 
       console.log('\nStep 5: Verify message content identical for all');
       const firstContent = receivedMessages[0]?.message.content;
-      const allMatch = receivedMessages.every(r => r.message.content === firstContent);
+      const allMatch = receivedMessages.every((r) => r.message.content === firstContent);
 
       if (allMatch && firstContent === 'Broadcast message to all clients') {
         console.log(`  ✅ Message content identical for all: "${firstContent}"`);
       } else {
         console.log(`  ❌ Message content mismatch`);
-        sockets.forEach(s => s.disconnect());
+        sockets.forEach((s) => s.disconnect());
         deviceSocket?.disconnect();
         resolve(false);
         return;
       }
 
       // Cleanup
-      sockets.forEach(s => s.disconnect());
+      sockets.forEach((s) => s.disconnect());
       deviceSocket?.disconnect();
 
       console.log('\n✅ PASSED: Feature 51\n');

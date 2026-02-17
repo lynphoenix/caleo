@@ -460,12 +460,15 @@ async function testFeature45() {
 
     // Step 3: Send GET /api/permissions?status=pending
     console.log('Step 3: Send GET /api/permissions?status=pending');
-    const { status, data } = await makeRequest(`/api/permissions?status=pending&sessionId=${session.id}`, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${device.authToken}`,
-      },
-    });
+    const { status, data } = await makeRequest(
+      `/api/permissions?status=pending&sessionId=${session.id}`,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${device.authToken}`,
+        },
+      }
+    );
     console.log(`  Response status: ${status}\n`);
 
     // Step 4: Verify response contains only 3 pending permissions

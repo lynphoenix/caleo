@@ -2,13 +2,15 @@ const http = require('http');
 
 function testHTTP(url, label) {
   return new Promise((resolve) => {
-    http.get(url, (res) => {
-      console.log(`✅ ${label}: Status ${res.statusCode}`);
-      resolve(true);
-    }).on('error', (err) => {
-      console.log(`❌ ${label}: ${err.message}`);
-      resolve(false);
-    });
+    http
+      .get(url, (res) => {
+        console.log(`✅ ${label}: Status ${res.statusCode}`);
+        resolve(true);
+      })
+      .on('error', (err) => {
+        console.log(`❌ ${label}: ${err.message}`);
+        resolve(false);
+      });
   });
 }
 

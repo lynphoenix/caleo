@@ -8,7 +8,7 @@ const indicesToUpdate = [82, 83, 84, 85, 86];
 
 let updated = 0;
 
-indicesToUpdate.forEach(index => {
+indicesToUpdate.forEach((index) => {
   const feature = featureList[index];
   if (feature && !feature.passes) {
     feature.passes = true;
@@ -28,7 +28,7 @@ console.log(`\n📝 Updated ${updated} features in feature_list.json`);
 
 // Count total progress
 const totalFeatures = featureList.length;
-const passingFeatures = featureList.filter(f => f.passes).length;
+const passingFeatures = featureList.filter((f) => f.passes).length;
 const percentage = ((passingFeatures / totalFeatures) * 100).toFixed(1);
 
 console.log(`\n📊 Progress: ${passingFeatures}/${totalFeatures} (${percentage}%)`);

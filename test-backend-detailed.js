@@ -9,7 +9,7 @@ async function testBackend() {
       console.log(`Headers: ${JSON.stringify(res.headers, null, 2)}`);
 
       let data = '';
-      res.on('data', chunk => {
+      res.on('data', (chunk) => {
         data += chunk;
       });
 

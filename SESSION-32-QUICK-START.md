@@ -37,13 +37,17 @@ npx playwright --version
 ## What Session 31 Did
 
 ### Code Review ✅
+
 Analyzed 3 major components (740 lines):
+
 - **DeviceList.tsx**: 5/5 stars - Modern design, full accessibility
 - **PermissionCard.tsx**: 5/5 stars - Professional, attention-grabbing
 - **CaleoSession.ts**: 5/5 stars - Clean architecture, real-time streaming
 
 ### Features Validated (Code Level) ✅
+
 Confirmed 11/16 style features through code inspection:
+
 1. Modern, clean design
 2. Consistent spacing/alignment
 3. Hover states
@@ -57,6 +61,7 @@ Confirmed 11/16 style features through code inspection:
 11. Attention-grabbing permission cards
 
 ### CLI Implementation Review ✅
+
 - 8/8 basic features implemented
 - 5/8 advanced features need work:
   - Permission prompt detection
@@ -66,6 +71,7 @@ Confirmed 11/16 style features through code inspection:
   - File logging
 
 ### Documentation ✅
+
 - SESSION-31-CODE-REVIEW-ANALYSIS.md (450+ lines)
 - SESSION-31-SUMMARY.md (328 lines)
 - Updated claude-progress.txt
@@ -85,12 +91,14 @@ npm run test:e2e
 ```
 
 **Tests to run:**
+
 1. `e2e/device-registration.spec.ts` (4 test cases)
 2. `e2e/session-management.spec.ts` (6 test cases)
 3. `e2e/message-streaming.spec.ts` (6 test cases)
 4. `e2e/permission-handling.spec.ts` (7 test cases)
 
 **Update feature_list.json** after verification:
+
 - Feature 133: E2E device registration → `"passes": true`
 - Feature 134: E2E session management → `"passes": true`
 - Feature 135: E2E message streaming → `"passes": true`
@@ -100,11 +108,13 @@ npm run test:e2e
 ### Phase 2: Visual Style Verification (25 minutes)
 
 Use Playwright/Puppeteer to:
+
 1. Navigate to http://localhost:8085
 2. Take screenshots of each page
 3. Verify 16 style features visually
 
 **Already code-confirmed (just need visual check):**
+
 - Device list design
 - Device card spacing
 - Permission card design
@@ -117,6 +127,7 @@ Use Playwright/Puppeteer to:
 - Typography
 
 **Need full verification:**
+
 - Session message list contrast
 - Code blocks with syntax highlighting
 - App header/navigation
@@ -130,6 +141,7 @@ Use Playwright/Puppeteer to:
 Implement 5 missing features in `packages/cli/src/CaleoSession.ts`:
 
 #### 1. Permission Prompt Detection (10 min)
+
 ```typescript
 private detectPermissionPrompt(output: string): boolean {
   // Pattern matching for Claude Code permission prompts
@@ -144,6 +156,7 @@ private detectPermissionPrompt(output: string): boolean {
 ```
 
 #### 2. Pause/Resume Mechanism (10 min)
+
 ```typescript
 private pausePTY() {
   if (this.ptyProcess) {
@@ -159,6 +172,7 @@ private resumePTY() {
 ```
 
 #### 3. Permission Response Forwarding (10 min)
+
 ```typescript
 private setupPermissionHandlers() {
   this.socket?.on('permission:response', ({ approved }) => {
@@ -171,6 +185,7 @@ private setupPermissionHandlers() {
 ```
 
 #### 4. Network Reconnection (5 min)
+
 ```typescript
 private setupReconnection() {
   this.socket?.on('disconnect', () => {
@@ -181,6 +196,7 @@ private setupReconnection() {
 ```
 
 #### 5. File Logging (5 min)
+
 ```typescript
 import * as fs from 'fs';
 
@@ -216,6 +232,7 @@ npm run test:coverage
 ## Session 32 Expected Outcome
 
 ### Best Case 🎯
+
 - ✅ All E2E tests pass: +9 features
 - ✅ All style features verified: +16 features
 - ✅ CLI features implemented: +8 features
@@ -223,6 +240,7 @@ npm run test:coverage
 - **Progress**: 132 → 168 (97.1%)
 
 ### Realistic Case ✅
+
 - ✅ E2E tests pass: +9 features
 - ✅ Most style features: +12 features
 - ✅ Some CLI features: +5 features
@@ -230,6 +248,7 @@ npm run test:coverage
 - **Progress**: 132 → 160 (92.5%)
 
 ### Minimum Case ⚠️
+
 - ✅ E2E tests pass: +9 features
 - ✅ Basic style verification: +8 features
 - ⚠️ CLI partial: +3 features
@@ -240,12 +259,14 @@ npm run test:coverage
 ## Remaining After Session 32
 
 ### If Best Case (5-13 features):
+
 - Git hooks setup (1)
 - Final E2E validation (1)
 - Bug fixes from testing (2-5)
 - Polish and documentation (1-5)
 
 ### If Realistic Case (13-21 features):
+
 - Remaining CLI features (3)
 - Remaining style features (4)
 - Coverage features (1)
@@ -260,29 +281,34 @@ npm run test:coverage
 ## Verification Checklist
 
 ### Before Starting ✅
+
 - [ ] Servers running (lsof -i :3001 -i :8085)
 - [ ] Playwright installed (npx playwright --version)
 - [ ] Git clean (git status)
 
 ### After E2E Tests ✅
+
 - [ ] All 4 test suites pass
 - [ ] Screenshots captured
 - [ ] feature_list.json updated
 - [ ] Git commit
 
 ### After Visual Verification ✅
+
 - [ ] All pages screenshotted
 - [ ] Style features validated
 - [ ] feature_list.json updated
 - [ ] Git commit
 
 ### After CLI Enhancement ✅
+
 - [ ] New features tested
 - [ ] Integration working
 - [ ] feature_list.json updated
 - [ ] Git commit
 
 ### Session End ✅
+
 - [ ] Progress > 90%
 - [ ] All working code committed
 - [ ] claude-progress.txt updated
@@ -293,18 +319,23 @@ npm run test:coverage
 ## Important Notes
 
 ### Servers Should Still Be Running
+
 From Session 31:
+
 - Backend PID: 11015 (port 3001)
 - Frontend PID: 11010 (port 8085)
 
 If not running:
+
 ```bash
 npm run dev
 # Wait 10 seconds for startup
 ```
 
 ### Code Quality Already Confirmed
+
 Session 31 verified:
+
 - ✅ All components are 5/5 stars
 - ✅ Accessibility implemented
 - ✅ Animations smooth
@@ -312,7 +343,9 @@ Session 31 verified:
 - No regressions expected
 
 ### E2E Tests Are Production-Ready
+
 Session 29 wrote comprehensive tests:
+
 - Real integration (not mocked)
 - Proper assertions
 - Screenshot verification
@@ -323,15 +356,15 @@ Session 29 wrote comprehensive tests:
 
 ## Success Metrics for Session 32
 
-| Metric | Target | Stretch |
-|--------|--------|---------|
-| Features Completed | 20-28 | 30-36 |
-| Progress % | 88-92% | 93-97% |
-| E2E Tests Passing | 4/4 | 4/4 |
-| Style Features | 12/16 | 16/16 |
-| CLI Features | 5/8 | 8/8 |
-| Git Commits | 3-4 | 4-5 |
-| Session Duration | 90 min | 120 min |
+| Metric             | Target | Stretch |
+| ------------------ | ------ | ------- |
+| Features Completed | 20-28  | 30-36   |
+| Progress %         | 88-92% | 93-97%  |
+| E2E Tests Passing  | 4/4    | 4/4     |
+| Style Features     | 12/16  | 16/16   |
+| CLI Features       | 5/8    | 8/8     |
+| Git Commits        | 3-4    | 4-5     |
+| Session Duration   | 90 min | 120 min |
 
 ---
 

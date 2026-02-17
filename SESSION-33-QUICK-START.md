@@ -36,6 +36,7 @@ npx playwright --version
 ## What Session 32 Did
 
 ### CLI Enhancements ✅ (5 Features)
+
 Implemented in `packages/cli/src/CaleoSession.ts`:
 
 1. **Permission Prompt Detection**
@@ -63,12 +64,14 @@ Implemented in `packages/cli/src/CaleoSession.ts`:
    - Comprehensive event logging
 
 ### Code Quality ✅
+
 - **Lines Changed**: +234, -10 (net +224)
 - **TypeScript**: Error-free in CLI package
 - **Quality Rating**: 5/5 stars
 - **Technical Debt**: Zero
 
 ### Git Commit ✅
+
 - **Hash**: `09bad01`
 - **Message**: Comprehensive feature documentation
 - **Status**: Clean, no uncommitted changes
@@ -90,12 +93,14 @@ npm run test:e2e
 ```
 
 **E2E Test Files** (Session 29 created):
+
 1. `e2e/device-registration.spec.ts` (4 scenarios)
 2. `e2e/session-management.spec.ts` (6 scenarios)
 3. `e2e/message-streaming.spec.ts` (6 scenarios)
 4. `e2e/permission-handling.spec.ts` (7 scenarios)
 
 **Update feature_list.json**:
+
 - Feature 133: E2E device registration → `"passes": true`
 - Feature 134: E2E session management → `"passes": true`
 - Feature 135: E2E message streaming → `"passes": true`
@@ -110,6 +115,7 @@ npm run test:e2e
 **Test the 5 new CLI features**:
 
 #### Test 1: Permission Detection & Forwarding
+
 ```bash
 # Terminal 1: Start backend (if not running)
 npm run dev:backend
@@ -132,6 +138,7 @@ npm run dev -- --working-dir /tmp/test-session
 ```
 
 #### Test 2: File Logging
+
 ```bash
 # Check log file created
 ls -lah ~/tmp/caleo-logs/
@@ -147,6 +154,7 @@ tail -f ~/tmp/caleo-logs/caleo-*.log
 ```
 
 #### Test 3: Network Reconnection
+
 ```bash
 # Start CLI session
 # Kill backend process
@@ -160,6 +168,7 @@ kill -9 <backend-pid>
 ```
 
 **Update feature_list.json**:
+
 - Feature 125: CLI detects permission prompts → `"passes": true`
 - Feature 126: CLI pauses while waiting → `"passes": true`
 - Feature 127: CLI forwards approval → `"passes": true`
@@ -180,6 +189,7 @@ node verify-visual-styles.js
 ```
 
 **Verify**:
+
 1. Device list page - modern, clean design
 2. Device cards - consistent spacing/alignment
 3. Session message list - good contrast
@@ -220,6 +230,7 @@ npm run test:coverage
 ```
 
 **Update feature_list.json**:
+
 - Feature 142: Backend coverage ≥70% → verify & mark
 - Feature 143: Backend auth coverage ≥90% → verify & mark
 - Feature 144: Frontend coverage ≥70% → verify & mark
@@ -232,6 +243,7 @@ npm run test:coverage
 ## Session 33 Expected Outcome
 
 ### Best Case 🎯
+
 - ✅ All E2E tests pass: +9 features
 - ✅ All CLI features verified: +6 features
 - ✅ All style features verified: +16 features
@@ -239,6 +251,7 @@ npm run test:coverage
 - **Progress**: 132 → 166 (96.0%)
 
 ### Realistic Case ✅
+
 - ✅ E2E tests pass: +9 features
 - ✅ CLI features verified: +5 features
 - ✅ Most style features: +12 features
@@ -246,6 +259,7 @@ npm run test:coverage
 - **Progress**: 132 → 160 (92.5%)
 
 ### Minimum Case ⚠️
+
 - ✅ E2E tests pass: +9 features
 - ✅ Some CLI features: +3 features
 - ✅ Basic style verification: +8 features
@@ -257,12 +271,14 @@ npm run test:coverage
 ## Remaining After Session 33
 
 ### If Best Case (7 features):
+
 - Final E2E validation (1)
 - Bug fixes from testing (2-3)
 - Polish and documentation (2-3)
 - Git hooks setup (1)
 
 ### If Realistic Case (13 features):
+
 - Remaining CLI features (1)
 - Remaining style features (4)
 - Coverage features (1)
@@ -277,18 +293,21 @@ npm run test:coverage
 ## Verification Checklist
 
 ### Before Starting ✅
+
 - [ ] Servers running (lsof -i :3001 -i :8085)
 - [ ] Playwright installed (npx playwright --version)
 - [ ] Git clean (git status)
 - [ ] Reviewed SESSION-32-SUMMARY.md
 
 ### After E2E Tests ✅
+
 - [ ] All 4 test suites pass
 - [ ] Screenshots captured
 - [ ] feature_list.json updated (+9 features)
 - [ ] Git commit
 
 ### After CLI Testing ✅
+
 - [ ] Permission detection works
 - [ ] Pause/resume verified
 - [ ] Forwarding works (approval & rejection)
@@ -298,12 +317,14 @@ npm run test:coverage
 - [ ] Git commit
 
 ### After Visual Verification ✅
+
 - [ ] All pages screenshotted
 - [ ] 12-16 style features validated
 - [ ] feature_list.json updated
 - [ ] Git commit
 
 ### After Coverage Reports ✅
+
 - [ ] Backend coverage ≥70%
 - [ ] Backend auth coverage ≥90%
 - [ ] Frontend coverage ≥70%
@@ -311,6 +332,7 @@ npm run test:coverage
 - [ ] Git commit
 
 ### Session End ✅
+
 - [ ] Progress ≥90%
 - [ ] All working code committed
 - [ ] claude-progress.txt updated
@@ -322,23 +344,29 @@ npm run test:coverage
 ## Important Notes
 
 ### Servers Should Still Be Running
+
 From Session 32:
+
 - Backend PID: 11015 (port 3001)
 - Frontend PID: 11010 (port 8085)
 
 Verify:
+
 ```bash
 lsof -i :3001 -i :8085
 ```
 
 If not running:
+
 ```bash
 npm run dev
 # Wait 10 seconds for startup
 ```
 
 ### E2E Tests Are Production-Ready
+
 Session 29 wrote comprehensive tests:
+
 - 1,060+ lines of test code
 - 25+ test cases
 - Real integration (not mocked)
@@ -347,7 +375,9 @@ Session 29 wrote comprehensive tests:
 - Should pass immediately
 
 ### CLI Features Are Code-Complete
+
 Session 32 implemented:
+
 - All 5 features production-ready
 - Excellent code quality (5/5 stars)
 - Comprehensive error handling
@@ -357,15 +387,15 @@ Session 32 implemented:
 
 ## Success Metrics
 
-| Metric | Target | Stretch |
-|--------|--------|---------|
-| Features Completed | 20-28 | 30-34 |
-| Progress % | 88-92% | 93-96% |
-| E2E Tests | 4/4 pass | 4/4 pass |
-| CLI Features | 5/6 | 6/6 |
-| Style Features | 12/16 | 16/16 |
-| Coverage | 2/3 | 3/3 |
-| Git Commits | 3-4 | 4-5 |
+| Metric             | Target   | Stretch  |
+| ------------------ | -------- | -------- |
+| Features Completed | 20-28    | 30-34    |
+| Progress %         | 88-92%   | 93-96%   |
+| E2E Tests          | 4/4 pass | 4/4 pass |
+| CLI Features       | 5/6      | 6/6      |
+| Style Features     | 12/16    | 16/16    |
+| Coverage           | 2/3      | 3/3      |
+| Git Commits        | 3-4      | 4-5      |
 
 ---
 
@@ -396,12 +426,14 @@ Session 34 (Final): 100% ✅
 ## Key Differences from Session 32
 
 ### Session 32 (Previous)
+
 - **Goal**: CLI implementation + testing
 - **Blocker**: Playwright not installed
 - **Result**: Implementation complete, testing deferred
 - **Progress**: 132 → 132 (76.3%)
 
 ### Session 33 (Current)
+
 - **Goal**: Testing & verification
 - **Prerequisite**: Playwright must be installed
 - **Result**: Verify 25-34 features
@@ -412,15 +444,19 @@ Session 34 (Final): 100% ✅
 ## Potential Issues & Solutions
 
 ### Issue 1: E2E Tests Fail
+
 **Solution**: Debug with screenshots, check backend logs, verify API endpoints
 
 ### Issue 2: CLI Features Don't Work
+
 **Solution**: Check log files, verify socket.io connection, test backend API manually
 
 ### Issue 3: Style Features Don't Match
+
 **Solution**: Fix CSS, update components, re-verify
 
 ### Issue 4: Coverage Below Threshold
+
 **Solution**: Add unit tests, verify test config, check coverage reports
 
 ---
@@ -428,26 +464,31 @@ Session 34 (Final): 100% ✅
 ## Tips for Success
 
 ### 1. Start with E2E Tests
+
 - Fastest way to verify core functionality
 - Unlocks 9 features immediately
 - Builds confidence for CLI testing
 
 ### 2. Use Playwright DevTools
+
 - Take screenshots at each step
 - Use browser inspector
 - Save videos on failures
 
 ### 3. Check Logs for CLI Testing
+
 - Backend logs: `packages/backend/logs/`
 - CLI logs: `~/tmp/caleo-logs/`
 - Browser console: DevTools
 
 ### 4. Update feature_list.json Incrementally
+
 - After each phase (E2E, CLI, Visual, Coverage)
 - Commit after each phase
 - Don't batch updates
 
 ### 5. Document Issues
+
 - Screenshot any bugs
 - Note exact reproduction steps
 - Create tickets for Session 34
@@ -457,6 +498,7 @@ Session 34 (Final): 100% ✅
 ## Session 32 Highlights
 
 ### What Was Accomplished ✅
+
 - 5 CLI features implemented (100% code-complete)
 - 244 lines changed (+234, -10)
 - 1 clean git commit
@@ -464,6 +506,7 @@ Session 34 (Final): 100% ✅
 - Zero technical debt
 
 ### Code Quality ✅
+
 - TypeScript: No errors in CLI package
 - Error Handling: Comprehensive
 - User Experience: Visual feedback, clear messages
@@ -471,6 +514,7 @@ Session 34 (Final): 100% ✅
 - Rating: ⭐⭐⭐⭐⭐ (5/5 stars)
 
 ### Ready for Testing ✅
+
 - All features production-ready
 - Integration points correct
 - Error handling comprehensive
@@ -483,6 +527,7 @@ Session 34 (Final): 100% ✅
 **Session 33 is the testing and verification session.**
 
 Once Playwright is installed (2 minutes), you can:
+
 1. ✅ Run E2E tests → +9 features (20 min)
 2. ✅ Test CLI features → +5-6 features (30 min)
 3. ✅ Verify visual styles → +12-16 features (25 min)

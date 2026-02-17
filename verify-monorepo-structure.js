@@ -67,7 +67,13 @@ for (const script of requiredScripts) {
 
 // Test 6: Per-package scripts exist
 console.log('\nTest 6: Per-package dev/build scripts exist');
-const perPkgScripts = ['dev:backend', 'dev:frontend', 'build:backend', 'build:frontend', 'build:cli'];
+const perPkgScripts = [
+  'dev:backend',
+  'dev:frontend',
+  'build:backend',
+  'build:frontend',
+  'build:cli',
+];
 for (const script of perPkgScripts) {
   if (!rootPkg.scripts[script]) {
     console.log(`❌ FAILED: Root package.json missing "${script}" script`);

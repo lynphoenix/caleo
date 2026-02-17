@@ -10,14 +10,14 @@ async function verifyDeviceRegistration() {
     authToken: `test-token-${Date.now()}`,
     hostname: 'Test-Device-Core',
     platform: 'macos',
-    type: 'desktop'
+    type: 'desktop',
   };
 
   try {
     const response = await fetch('http://localhost:3001/api/devices/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(devicePayload)
+      body: JSON.stringify(devicePayload),
     });
 
     const data = await response.json();
@@ -45,7 +45,7 @@ async function verifySessionCreation(deviceId, authToken) {
   const sessionPayload = {
     deviceId: deviceId,
     title: 'Core Test Session',
-    workingDirectory: '/Users/test/project'
+    workingDirectory: '/Users/test/project',
   };
 
   try {
@@ -53,9 +53,9 @@ async function verifySessionCreation(deviceId, authToken) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${authToken}`
+        Authorization: `Bearer ${authToken}`,
       },
-      body: JSON.stringify(sessionPayload)
+      body: JSON.stringify(sessionPayload),
     });
 
     const data = await response.json();
@@ -80,7 +80,7 @@ async function verifySessionCreation(deviceId, authToken) {
 
 async function runVerification() {
   console.log('🔍 CORE FEATURE VERIFICATION');
-  console.log('=' .repeat(50));
+  console.log('='.repeat(50));
 
   // Test 1: Device Registration
   const deviceResult = await verifyDeviceRegistration();
@@ -101,10 +101,10 @@ async function runVerification() {
 
   console.log('\n' + '='.repeat(50));
   console.log('✅ VERIFICATION PASSED: Core features working correctly');
-  console.log('=' .repeat(50));
+  console.log('='.repeat(50));
 }
 
-runVerification().catch(err => {
+runVerification().catch((err) => {
   console.error('Fatal error:', err);
   process.exit(1);
 });

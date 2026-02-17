@@ -3,7 +3,9 @@ const fs = require('fs');
 const features = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find feature 103
-const index = features.findIndex(f => f.description === 'Frontend error handling for failed API requests');
+const index = features.findIndex(
+  (f) => f.description === 'Frontend error handling for failed API requests'
+);
 
 console.log('Feature 103 found at index:', index);
 

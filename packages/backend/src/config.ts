@@ -35,7 +35,9 @@ function validateConfig(cfg: Config): void {
       warnings.push(`PORT is ${cfg.PORT}, expected 3001 in development`);
     }
     if (!cfg.CORS_ORIGIN.includes('http://localhost:8085')) {
-      warnings.push(`CORS_ORIGIN is ${cfg.CORS_ORIGIN}, should include http://localhost:8085 in development`);
+      warnings.push(
+        `CORS_ORIGIN is ${cfg.CORS_ORIGIN}, should include http://localhost:8085 in development`
+      );
     }
   }
 
@@ -68,16 +70,18 @@ function validateConfig(cfg: Config): void {
   // Log warnings
   if (warnings.length > 0) {
     console.warn('\n⚠️  Configuration Warnings:');
-    warnings.forEach(w => console.warn(`  - ${w}`));
+    warnings.forEach((w) => console.warn(`  - ${w}`));
     console.warn('');
   }
 
   // Throw on errors
   if (errors.length > 0) {
     console.error('\n❌ Configuration Errors:');
-    errors.forEach(e => console.error(`  - ${e}`));
+    errors.forEach((e) => console.error(`  - ${e}`));
     console.error('');
-    throw new Error('Configuration validation failed. Fix the errors above before starting the server.');
+    throw new Error(
+      'Configuration validation failed. Fix the errors above before starting the server.'
+    );
   }
 
   // Success message

@@ -141,10 +141,10 @@ try {
     throw new Error('__tests__ directory not found');
   }
 
-  const testFiles = fs.readdirSync(testsDir).filter(f => f.endsWith('.test.ts'));
+  const testFiles = fs.readdirSync(testsDir).filter((f) => f.endsWith('.test.ts'));
   console.log('✅ PASS - Test directory exists');
   console.log(`   Found ${testFiles.length} test file(s):\n`);
-  testFiles.forEach(f => console.log(`   - ${f}`));
+  testFiles.forEach((f) => console.log(`   - ${f}`));
   console.log('');
 } catch (error) {
   console.log(`❌ FAIL - ${error.message}\n`);

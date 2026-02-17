@@ -5,7 +5,7 @@ async function makeRequest(options, data = null) {
   return new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', (chunk) => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           resolve({ status: res.statusCode, data: body ? JSON.parse(body) : null });
@@ -39,18 +39,21 @@ async function verifyPermissionUI() {
     // Setup: Create test device and session
     console.log('📦 Setting up test data...');
 
-    const deviceRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/devices/register',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    }, {
-      authToken: 'test-permission-ui-token',
-      hostname: 'Permission-UI-Test-Device',
-      platform: 'macos',
-      type: 'desktop'
-    });
+    const deviceRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/devices/register',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      {
+        authToken: 'test-permission-ui-token',
+        hostname: 'Permission-UI-Test-Device',
+        platform: 'macos',
+        type: 'desktop',
+      }
+    );
 
     if (deviceRes.status !== 200) {
       console.log('❌ Device registration failed');
@@ -59,20 +62,23 @@ async function verifyPermissionUI() {
     const deviceId = deviceRes.data.device.id;
     console.log(`✅ Device created: ${deviceId}`);
 
-    const sessionRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/sessions',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer test-permission-ui-token`
+    const sessionRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/sessions',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer test-permission-ui-token`,
+        },
+      },
+      {
+        deviceId,
+        title: 'Test Session for Permission UI',
+        workingDirectory: '/test',
       }
-    }, {
-      deviceId,
-      title: 'Test Session for Permission UI',
-      workingDirectory: '/test'
-    });
+    );
 
     if (sessionRes.status !== 201) {
       console.log('❌ Session creation failed');
@@ -83,18 +89,21 @@ async function verifyPermissionUI() {
 
     // Feature 94: Frontend permission request card appears when permission requested
     console.log('Testing Feature 94: Permission card appears...');
-    const permissionRes = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/permissions',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    }, {
-      sessionId,
-      action: 'git_commit',
-      prompt: 'Proceed with git commit? (y/n)',
-      timeout: 30000
-    });
+    const permissionRes = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/permissions',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      {
+        sessionId,
+        action: 'git_commit',
+        prompt: 'Proceed with git commit? (y/n)',
+        timeout: 30000,
+      }
+    );
 
     if (permissionRes.status === 201) {
       const permission = permissionRes.data.permission;
@@ -115,8 +124,8 @@ async function verifyPermissionUI() {
       console.log('❌ PermissionCard.tsx not found');
     } else {
       const cardContent = fs.readFileSync(permissionCardPath, 'utf8');
-      const hasActionDisplay = cardContent.includes('permission.action') &&
-                               cardContent.includes('formatAction');
+      const hasActionDisplay =
+        cardContent.includes('permission.action') && cardContent.includes('formatAction');
       const hasDataTestId = cardContent.includes('permission-action');
 
       if (hasActionDisplay && hasDataTestId) {
@@ -151,15 +160,18 @@ async function verifyPermissionUI() {
     if (permissionRes.status === 201) {
       const permissionId = permissionRes.data.permission.id;
 
-      const approveRes = await makeRequest({
-        hostname: 'localhost',
-        port: 3001,
-        path: `/api/permissions/${permissionId}/respond`,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      }, {
-        approved: true
-      });
+      const approveRes = await makeRequest(
+        {
+          hostname: 'localhost',
+          port: 3001,
+          path: `/api/permissions/${permissionId}/respond`,
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        },
+        {
+          approved: true,
+        }
+      );
 
       if (approveRes.status === 200 && approveRes.data.permission.status === 'approved') {
         console.log('✅ Approve API works correctly');
@@ -169,8 +181,8 @@ async function verifyPermissionUI() {
         // Check frontend implementation
         if (fs.existsSync(permissionCardPath)) {
           const cardContent = fs.readFileSync(permissionCardPath, 'utf8');
-          const hasApproveButton = cardContent.includes('onApprove') &&
-                                   cardContent.includes('Approve');
+          const hasApproveButton =
+            cardContent.includes('onApprove') && cardContent.includes('Approve');
           const hasApproveTestId = cardContent.includes('permission-approve-button');
 
           if (hasApproveButton && hasApproveTestId) {
@@ -188,31 +200,37 @@ async function verifyPermissionUI() {
     // Feature 98: Permission reject button rejects permission
     console.log('\nTesting Feature 98: Reject button functionality...');
     // Create another permission for rejection test
-    const permissionRes2 = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/permissions',
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
-    }, {
-      sessionId,
-      action: 'file_write',
-      prompt: 'Allow writing to file?',
-      timeout: 30000
-    });
+    const permissionRes2 = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/permissions',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      {
+        sessionId,
+        action: 'file_write',
+        prompt: 'Allow writing to file?',
+        timeout: 30000,
+      }
+    );
 
     if (permissionRes2.status === 201) {
       const permissionId2 = permissionRes2.data.permission.id;
 
-      const rejectRes = await makeRequest({
-        hostname: 'localhost',
-        port: 3001,
-        path: `/api/permissions/${permissionId2}/respond`,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      }, {
-        approved: false
-      });
+      const rejectRes = await makeRequest(
+        {
+          hostname: 'localhost',
+          port: 3001,
+          path: `/api/permissions/${permissionId2}/respond`,
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        },
+        {
+          approved: false,
+        }
+      );
 
       if (rejectRes.status === 200 && rejectRes.data.permission.status === 'rejected') {
         console.log('✅ Reject API works correctly');
@@ -222,8 +240,8 @@ async function verifyPermissionUI() {
         // Check frontend implementation
         if (fs.existsSync(permissionCardPath)) {
           const cardContent = fs.readFileSync(permissionCardPath, 'utf8');
-          const hasRejectButton = cardContent.includes('onReject') &&
-                                  cardContent.includes('Reject');
+          const hasRejectButton =
+            cardContent.includes('onReject') && cardContent.includes('Reject');
           const hasRejectTestId = cardContent.includes('permission-reject-button');
 
           if (hasRejectButton && hasRejectTestId) {
@@ -243,8 +261,7 @@ async function verifyPermissionUI() {
     const permissionListPath = 'packages/app/src/components/PermissionList.tsx';
     if (fs.existsSync(permissionListPath)) {
       const listContent = fs.readFileSync(permissionListPath, 'utf8');
-      const hasRemovalLogic = listContent.includes('setTimeout') &&
-                              listContent.includes('filter');
+      const hasRemovalLogic = listContent.includes('setTimeout') && listContent.includes('filter');
       const hasApprovedHandler = listContent.includes('permission:approved');
 
       if (hasRemovalLogic && hasApprovedHandler) {
@@ -261,9 +278,10 @@ async function verifyPermissionUI() {
     console.log('\nTesting Feature 100: Timeout countdown...');
     if (fs.existsSync(permissionCardPath)) {
       const cardContent = fs.readFileSync(permissionCardPath, 'utf8');
-      const hasCountdown = cardContent.includes('timeRemaining') &&
-                           cardContent.includes('setInterval') &&
-                           cardContent.includes('formatTimeRemaining');
+      const hasCountdown =
+        cardContent.includes('timeRemaining') &&
+        cardContent.includes('setInterval') &&
+        cardContent.includes('formatTimeRemaining');
       const hasCountdownTestId = cardContent.includes('permission-countdown');
 
       if (hasCountdown && hasCountdownTestId) {
@@ -290,11 +308,10 @@ async function verifyPermissionUI() {
     console.log(`Feature 100 (Timeout countdown): ${results.feature100 ? '✅ PASS' : '❌ FAIL'}`);
     console.log('='.repeat(60));
 
-    const passCount = Object.values(results).filter(v => v).length;
+    const passCount = Object.values(results).filter((v) => v).length;
     console.log(`\nTotal: ${passCount}/7 features passing\n`);
 
     return results;
-
   } catch (error) {
     console.error('❌ Verification error:', error.message);
     return results;
@@ -302,11 +319,11 @@ async function verifyPermissionUI() {
 }
 
 verifyPermissionUI()
-  .then(results => {
-    const allPassed = Object.values(results).every(v => v);
+  .then((results) => {
+    const allPassed = Object.values(results).every((v) => v);
     process.exit(allPassed ? 0 : 1);
   })
-  .catch(error => {
+  .catch((error) => {
     console.error('Fatal error:', error);
     process.exit(1);
   });

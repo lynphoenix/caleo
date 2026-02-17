@@ -3,8 +3,8 @@ const fs = require('fs');
 const data = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Find the code block syntax highlighting feature
-const featureIndex = data.findIndex(f =>
-  f.description === 'Code blocks in messages have syntax highlighting and copy button'
+const featureIndex = data.findIndex(
+  (f) => f.description === 'Code blocks in messages have syntax highlighting and copy button'
 );
 
 if (featureIndex !== -1) {
@@ -26,6 +26,8 @@ if (featureIndex !== -1) {
 }
 
 // Count passing features
-const passing = data.filter(f => f.passes).length;
+const passing = data.filter((f) => f.passes).length;
 const total = data.length;
-console.log(`\n📊 Progress: ${passing}/${total} features passing (${(passing/total*100).toFixed(1)}%)`);
+console.log(
+  `\n📊 Progress: ${passing}/${total} features passing (${((passing / total) * 100).toFixed(1)}%)`
+);

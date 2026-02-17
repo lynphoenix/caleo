@@ -25,7 +25,9 @@ async function checkBackendHealth() {
   return new Promise((resolve) => {
     const req = http.get('http://localhost:3001/health', (res) => {
       let data = '';
-      res.on('data', (chunk) => { data += chunk; });
+      res.on('data', (chunk) => {
+        data += chunk;
+      });
       res.on('end', () => {
         try {
           const json = JSON.parse(data);

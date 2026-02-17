@@ -75,10 +75,10 @@ for (const pkg of packages) {
   const pkgJson = JSON.parse(fs.readFileSync(`packages/${pkg}/package.json`, 'utf8'));
   const allDeps = {
     ...pkgJson.dependencies,
-    ...pkgJson.devDependencies
+    ...pkgJson.devDependencies,
   };
 
-  const caleoDeps = Object.keys(allDeps).filter(dep => dep.startsWith('@caleo/'));
+  const caleoDeps = Object.keys(allDeps).filter((dep) => dep.startsWith('@caleo/'));
   if (caleoDeps.length > 0) {
     console.log(`  ✅ ${pkg} depends on: ${caleoDeps.join(', ')}`);
     hasAnyDep = true;

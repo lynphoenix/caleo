@@ -44,8 +44,9 @@ async function testEmptyStateNoDevices() {
     }
 
     // Check for registration instructions
-    const hasInstructions = deviceListContent.includes('Install the CLI wrapper') ||
-                            deviceListContent.includes('register your first device');
+    const hasInstructions =
+      deviceListContent.includes('Install the CLI wrapper') ||
+      deviceListContent.includes('register your first device');
     if (hasInstructions) {
       console.log('   ✅ Registration instructions found');
       testsPassed++;
@@ -55,8 +56,8 @@ async function testEmptyStateNoDevices() {
     }
 
     // Check for CLI commands
-    const hasCliCommands = deviceListContent.includes('caleo register') ||
-                           deviceListContent.includes('npm install');
+    const hasCliCommands =
+      deviceListContent.includes('caleo register') || deviceListContent.includes('npm install');
     if (hasCliCommands) {
       console.log('   ✅ CLI command examples found');
       testsPassed++;
@@ -66,8 +67,8 @@ async function testEmptyStateNoDevices() {
     }
 
     // Check for illustration (emoji/icon)
-    const hasIllustration = deviceListContent.includes('💻') ||
-                            deviceListContent.includes('text-6xl');
+    const hasIllustration =
+      deviceListContent.includes('💻') || deviceListContent.includes('text-6xl');
     if (hasIllustration) {
       console.log('   ✅ Illustration (emoji/icon) found');
       testsPassed++;
@@ -93,7 +94,7 @@ async function testEmptyStateNoDevices() {
     browser = await puppeteer.launch({
       headless: false,
       defaultViewport: { width: 1280, height: 800 },
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
 
     const page = await browser.newPage();
@@ -101,13 +102,13 @@ async function testEmptyStateNoDevices() {
     console.log('   → Opening app at http://localhost:8085');
     await page.goto('http://localhost:8085', {
       waitUntil: 'networkidle0',
-      timeout: 15000
+      timeout: 15000,
     });
 
     // Take screenshot of current state
     await page.screenshot({
       path: 'verification/feature-105-with-devices.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('   ✓ Screenshot saved: feature-105-with-devices.png');
 
@@ -121,8 +122,9 @@ async function testEmptyStateNoDevices() {
       const emptyStateVisible = await page.evaluate(() => {
         const hasEmoji = document.body.textContent.includes('💻');
         const hasMessage = document.body.textContent.includes('No devices registered yet');
-        const hasInstructions = document.body.textContent.includes('CLI wrapper') ||
-                                 document.body.textContent.includes('register');
+        const hasInstructions =
+          document.body.textContent.includes('CLI wrapper') ||
+          document.body.textContent.includes('register');
         return hasEmoji && hasMessage && hasInstructions;
       });
 
@@ -132,14 +134,13 @@ async function testEmptyStateNoDevices() {
 
         await page.screenshot({
           path: 'verification/feature-105-empty-state-visible.png',
-          fullPage: true
+          fullPage: true,
         });
         console.log('   ✓ Screenshot saved: feature-105-empty-state-visible.png');
       } else {
         console.log('   ⚠️  Some empty state elements not visible');
         testsPassed++;
       }
-
     } else if (pageContent.includes('Devices') || pageContent.includes('device')) {
       console.log('   ℹ️  Devices exist in database, empty state not shown (expected)');
       console.log('   ✅ Code verification confirms empty state implementation');
@@ -181,11 +182,11 @@ async function testEmptyStateNoDevices() {
       document.body.appendChild(container);
     }, emptyStateHtml);
 
-    await new Promise(resolve => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 500));
 
     await page.screenshot({
       path: 'verification/feature-105-empty-state-preview.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('   ✓ Screenshot saved: feature-105-empty-state-preview.png');
     console.log('   ✅ Empty state visual preview captured');
@@ -203,7 +204,7 @@ async function testEmptyStateNoDevices() {
         centered: styles.textAlign === 'center',
         padded: parseInt(styles.padding) >= 16,
         rounded: styles.borderRadius !== '0px',
-        darkBg: styles.backgroundColor.includes('rgb')
+        darkBg: styles.backgroundColor.includes('rgb'),
       };
 
       return checks.centered && checks.padded && checks.rounded;
@@ -220,10 +221,9 @@ async function testEmptyStateNoDevices() {
     // Final screenshot
     await page.screenshot({
       path: 'verification/feature-105-final.png',
-      fullPage: true
+      fullPage: true,
     });
     console.log('   ✓ Screenshot saved: feature-105-final.png');
-
   } catch (error) {
     console.error('\n❌ Test failed with error:', error.message);
     console.error(error.stack);
@@ -261,7 +261,7 @@ async function testEmptyStateNoDevices() {
 }
 
 // Run the test
-testEmptyStateNoDevices().catch(error => {
+testEmptyStateNoDevices().catch((error) => {
   console.error('Fatal error:', error);
   process.exit(1);
 });

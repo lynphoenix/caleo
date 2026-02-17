@@ -9,16 +9,18 @@ function makeRequest(method, path, data = null) {
       method,
       headers: {
         'Content-Type': 'application/json',
-      }
+      },
     };
 
     const req = http.request(options, (res) => {
       let responseData = '';
-      res.on('data', (chunk) => { responseData += chunk; });
+      res.on('data', (chunk) => {
+        responseData += chunk;
+      });
       res.on('end', () => {
         resolve({
           statusCode: res.statusCode,
-          body: responseData ? JSON.parse(responseData) : null
+          body: responseData ? JSON.parse(responseData) : null,
         });
       });
     });

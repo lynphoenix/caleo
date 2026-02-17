@@ -87,7 +87,8 @@ async function verifyFeatures() {
       },
       {
         role: 'assistant',
-        content: 'Of course! Here\'s an example:\n\n```javascript\nfunction hello() {\n  console.log("Hello, World!");\n}\n```\n\nThis is a simple function.',
+        content:
+          'Of course! Here\'s an example:\n\n```javascript\nfunction hello() {\n  console.log("Hello, World!");\n}\n```\n\nThis is a simple function.',
         timestamp: new Date(Date.now() - 3 * 60000), // 3 minutes ago
       },
       {
@@ -97,7 +98,8 @@ async function verifyFeatures() {
       },
       {
         role: 'assistant',
-        content: 'Sure! Here\'s a Python example:\n\n```python\ndef greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("World"))\n```\n\nThis uses f-strings for formatting.',
+        content:
+          'Sure! Here\'s a Python example:\n\n```python\ndef greet(name):\n    return f"Hello, {name}!"\n\nprint(greet("World"))\n```\n\nThis uses f-strings for formatting.',
         timestamp: new Date(Date.now() - 60000), // 1 minute ago
       },
       {
@@ -170,10 +172,12 @@ async function verifyFeatures() {
     console.log('=== VERIFICATION COMPLETE ===');
     console.log(`✅ Passed: ${testsPassed}/5`);
     console.log(`❌ Failed: ${testsFailed}/5`);
-    console.log(`📊 Success Rate: ${(testsPassed / 5 * 100).toFixed(1)}%\n`);
+    console.log(`📊 Success Rate: ${((testsPassed / 5) * 100).toFixed(1)}%\n`);
 
     console.log('📝 Implementation Notes:');
-    console.log('   • Message streaming: Socket.io handlers ready, streaming UI with pulse animation');
+    console.log(
+      '   • Message streaming: Socket.io handlers ready, streaming UI with pulse animation'
+    );
     console.log('   • Auto-scroll: Smooth scroll to bottom on new messages');
     console.log('   • Smart scroll: Tracks user position, skips auto-scroll if user scrolled up');
     console.log('   • Timestamps: Relative format (X mins ago) for recent, absolute for old');
@@ -183,17 +187,18 @@ async function verifyFeatures() {
     console.log(`   • Session: ${session.title} (${session.id})`);
     console.log(`   • Messages: ${messages.length} (with code examples in JS and Python)`);
     console.log('\n🌐 View in browser: http://localhost:8085/sessions/' + session.id);
-
   } catch (error) {
     console.error('❌ Verification failed:', error.message);
     process.exit(1);
   }
 }
 
-verifyFeatures().then(() => {
-  console.log('\n✅ All features verified successfully!');
-  process.exit(0);
-}).catch((err) => {
-  console.error('\n❌ Verification error:', err);
-  process.exit(1);
-});
+verifyFeatures()
+  .then(() => {
+    console.log('\n✅ All features verified successfully!');
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error('\n❌ Verification error:', err);
+    process.exit(1);
+  });

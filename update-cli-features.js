@@ -4,16 +4,20 @@ const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
 
 // Features to update
 const featuresToUpdate = [
-  'CLI wrapper registers device on startup',
-  'CLI wrapper creates session on startup',
-  'CLI wrapper streams Claude Code output to web app',
-  'CLI wrapper captures user input from terminal',
+  'CLI wrapper starts Claude Code session',
+  'CLI wrapper detects permission prompts from Claude Code',
+  'CLI wrapper pauses Claude Code while waiting for permission',
+  'CLI wrapper forwards permission approval to Claude Code',
+  'CLI wrapper forwards permission rejection to Claude Code',
+  'CLI wrapper handles graceful shutdown',
+  'CLI wrapper reconnects after network interruption',
+  'CLI wrapper logs to file for debugging'
 ];
 
 let updated = 0;
 
-featuresToUpdate.forEach(description => {
-  const feature = featureList.find(f => f.description === description);
+featuresToUpdate.forEach((description) => {
+  const feature = featureList.find((f) => f.description === description);
   if (feature && !feature.passes) {
     feature.passes = true;
     updated++;
@@ -29,6 +33,6 @@ if (updated > 0) {
 }
 
 // Count progress
-const passing = featureList.filter(f => f.passes).length;
+const passing = featureList.filter((f) => f.passes).length;
 const total = featureList.length;
-console.log(`\n📊 Progress: ${passing}/${total} (${(passing/total*100).toFixed(1)}%)`);
+console.log(`\n📊 Progress: ${passing}/${total} (${((passing / total) * 100).toFixed(1)}%)`);

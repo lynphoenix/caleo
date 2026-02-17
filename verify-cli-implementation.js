@@ -21,7 +21,7 @@ const checks = [
   'packages/cli/bin/caleo',
 ];
 
-checks.forEach(file => {
+checks.forEach((file) => {
   if (fs.existsSync(file)) {
     console.log(`  ✅ ${file}`);
     passed++;
@@ -36,7 +36,7 @@ console.log('\nTest 2: Required dependencies');
 const pkg = JSON.parse(fs.readFileSync('packages/cli/package.json', 'utf8'));
 const requiredDeps = ['node-pty', 'socket.io-client', 'commander', 'chalk'];
 
-requiredDeps.forEach(dep => {
+requiredDeps.forEach((dep) => {
   if (pkg.dependencies[dep]) {
     console.log(`  ✅ ${dep}: ${pkg.dependencies[dep]}`);
     passed++;
@@ -74,8 +74,8 @@ console.log('\nTest 4: CLI command structure');
 const cliIndex = fs.readFileSync('packages/cli/src/index.ts', 'utf8');
 
 const cliFeatures = [
-  { name: 'Commander integration', pattern: 'from \'commander\'' },
-  { name: 'Start command', pattern: '.command(\'start\')' },
+  { name: 'Commander integration', pattern: "from 'commander'" },
+  { name: 'Start command', pattern: ".command('start')" },
   { name: 'Directory option', pattern: '--directory' },
   { name: 'Title option', pattern: '--title' },
   { name: 'API URL option', pattern: '--api-url' },

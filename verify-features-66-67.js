@@ -11,8 +11,8 @@ async function makeRequest(path, data) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(payload)
-      }
+        'Content-Length': Buffer.byteLength(payload),
+      },
     };
 
     const req = http.request(options, (res) => {
@@ -25,7 +25,7 @@ async function makeRequest(path, data) {
       res.on('end', () => {
         resolve({
           statusCode: res.statusCode,
-          body: JSON.parse(responseData)
+          body: JSON.parse(responseData),
         });
       });
     });
@@ -43,7 +43,7 @@ async function testFeature66() {
   try {
     const response = await makeRequest('/api/transactions/test-rollback', {
       authToken: 'rollback-test-' + Date.now(),
-      deviceHostname: 'rollback-device-' + Date.now()
+      deviceHostname: 'rollback-device-' + Date.now(),
     });
 
     console.log('✅ Response Status:', response.statusCode);
@@ -70,7 +70,7 @@ async function testFeature67() {
     const response = await makeRequest('/api/transactions/test-commit', {
       authToken: 'commit-test-' + Date.now(),
       deviceHostname: 'commit-device-' + Date.now(),
-      sessionTitle: 'Test Session for Transaction'
+      sessionTitle: 'Test Session for Transaction',
     });
 
     console.log('✅ Response Status:', response.statusCode);
@@ -97,7 +97,7 @@ async function runTests() {
 
   const results = {
     feature66: await testFeature66(),
-    feature67: await testFeature67()
+    feature67: await testFeature67(),
   };
 
   console.log('\n' + '='.repeat(70));

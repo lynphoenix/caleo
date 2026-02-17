@@ -1,6 +1,7 @@
 # Session 31 - Quick Start Instructions
 
 ## Current Status
+
 - ✅ **Servers Running**: Backend (PID 11015, port 3001), Frontend (PID 11010, port 8085)
 - ✅ **Code Clean**: No regressions, all previous features working
 - ✅ **Git Clean**: Commit 6f98b01, ready for new work
@@ -11,6 +12,7 @@
 ## IMMEDIATE ACTION REQUIRED
 
 ### Step 1: Verify Servers (30 seconds)
+
 ```bash
 # Check if servers still running
 lsof -i :3001 -i :8085 | grep LISTEN
@@ -21,7 +23,9 @@ sleep 10
 ```
 
 ### Step 2: Install Testing Tools (2 minutes)
+
 **CRITICAL - Run these manually in terminal:**
+
 ```bash
 cd /Users/linyining/Documents/code/keeper/caleo-v2
 
@@ -36,6 +40,7 @@ npx playwright --version
 ```
 
 ### Step 3: Verify Installation (30 seconds)
+
 ```bash
 # Quick test that Playwright works
 npm run test:e2e -- --list
@@ -52,6 +57,7 @@ npm run test:e2e -- --list
 ## Once Tools Installed, Agent Can:
 
 ### Primary Work (30-40 minutes) ✅
+
 1. **Run E2E Tests** (`npm run test:e2e`)
    - 4 test suites with 25+ test cases
    - Mark 9 E2E features as passing
@@ -66,6 +72,7 @@ npm run test:e2e -- --list
    - Progress: 132 → 157 (90.8%)
 
 ### Secondary Work (15-20 minutes) ✅
+
 4. **CLI Wrapper Features** (if time permits)
    - 8 features requiring Claude Code integration
    - May need manual verification
@@ -79,17 +86,20 @@ npm run test:e2e -- --list
 ## Expected Session 31 Outcome
 
 ### Best Case Scenario 🎯
+
 - ✅ All E2E tests passing: +9 features
 - ✅ All style features verified: +16 features
 - ✅ Some CLI features: +3-5 features
 - **Progress**: 132 → 160 (92.5%)
 
 ### Realistic Scenario ✅
+
 - ✅ E2E tests passing: +9 features
 - ✅ Most style features: +12-14 features
 - **Progress**: 132 → 153 (88.4%)
 
 ### Worst Case Scenario ⚠️
+
 - ⚠️ E2E tests have failures: +5 features
 - ⚠️ Need to fix issues: +0 features
 - **Progress**: 132 → 137 (79.2%)
@@ -101,6 +111,7 @@ npm run test:e2e -- --list
 **If everything goes well**, Session 31 should complete ~25 features.
 
 **Remaining work** (16-21 features):
+
 1. CLI Wrapper features: 5-8 features
 2. Test coverage validation: 3 features
 3. Git hooks setup: 1 feature
@@ -114,13 +125,16 @@ npm run test:e2e -- --list
 ## Important Notes
 
 ### Servers Are Running ✅
+
 - Background task b2af656 is running
 - Backend: http://localhost:3001
 - Frontend: http://localhost:8085
 - Redis: Not required (graceful degradation)
 
 ### E2E Tests Ready ✅
+
 Session 29 wrote excellent test suites:
+
 - `e2e/device-registration.spec.ts` (186 lines)
 - `e2e/session-management.spec.ts` (243 lines)
 - `e2e/message-streaming.spec.ts` (310 lines)
@@ -129,6 +143,7 @@ Session 29 wrote excellent test suites:
 **Total**: 1,060+ lines of production-quality test code
 
 ### Git Is Clean ✅
+
 - Latest commit: 6f98b01
 - Branch: master
 - No uncommitted changes (except commit-msg-session30.txt)
@@ -138,6 +153,7 @@ Session 29 wrote excellent test suites:
 ## If Tools Can't Be Installed
 
 ### Alternative Work Options:
+
 1. **Write More Tests** (without running them)
    - Backend integration tests
    - Frontend unit tests
@@ -165,17 +181,20 @@ Session 29 wrote excellent test suites:
 ## Summary
 
 ### What Session 30 Did ✅
+
 - Killed zombie processes
 - Restarted servers successfully
 - Documented blockers and solutions
 - Maintained clean git state
 
 ### What Session 31 Needs 🎯
+
 - Manual Playwright installation
 - Manual Chrome installation
 - Then can complete 25 features
 
 ### Impact 📊
+
 - Current: 132/173 (76.3%)
 - Potential: 157/173 (90.8%)
 - **Unlock**: +14.5% completion

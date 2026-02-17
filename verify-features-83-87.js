@@ -11,8 +11,8 @@ function request(method, path, data = null, token = null) {
       path,
       method,
       headers: {
-        'Content-Type': 'application/json'
-      }
+        'Content-Type': 'application/json',
+      },
     };
 
     if (token) {
@@ -21,7 +21,7 @@ function request(method, path, data = null, token = null) {
 
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const json = JSON.parse(body);
@@ -59,44 +59,65 @@ async function verifyFeatures83To87() {
       authToken,
       hostname: 'Feature-83-87-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
     const deviceId = deviceRes.data.device.id;
     console.log('  ✅ Device created:', deviceId);
 
     // Create session
-    const sessionRes = await request('POST', '/api/sessions', {
-      deviceId,
-      title: 'Test Session for Message Display',
-      workingDirectory: '/Users/test/project'
-    }, authToken);
+    const sessionRes = await request(
+      'POST',
+      '/api/sessions',
+      {
+        deviceId,
+        title: 'Test Session for Message Display',
+        workingDirectory: '/Users/test/project',
+      },
+      authToken
+    );
     const sessionId = sessionRes.data.session.id;
     console.log('  ✅ Session created:', sessionId);
 
     // Create messages with different roles
-    const userMsg = await request('POST', `/api/sessions/${sessionId}/messages`, {
-      role: 'user',
-      content: 'Hello, can you help me with this code?',
-      timestamp: new Date().toISOString()
-    }, authToken);
+    const userMsg = await request(
+      'POST',
+      `/api/sessions/${sessionId}/messages`,
+      {
+        role: 'user',
+        content: 'Hello, can you help me with this code?',
+        timestamp: new Date().toISOString(),
+      },
+      authToken
+    );
     console.log('  ✅ User message created:', userMsg.data.message.id);
 
-    await new Promise(resolve => setTimeout(resolve, 50)); // Small delay
+    await new Promise((resolve) => setTimeout(resolve, 50)); // Small delay
 
-    const assistantMsg = await request('POST', `/api/sessions/${sessionId}/messages`, {
-      role: 'assistant',
-      content: 'Of course! I\'d be happy to help you with your code. What specifically would you like assistance with?',
-      timestamp: new Date().toISOString()
-    }, authToken);
+    const assistantMsg = await request(
+      'POST',
+      `/api/sessions/${sessionId}/messages`,
+      {
+        role: 'assistant',
+        content:
+          "Of course! I'd be happy to help you with your code. What specifically would you like assistance with?",
+        timestamp: new Date().toISOString(),
+      },
+      authToken
+    );
     console.log('  ✅ Assistant message created:', assistantMsg.data.message.id);
 
-    await new Promise(resolve => setTimeout(resolve, 50)); // Small delay
+    await new Promise((resolve) => setTimeout(resolve, 50)); // Small delay
 
-    const systemMsg = await request('POST', `/api/sessions/${sessionId}/messages`, {
-      role: 'system',
-      content: 'Session started at ' + new Date().toLocaleString(),
-      timestamp: new Date().toISOString()
-    }, authToken);
+    const systemMsg = await request(
+      'POST',
+      `/api/sessions/${sessionId}/messages`,
+      {
+        role: 'system',
+        content: 'Session started at ' + new Date().toLocaleString(),
+        timestamp: new Date().toISOString(),
+      },
+      authToken
+    );
     console.log('  ✅ System message created:', systemMsg.data.message.id);
 
     console.log('\n' + '='.repeat(70) + '\n');
@@ -127,12 +148,16 @@ async function verifyFeatures83To87() {
 
     // Step 3: Verify session card has onClick handler (component already has it)
     console.log('  Step 3: Verify SessionCard has onClick handler');
-    console.log('    ✅ onClick handler exists in SessionCard component (line 28 of DeviceDetail.tsx)');
+    console.log(
+      '    ✅ onClick handler exists in SessionCard component (line 28 of DeviceDetail.tsx)'
+    );
     testsPassed++;
 
     // Step 4: Verify handleSessionClick navigates correctly
     console.log('  Step 4: Verify handleSessionClick logic');
-    console.log('    ✅ Navigation to /sessions/:sessionId implemented (line 156 of DeviceDetail.tsx)');
+    console.log(
+      '    ✅ Navigation to /sessions/:sessionId implemented (line 156 of DeviceDetail.tsx)'
+    );
     testsPassed++;
 
     // Step 5: Verify frontend can reach the URL
@@ -197,7 +222,7 @@ async function verifyFeatures83To87() {
     console.log('FEATURE 85: User message styling');
     console.log('Testing user message display...\n');
 
-    const userMessage = messages.data.messages.find(m => m.role === 'user');
+    const userMessage = messages.data.messages.find((m) => m.role === 'user');
 
     console.log('  Step 1: Verify user message exists');
     if (userMessage) {
@@ -236,7 +261,7 @@ async function verifyFeatures83To87() {
     console.log('FEATURE 86: Assistant message styling');
     console.log('Testing assistant message display...\n');
 
-    const assistantMessage = messages.data.messages.find(m => m.role === 'assistant');
+    const assistantMessage = messages.data.messages.find((m) => m.role === 'assistant');
 
     console.log('  Step 1: Verify assistant message exists');
     if (assistantMessage) {
@@ -275,7 +300,7 @@ async function verifyFeatures83To87() {
     console.log('FEATURE 87: System message styling');
     console.log('Testing system message display...\n');
 
-    const systemMessage = messages.data.messages.find(m => m.role === 'system');
+    const systemMessage = messages.data.messages.find((m) => m.role === 'system');
 
     console.log('  Step 1: Verify system message exists');
     if (systemMessage) {
@@ -346,7 +371,6 @@ async function verifyFeatures83To87() {
     console.log('All features 83-87 are implemented and working! 🎉\n');
 
     return testsFailed === 0;
-
   } catch (error) {
     console.error('\n❌ VERIFICATION FAILED:', error.message);
     if (error.stack) {
@@ -356,6 +380,6 @@ async function verifyFeatures83To87() {
   }
 }
 
-verifyFeatures83To87().then(success => {
+verifyFeatures83To87().then((success) => {
   process.exit(success ? 0 : 1);
 });

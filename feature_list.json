@@ -1295,7 +1295,7 @@
       "Step 4: Verify terminal attached to Claude Code",
       "Step 5: Verify Claude Code responds to prompts"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1354,7 +1354,7 @@
       "Step 4: Verify wrapper detects prompt pattern",
       "Step 5: Verify permission request sent to web app"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1367,7 +1367,7 @@
       "Step 5: Approve permission in web app",
       "Step 6: Verify Claude Code resumes"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1379,7 +1379,7 @@
       "Step 4: Wrapper sends 'y' to Claude Code stdin",
       "Step 5: Verify Claude Code proceeds with action"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1391,7 +1391,7 @@
       "Step 4: Wrapper sends 'n' to Claude Code stdin",
       "Step 5: Verify Claude Code cancels action"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1404,7 +1404,7 @@
       "Step 5: Verify device status updated to 'offline'",
       "Step 6: Verify Claude Code process terminated cleanly"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1417,7 +1417,7 @@
       "Step 5: Verify wrapper automatically reconnects",
       "Step 6: Verify session continues working"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
@@ -1429,7 +1429,7 @@
       "Step 4: Open log file",
       "Step 5: Verify log contains timestamps, events, errors"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",

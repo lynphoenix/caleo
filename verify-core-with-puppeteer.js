@@ -12,19 +12,15 @@ const path = require('path');
     console.log('Starting browser...');
     browser = await puppeteer.launch({
       headless: true,
-      args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--disable-dev-shm-usage'
-      ],
-      userDataDir: `/tmp/claude/puppeteer-verify-${Date.now()}`
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+      userDataDir: `/tmp/claude/puppeteer-verify-${Date.now()}`,
     });
 
     const page = await browser.newPage();
 
     // Track console errors
     const errors = [];
-    page.on('console', msg => {
+    page.on('console', (msg) => {
       if (msg.type() === 'error') {
         errors.push(msg.text());
       }
@@ -35,7 +31,7 @@ const path = require('path');
     try {
       await page.goto('http://localhost:8085', {
         waitUntil: 'networkidle0',
-        timeout: 15000
+        timeout: 15000,
       });
       console.log('  ✅ Frontend loaded successfully');
     } catch (err) {
@@ -81,7 +77,7 @@ const path = require('path');
       console.log('  ✅ No console errors detected');
     } else {
       console.log('  ⚠️  Console errors detected:');
-      errors.forEach(err => console.log(`    - ${err}`));
+      errors.forEach((err) => console.log(`    - ${err}`));
     }
 
     console.log('\n' + '='.repeat(50));
@@ -91,7 +87,6 @@ const path = require('path');
 
     await browser.close();
     process.exit(0);
-
   } catch (error) {
     console.error('\n' + '='.repeat(50));
     console.error('❌ VERIFICATION FAILED');

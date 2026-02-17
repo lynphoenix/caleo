@@ -34,7 +34,7 @@ async function createSession(authToken: string, deviceId: string, title: string)
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       deviceId,
@@ -52,7 +52,7 @@ async function addMessage(authToken: string, sessionId: string, role: string, co
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       role,
@@ -112,7 +112,9 @@ test.describe('Real-time Message Streaming', () => {
     // Step 3: Verify page loaded and message list or empty state visible
     console.log('Step 3: Verifying message list...');
     // Session starts empty, so wait for either no-messages or message-list
-    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]', { timeout: 5000 });
+    await page.waitForSelector('[data-testid="no-messages"], [data-testid="message-list"]', {
+      timeout: 5000,
+    });
     console.log('✓ Step 3: Message container visible');
 
     // Connect Socket.io client for sending messages
@@ -132,7 +134,9 @@ test.describe('Real-time Message Streaming', () => {
 
     // Step 5: Verify message appears in web app within 200ms
     console.log('Step 5: Waiting for message to appear...');
-    const userMessage = page.locator('[data-testid="message"]').filter({ hasText: userMessageContent });
+    const userMessage = page
+      .locator('[data-testid="message"]')
+      .filter({ hasText: userMessageContent });
     await expect(userMessage).toBeVisible({ timeout: 1000 });
 
     const latency1 = Date.now() - startTime1;
@@ -162,7 +166,9 @@ test.describe('Real-time Message Streaming', () => {
 
     // Step 8: Verify response appears in web app within 200ms
     console.log('Step 8: Waiting for assistant message...');
-    const assistantMessage = page.locator('[data-testid="message"]').filter({ hasText: assistantMessageContent });
+    const assistantMessage = page
+      .locator('[data-testid="message"]')
+      .filter({ hasText: assistantMessageContent });
     await expect(assistantMessage).toBeVisible({ timeout: 1000 });
 
     const latency2 = Date.now() - startTime2;
@@ -175,12 +181,12 @@ test.describe('Real-time Message Streaming', () => {
     expect(allMessages.length).toBeGreaterThanOrEqual(2);
 
     // User message should appear before assistant message
-    const messagesText = await Promise.all(
-      allMessages.map(msg => msg.textContent())
-    );
+    const messagesText = await Promise.all(allMessages.map((msg) => msg.textContent()));
 
-    const userIndex = messagesText.findIndex(text => text?.includes(userMessageContent));
-    const assistantIndex = messagesText.findIndex(text => text?.includes(assistantMessageContent));
+    const userIndex = messagesText.findIndex((text) => text?.includes(userMessageContent));
+    const assistantIndex = messagesText.findIndex((text) =>
+      text?.includes(assistantMessageContent)
+    );
 
     expect(userIndex).toBeGreaterThanOrEqual(0);
     expect(assistantIndex).toBeGreaterThan(userIndex);
@@ -191,8 +197,12 @@ test.describe('Real-time Message Streaming', () => {
     await page.reload();
     await page.waitForLoadState('networkidle');
 
-    await expect(page.locator('[data-testid="message"]').filter({ hasText: userMessageContent })).toBeVisible();
-    await expect(page.locator('[data-testid="message"]').filter({ hasText: assistantMessageContent })).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message"]').filter({ hasText: userMessageContent })
+    ).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message"]').filter({ hasText: assistantMessageContent })
+    ).toBeVisible();
     console.log('✓ Step 10: Messages persisted after refresh');
 
     // Take screenshot
@@ -243,13 +253,11 @@ test.describe('Real-time Message Streaming', () => {
 
     // Verify order
     const allMessages = await page.locator('[data-testid="message"]').all();
-    const messagesText = await Promise.all(
-      allMessages.map(msg => msg.textContent())
-    );
+    const messagesText = await Promise.all(allMessages.map((msg) => msg.textContent()));
 
     // Check that messages appear in order
     for (let i = 0; i < messages.length; i++) {
-      const index = messagesText.findIndex(text => text?.includes(messages[i]));
+      const index = messagesText.findIndex((text) => text?.includes(messages[i]));
       expect(index).toBeGreaterThanOrEqual(0);
     }
 
@@ -412,9 +420,15 @@ test.describe('Real-time Message Streaming', () => {
     expect(messagesAfterRefresh.length).toBe(initialMessageCount);
 
     // Verify specific message content
-    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 1' })).toBeVisible();
-    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial response 1' })).toBeVisible();
-    await expect(page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 2' })).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 1' })
+    ).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message"]').filter({ hasText: 'Initial response 1' })
+    ).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message"]').filter({ hasText: 'Initial message 2' })
+    ).toBeVisible();
     console.log(`✓ Step 5: All ${initialMessageCount} messages still visible`);
 
     // Step 6: Verify Socket.io reconnects automatically and new messages stream
@@ -432,7 +446,9 @@ test.describe('Real-time Message Streaming', () => {
     });
 
     // Wait for new message to appear (proves Socket.io reconnected)
-    const newMessage = page.locator('[data-testid="message"]').filter({ hasText: newMessageContent });
+    const newMessage = page
+      .locator('[data-testid="message"]')
+      .filter({ hasText: newMessageContent });
     await expect(newMessage).toBeVisible({ timeout: 2000 });
 
     console.log('✓ Step 6: Socket.io reconnected and new message streamed');

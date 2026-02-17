@@ -28,7 +28,7 @@ async function apiRequest(method, path, data) {
 
     const req = http.request(url, options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           const json = JSON.parse(body);
@@ -101,30 +101,34 @@ async function testMessageStreaming() {
   const messageContent = 'Test message at ' + new Date().toISOString();
 
   await new Promise((resolve, reject) => {
-    socket.emit('message:stream', {
-      sessionId: session.session.id,
-      role: 'user',
-      content: messageContent,
-      timestamp: new Date().toISOString(),
-    }, (response) => {
-      if (response?.success) {
-        console.log(`   ✅ Message streamed: ${response.message.id}`);
-        console.log(`   📝 Content: "${messageContent}"\n`);
-        resolve(response);
-      } else {
-        reject(new Error('Message streaming failed: ' + response?.error));
+    socket.emit(
+      'message:stream',
+      {
+        sessionId: session.session.id,
+        role: 'user',
+        content: messageContent,
+        timestamp: new Date().toISOString(),
+      },
+      (response) => {
+        if (response?.success) {
+          console.log(`   ✅ Message streamed: ${response.message.id}`);
+          console.log(`   📝 Content: "${messageContent}"\n`);
+          resolve(response);
+        } else {
+          reject(new Error('Message streaming failed: ' + response?.error));
+        }
       }
-    });
+    );
 
     setTimeout(() => reject(new Error('Message streaming timeout')), 5000);
   });
 
   // Step 5: Verify message in database
   console.log('5️⃣  Verifying message persisted...');
-  await new Promise(resolve => setTimeout(resolve, 500)); // Wait for DB write
+  await new Promise((resolve) => setTimeout(resolve, 500)); // Wait for DB write
 
   const messages = await apiRequest('GET', `/api/sessions/${session.session.id}/messages?limit=10`);
-  const foundMessage = messages.messages.find(m => m.content === messageContent);
+  const foundMessage = messages.messages.find((m) => m.content === messageContent);
 
   if (foundMessage) {
     console.log(`   ✅ Message found in database!`);
@@ -141,7 +145,7 @@ async function testMessageStreaming() {
   console.log('✅ All tests passed! Message streaming is working!\n');
 }
 
-testMessageStreaming().catch(err => {
+testMessageStreaming().catch((err) => {
   console.error('\n❌ Test failed:', err.message);
   process.exit(1);
 });

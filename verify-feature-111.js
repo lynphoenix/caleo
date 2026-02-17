@@ -7,7 +7,7 @@ async function registerTestDevice() {
     authToken: 'test-token-' + Date.now(),
     hostname: 'Test-Device-ZustandTest',
     platform: 'macos',
-    type: 'desktop'
+    type: 'desktop',
   });
 
   return new Promise((resolve, reject) => {
@@ -19,8 +19,8 @@ async function registerTestDevice() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(postData)
-        }
+          'Content-Length': Buffer.byteLength(postData),
+        },
       },
       (res) => {
         let body = '';
@@ -42,7 +42,7 @@ async function testZustandStatePersistence() {
 
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   const page = await browser.newPage();
@@ -57,12 +57,12 @@ async function testZustandStatePersistence() {
     console.log('\nStep 2: Opening web app...');
     await page.goto('http://localhost:8085', {
       waitUntil: 'networkidle0',
-      timeout: 10000
+      timeout: 10000,
     });
     console.log('   ✅ Web app loaded');
 
     // Wait for devices to load
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Step 3: Click on the device to view details
     console.log('\nStep 3: Clicking on device...');
@@ -71,7 +71,7 @@ async function testZustandStatePersistence() {
     await page.click(deviceSelector);
 
     // Wait for navigation
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Take screenshot of device detail page
     await page.screenshot({ path: 'verification/feature-111-device-detail.png' });
@@ -87,7 +87,9 @@ async function testZustandStatePersistence() {
 
     // Step 4: Navigate away (back to device list)
     console.log('\nStep 4: Navigating back to device list...');
-    const backButton = await page.waitForSelector('button:has-text("Back to Devices")', { timeout: 5000 }).catch(() => null);
+    const backButton = await page
+      .waitForSelector('button:has-text("Back to Devices")', { timeout: 5000 })
+      .catch(() => null);
 
     if (backButton) {
       await page.click('button:has-text("Back to Devices")');
@@ -96,7 +98,7 @@ async function testZustandStatePersistence() {
       await page.goBack();
     }
 
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     await page.screenshot({ path: 'verification/feature-111-device-list.png' });
     console.log('   ✅ Navigated back to device list');
     console.log('   📸 Screenshot: verification/feature-111-device-list.png');
@@ -111,13 +113,13 @@ async function testZustandStatePersistence() {
       if (request.url().includes('/api/devices/')) {
         apiRequests.push({
           url: request.url(),
-          method: request.method()
+          method: request.method(),
         });
       }
     });
 
     await page.click(deviceSelector);
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
     await page.screenshot({ path: 'verification/feature-111-device-detail-revisit.png' });
     console.log('   ✅ Revisited device detail page');
@@ -141,8 +143,8 @@ async function testZustandStatePersistence() {
 
     console.log(`\n📡 API requests during revisit: ${apiRequests.length}`);
     if (apiRequests.length > 0) {
-      console.log('   Warning: API was called again (expected if store doesn\'t persist):');
-      apiRequests.forEach(req => {
+      console.log("   Warning: API was called again (expected if store doesn't persist):");
+      apiRequests.forEach((req) => {
         console.log(`      ${req.method} ${req.url}`);
       });
     } else {
@@ -158,7 +160,6 @@ async function testZustandStatePersistence() {
       console.log('❌ Feature 111 TEST FAILED: State did not persist');
       return 1;
     }
-
   } catch (error) {
     console.error('❌ Test failed:', error.message);
     await page.screenshot({ path: 'verification/feature-111-error.png' });
@@ -169,8 +170,8 @@ async function testZustandStatePersistence() {
 }
 
 testZustandStatePersistence()
-  .then(code => process.exit(code))
-  .catch(err => {
+  .then((code) => process.exit(code))
+  .catch((err) => {
     console.error('Fatal error:', err);
     process.exit(1);
   });

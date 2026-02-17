@@ -14,7 +14,7 @@ async function killZombieServers() {
       console.log(`✅ Sent SIGTERM to ${pid}`);
 
       // Wait a moment
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       // Force kill if still alive
       try {
@@ -33,7 +33,7 @@ async function killZombieServers() {
   }
 
   // Wait for ports to be released
-  await new Promise(resolve => setTimeout(resolve, 2000));
+  await new Promise((resolve) => setTimeout(resolve, 2000));
 
   // Check if ports are now free
   console.log('\n🔍 Checking if ports are now free...');

@@ -100,10 +100,11 @@ try {
   }
 
   // Check for 70% thresholds
-  const has70Threshold = configContent.includes('statements: 70') &&
-                         configContent.includes('branches: 70') &&
-                         configContent.includes('functions: 70') &&
-                         configContent.includes('lines: 70');
+  const has70Threshold =
+    configContent.includes('statements: 70') &&
+    configContent.includes('branches: 70') &&
+    configContent.includes('functions: 70') &&
+    configContent.includes('lines: 70');
 
   if (!has70Threshold) {
     throw new Error('Coverage thresholds not all set to 70%');
@@ -164,7 +165,8 @@ try {
   const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8'));
 
   const hasRTL = pkgJson.devDependencies && pkgJson.devDependencies['@testing-library/react'];
-  const hasJestDOM = pkgJson.devDependencies && pkgJson.devDependencies['@testing-library/jest-dom'];
+  const hasJestDOM =
+    pkgJson.devDependencies && pkgJson.devDependencies['@testing-library/jest-dom'];
 
   if (!hasRTL) {
     throw new Error('@testing-library/react not installed');

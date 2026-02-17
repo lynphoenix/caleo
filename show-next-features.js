@@ -9,7 +9,7 @@ for (let i = 15; i < 25 && i < data.length; i++) {
   const status = feature.passes ? '✅ PASS' : '❌ FAIL';
   console.log(`${i + 1}. [${status}] ${feature.description}`);
   console.log(`   Category: ${feature.category}`);
-  feature.steps.forEach(step => {
+  feature.steps.forEach((step) => {
     console.log(`   ${step}`);
   });
   console.log('');

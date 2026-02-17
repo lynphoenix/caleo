@@ -32,7 +32,7 @@ async function createSession(authToken: string, deviceId: string, title: string)
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${authToken}`,
+      Authorization: `Bearer ${authToken}`,
     },
     body: JSON.stringify({
       deviceId,
@@ -224,6 +224,8 @@ test.describe('Session Creation and Viewing Workflow', () => {
 
     // Verify page loads correctly
     await expect(page.getByRole('heading', { name: 'Direct URL Session' })).toBeVisible();
-    await expect(page.locator('[data-testid="message-list"]').or(page.locator('[data-testid="no-messages"]'))).toBeVisible();
+    await expect(
+      page.locator('[data-testid="message-list"]').or(page.locator('[data-testid="no-messages"]'))
+    ).toBeVisible();
   });
 });

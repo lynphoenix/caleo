@@ -9,19 +9,19 @@ async function makeRequest(options, data = null) {
   return new Promise((resolve, reject) => {
     const req = http.request(options, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', (chunk) => (body += chunk));
       res.on('end', () => {
         try {
           resolve({
             status: res.statusCode,
             headers: res.headers,
-            body: body ? JSON.parse(body) : null
+            body: body ? JSON.parse(body) : null,
           });
         } catch (e) {
           resolve({
             status: res.statusCode,
             headers: res.headers,
-            body: body
+            body: body,
           });
         }
       });
@@ -44,7 +44,7 @@ async function verifyBackendHealth() {
       hostname: 'localhost',
       port: 3001,
       path: '/health',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (result.status === 200) {
@@ -67,18 +67,21 @@ async function verifyDeviceRegistration() {
       authToken: 'test-verification-token-' + Date.now(),
       hostname: 'Verification-Device',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     };
 
-    const result = await makeRequest({
-      hostname: 'localhost',
-      port: 3001,
-      path: '/api/devices/register',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    }, deviceData);
+    const result = await makeRequest(
+      {
+        hostname: 'localhost',
+        port: 3001,
+        path: '/api/devices/register',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      },
+      deviceData
+    );
 
     if (result.status === 200 && result.body && result.body.device) {
       console.log('✅ Device registration successful');
@@ -103,7 +106,7 @@ async function verifyFrontendLoads() {
       hostname: 'localhost',
       port: 8085,
       path: '/',
-      method: 'GET'
+      method: 'GET',
     });
 
     if (result.status === 200) {
@@ -127,14 +130,14 @@ async function runVerification() {
   const results = {
     backendHealth: await verifyBackendHealth(),
     deviceRegistration: await verifyDeviceRegistration(),
-    frontendLoads: await verifyFrontendLoads()
+    frontendLoads: await verifyFrontendLoads(),
   };
 
   console.log('\n' + '='.repeat(60));
   console.log('VERIFICATION RESULTS');
   console.log('='.repeat(60));
 
-  const passed = Object.values(results).filter(r => r).length;
+  const passed = Object.values(results).filter((r) => r).length;
   const total = Object.values(results).length;
 
   console.log(`\n${passed}/${total} tests passed`);

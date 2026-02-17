@@ -20,4 +20,6 @@ if (npmTestFeature) {
 fs.writeFileSync('feature_list.json', JSON.stringify(features, null, 2));
 
 console.log('\n✅ feature_list.json updated successfully');
-console.log(`Progress: ${features.filter((f) => f.passes).length}/${features.length} features passing`);
+console.log(
+  `Progress: ${features.filter((f) => f.passes).length}/${features.length} features passing`
+);

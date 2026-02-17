@@ -49,20 +49,31 @@ function DeviceCard({ device, onClick }: DeviceCardProps) {
             {typeIcons[device.type || ''] || platformIcons[device.platform.toLowerCase()] || '💻'}
           </span>
           <div>
-            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">{device.hostname}</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 capitalize" data-testid="device-platform">{device.platform}</p>
+            <h3 className="font-semibold text-lg text-gray-900 dark:text-white">
+              {device.hostname}
+            </h3>
+            <p
+              className="text-sm text-gray-600 dark:text-gray-400 capitalize"
+              data-testid="device-platform"
+            >
+              {device.platform}
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2" data-testid="device-status">
           <span className={`h-3 w-3 rounded-full ${statusColors[device.status]} animate-pulse`} />
-          <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">{device.status}</span>
+          <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">
+            {device.status}
+          </span>
         </div>
       </div>
 
       <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
         <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
           <span>Last seen:</span>
-          <span data-testid="device-last-seen">{new Date(device.lastSeenAt).toLocaleTimeString()}</span>
+          <span data-testid="device-last-seen">
+            {new Date(device.lastSeenAt).toLocaleTimeString()}
+          </span>
         </div>
         {device.type && (
           <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400 mt-1">
@@ -180,9 +191,14 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
 
   if (devices.length === 0) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center border border-gray-200 dark:border-gray-700" data-testid="empty-state-no-devices">
+      <div
+        className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center border border-gray-200 dark:border-gray-700"
+        data-testid="empty-state-no-devices"
+      >
         <div className="text-6xl mb-4">💻</div>
-        <p className="text-gray-700 dark:text-gray-400 text-lg mb-2 font-semibold">No devices registered yet</p>
+        <p className="text-gray-700 dark:text-gray-400 text-lg mb-2 font-semibold">
+          No devices registered yet
+        </p>
         <p className="text-sm text-gray-600 dark:text-gray-500 mb-4">
           Install the CLI wrapper and register your first device to get started
         </p>
@@ -213,7 +229,10 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="device-list">
+      <div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+        data-testid="device-list"
+      >
         {devices.map((device) => (
           <DeviceCard key={device.id} device={device} onClick={handleDeviceClick} />
         ))}
@@ -221,7 +240,9 @@ export default function DeviceList({ onDeviceClick }: DeviceListProps = {}) {
 
       {currentDevice && (
         <div className="mt-6 bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-          <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Selected Device</h3>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+            Selected Device
+          </h3>
           <pre className="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-4 rounded text-sm overflow-x-auto">
             {JSON.stringify(currentDevice, null, 2)}
           </pre>

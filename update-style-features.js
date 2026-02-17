@@ -16,7 +16,7 @@ const verifiedStyles = [
 ];
 
 let updated = 0;
-featureList.forEach(feature => {
+featureList.forEach((feature) => {
   if (feature.category === 'style' && verifiedStyles.includes(feature.description)) {
     if (!feature.passes) {
       feature.passes = true;
@@ -32,6 +32,8 @@ fs.writeFileSync('feature_list.json', JSON.stringify(featureList, null, 2));
 console.log(`\n✅ Verified ${updated} style features`);
 
 // Count totals
-const totalPassing = featureList.filter(f => f.passes).length;
+const totalPassing = featureList.filter((f) => f.passes).length;
 const totalFeatures = featureList.length;
-console.log(`📊 Progress: ${totalPassing}/${totalFeatures} (${((totalPassing / totalFeatures) * 100).toFixed(1)}%)`);
+console.log(
+  `📊 Progress: ${totalPassing}/${totalFeatures} (${((totalPassing / totalFeatures) * 100).toFixed(1)}%)`
+);

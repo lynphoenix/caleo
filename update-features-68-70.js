@@ -33,6 +33,8 @@ fs.writeFileSync('feature_list.json', JSON.stringify(data, null, 2));
 console.log('\n✅ feature_list.json updated successfully');
 
 // Count progress
-const passing = data.filter(f => f.passes).length;
+const passing = data.filter((f) => f.passes).length;
 const total = data.length;
-console.log(`\n📊 Progress: ${passing}/${total} features passing (${((passing/total)*100).toFixed(1)}%)`);
+console.log(
+  `\n📊 Progress: ${passing}/${total} features passing (${((passing / total) * 100).toFixed(1)}%)`
+);

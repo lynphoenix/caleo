@@ -2,43 +2,47 @@ const http = require('http');
 
 async function testBackend() {
   return new Promise((resolve, reject) => {
-    http.get('http://localhost:3001/health', (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode === 200) {
-          console.log('✅ Backend health check passed');
-          resolve(true);
-        } else {
-          console.log('❌ Backend health check failed:', res.statusCode);
-          resolve(false);
-        }
+    http
+      .get('http://localhost:3001/health', (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            console.log('✅ Backend health check passed');
+            resolve(true);
+          } else {
+            console.log('❌ Backend health check failed:', res.statusCode);
+            resolve(false);
+          }
+        });
+      })
+      .on('error', (err) => {
+        console.log('❌ Backend connection error:', err.message);
+        resolve(false);
       });
-    }).on('error', (err) => {
-      console.log('❌ Backend connection error:', err.message);
-      resolve(false);
-    });
   });
 }
 
 async function testFrontend() {
   return new Promise((resolve, reject) => {
-    http.get('http://localhost:8085/', (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode === 200 && data.includes('<!DOCTYPE html>')) {
-          console.log('✅ Frontend loading successfully');
-          resolve(true);
-        } else {
-          console.log('❌ Frontend check failed');
-          resolve(false);
-        }
+    http
+      .get('http://localhost:8085/', (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          if (res.statusCode === 200 && data.includes('<!DOCTYPE html>')) {
+            console.log('✅ Frontend loading successfully');
+            resolve(true);
+          } else {
+            console.log('❌ Frontend check failed');
+            resolve(false);
+          }
+        });
+      })
+      .on('error', (err) => {
+        console.log('❌ Frontend connection error:', err.message);
+        resolve(false);
       });
-    }).on('error', (err) => {
-      console.log('❌ Frontend connection error:', err.message);
-      resolve(false);
-    });
   });
 }
 
@@ -48,7 +52,7 @@ async function testDeviceAPI() {
       authToken: 'test-verification-token',
       hostname: 'Test-Device-Session45',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     const options = {
@@ -58,13 +62,13 @@ async function testDeviceAPI() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Content-Length': postData.length
-      }
+        'Content-Length': postData.length,
+      },
     };
 
     const req = http.request(options, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         if (res.statusCode === 200) {
           const json = JSON.parse(data);

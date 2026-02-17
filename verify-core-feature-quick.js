@@ -3,14 +3,14 @@ const puppeteer = require('puppeteer');
 (async () => {
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   try {
     const page = await browser.newPage();
 
     // Enable console logging
-    page.on('console', msg => {
+    page.on('console', (msg) => {
       if (msg.type() === 'error') {
         console.log('❌ Console error:', msg.text());
       }
@@ -20,7 +20,7 @@ const puppeteer = require('puppeteer');
     console.log('✓ Navigating to http://localhost:8085...');
     await page.goto('http://localhost:8085', {
       waitUntil: 'networkidle0',
-      timeout: 10000
+      timeout: 10000,
     });
 
     // Check for the app title
@@ -44,7 +44,6 @@ const puppeteer = require('puppeteer');
     }
 
     console.log('\n✅ Core feature verification PASSED - App is working correctly!');
-
   } catch (error) {
     console.error('\n❌ Verification failed:', error.message);
     process.exit(1);

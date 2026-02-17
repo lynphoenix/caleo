@@ -4,7 +4,7 @@ const fs = require('fs');
 const viewports = {
   desktop: { width: 1920, height: 1080, name: 'Desktop' },
   tablet: { width: 768, height: 1024, name: 'Tablet' },
-  mobile: { width: 375, height: 667, name: 'Mobile' }
+  mobile: { width: 375, height: 667, name: 'Mobile' },
 };
 
 async function testResponsiveLayout() {
@@ -12,7 +12,7 @@ async function testResponsiveLayout() {
 
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
 
   const results = {};
@@ -27,11 +27,11 @@ async function testResponsiveLayout() {
       // Navigate to the app
       await page.goto('http://localhost:8085', {
         waitUntil: 'networkidle0',
-        timeout: 10000
+        timeout: 10000,
       });
 
       // Wait a moment for React to render
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
 
       // Check for horizontal scrolling
       const hasHorizontalScroll = await page.evaluate(() => {
@@ -48,12 +48,12 @@ async function testResponsiveLayout() {
         bodyWidth: document.body.scrollWidth,
         viewportWidth: document.documentElement.clientWidth,
         bodyHeight: document.body.scrollHeight,
-        viewportHeight: document.documentElement.clientHeight
+        viewportHeight: document.documentElement.clientHeight,
       }));
 
       // Check for any console errors
       const errors = [];
-      page.on('console', msg => {
+      page.on('console', (msg) => {
         if (msg.type() === 'error') {
           errors.push(msg.text());
         }
@@ -67,13 +67,14 @@ async function testResponsiveLayout() {
         hasHorizontalScroll,
         dimensions,
         title,
-        errors: errors.slice(0, 3) // Only first 3 errors
+        errors: errors.slice(0, 3), // Only first 3 errors
       };
 
-      console.log(`   ${results[key].passed ? '✅' : '❌'} Horizontal scroll: ${hasHorizontalScroll ? 'YES (FAIL)' : 'NO (PASS)'}`);
+      console.log(
+        `   ${results[key].passed ? '✅' : '❌'} Horizontal scroll: ${hasHorizontalScroll ? 'YES (FAIL)' : 'NO (PASS)'}`
+      );
       console.log(`   Body width: ${dimensions.bodyWidth}px (viewport: ${viewport.width}px)`);
       console.log(`   Title: ${title}`);
-
     } catch (error) {
       console.log(`   ❌ Error: ${error.message}`);
       results[key] = { passed: false, error: error.message };
@@ -89,7 +90,7 @@ async function testResponsiveLayout() {
   console.log('='.repeat(60));
   console.log('📊 Summary:\n');
 
-  const allPassed = Object.values(results).every(r => r.passed);
+  const allPassed = Object.values(results).every((r) => r.passed);
 
   for (const [key, result] of Object.entries(results)) {
     const icon = result.passed ? '✅' : '❌';
@@ -111,8 +112,8 @@ async function testResponsiveLayout() {
 }
 
 testResponsiveLayout()
-  .then(code => process.exit(code))
-  .catch(err => {
+  .then((code) => process.exit(code))
+  .catch((err) => {
     console.error('Fatal error:', err);
     process.exit(1);
   });

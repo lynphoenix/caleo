@@ -38,8 +38,8 @@ async function testDeviceRegistration() {
         authToken: 'test-' + Date.now(),
         hostname: 'VerificationDevice',
         platform: 'macos',
-        type: 'desktop'
-      })
+        type: 'desktop',
+      }),
     });
     console.log(`Device Registration: ${response.status} ${response.statusText}`);
     if (response.ok) {

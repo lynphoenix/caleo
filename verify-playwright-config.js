@@ -38,7 +38,7 @@ try {
   const playwrightConfigPath = 'playwright.config.ts';
   const configContent = fs.readFileSync(playwrightConfigPath, 'utf8');
 
-  if (!configContent.includes("testDir:")) {
+  if (!configContent.includes('testDir:')) {
     throw new Error('testDir not configured');
   }
 
@@ -90,8 +90,10 @@ try {
     throw new Error('screenshot option not configured');
   }
 
-  if (!configContent.includes("screenshot: 'only-on-failure'") &&
-      !configContent.includes("screenshot: 'on'")) {
+  if (
+    !configContent.includes("screenshot: 'only-on-failure'") &&
+    !configContent.includes("screenshot: 'on'")
+  ) {
     throw new Error('screenshot not set to capture on failure');
   }
 
@@ -111,8 +113,10 @@ try {
     throw new Error('video option not configured');
   }
 
-  if (!configContent.includes("video: 'retain-on-failure'") &&
-      !configContent.includes("video: 'on'")) {
+  if (
+    !configContent.includes("video: 'retain-on-failure'") &&
+    !configContent.includes("video: 'on'")
+  ) {
     throw new Error('video not set to retain on failure');
   }
 

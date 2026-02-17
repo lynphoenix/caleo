@@ -18,7 +18,7 @@ function apiRequest(method, path, body = null) {
 
     const req = http.request(options, (res) => {
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.on('data', (chunk) => (data += chunk));
       res.on('end', () => {
         try {
           resolve({ statusCode: res.statusCode, data: JSON.parse(data) });
@@ -50,7 +50,7 @@ function apiRequest(method, path, body = null) {
       authToken: 'test-token-empty-sessions-' + Date.now(),
       hostname: 'TestDevice-NoSessions',
       platform: 'macos',
-      type: 'desktop'
+      type: 'desktop',
     });
 
     if (deviceResponse.statusCode !== 200) {
@@ -61,21 +61,21 @@ function apiRequest(method, path, body = null) {
     console.log(`  ✅ Device created: ${deviceId}`);
 
     // Wait for frontend to potentially receive the update
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     // Step 2: Navigate to device detail page
     console.log('\nStep 2: Opening browser and navigating to device detail page...');
     browser = await puppeteer.launch({
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-      userDataDir: `/tmp/claude/puppeteer-feature-106-${Date.now()}`
+      userDataDir: `/tmp/claude/puppeteer-feature-106-${Date.now()}`,
     });
 
     const page = await browser.newPage();
 
     // Track console errors
     const errors = [];
-    page.on('console', msg => {
+    page.on('console', (msg) => {
       if (msg.type() === 'error') {
         errors.push(msg.text());
       }
@@ -83,7 +83,7 @@ function apiRequest(method, path, body = null) {
 
     await page.goto(`http://localhost:8085/devices/${deviceId}`, {
       waitUntil: 'networkidle0',
-      timeout: 15000
+      timeout: 15000,
     });
 
     console.log('  ✅ Navigated to device detail page');
@@ -146,7 +146,7 @@ function apiRequest(method, path, body = null) {
     // Check for console errors
     if (errors.length > 0) {
       console.log('\n⚠️  Console errors detected:');
-      errors.forEach(err => console.log(`  - ${err}`));
+      errors.forEach((err) => console.log(`  - ${err}`));
     } else {
       console.log('\n✅ No console errors detected');
     }
@@ -163,7 +163,6 @@ function apiRequest(method, path, body = null) {
 
     await browser.close();
     process.exit(0);
-
   } catch (error) {
     console.error('\n' + '='.repeat(70));
     console.error('❌ VERIFICATION FAILED');

@@ -102,8 +102,9 @@ function MessageCard({ message }: MessageCardProps) {
               }}
               codeTagProps={{
                 style: {
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-                }
+                  fontFamily:
+                    'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+                },
               }}
             >
               {code}
@@ -224,7 +225,13 @@ export default function SessionDetail() {
     };
 
     // Listen for message streaming chunks (if backend supports it)
-    const handleMessageStream = ({ sessionId: streamSessionId, chunk }: { sessionId: string; chunk: string }) => {
+    const handleMessageStream = ({
+      sessionId: streamSessionId,
+      chunk,
+    }: {
+      sessionId: string;
+      chunk: string;
+    }) => {
       if (streamSessionId === sessionId) {
         console.log('Message stream chunk:', chunk);
         // Append streaming content to build up the message
@@ -235,7 +242,7 @@ export default function SessionDetail() {
     // Listen for session status changes
     const handleSessionStatus = ({ session: updatedSession }: { session: Session }) => {
       if (updatedSession.id === sessionId) {
-        setSession((prev) => prev ? { ...prev, ...updatedSession } : updatedSession);
+        setSession((prev) => (prev ? { ...prev, ...updatedSession } : updatedSession));
       }
     };
 
@@ -366,9 +373,7 @@ export default function SessionDetail() {
             <h1 className="text-3xl font-bold text-white mb-2">
               {session.title || 'Untitled Session'}
             </h1>
-            <p className="text-gray-400 font-mono text-sm">
-              📁 {session.workingDirectory}
-            </p>
+            <p className="text-gray-400 font-mono text-sm">📁 {session.workingDirectory}</p>
           </div>
           <div className="ml-4">
             <span
@@ -415,7 +420,8 @@ export default function SessionDetail() {
             <div className="text-6xl mb-4">💬</div>
             <p className="text-gray-300 text-lg font-semibold mb-2">No messages yet</p>
             <p className="text-sm text-gray-500 max-w-md mx-auto">
-              This session just started. Messages will appear here as Claude Code runs and responds to your prompts.
+              This session just started. Messages will appear here as Claude Code runs and responds
+              to your prompts.
             </p>
           </div>
         ) : (
@@ -436,9 +442,7 @@ export default function SessionDetail() {
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-xl">🤖</span>
-                    <span className="font-semibold capitalize text-purple-400">
-                      Assistant
-                    </span>
+                    <span className="font-semibold capitalize text-purple-400">Assistant</span>
                     <span className="text-xs text-gray-400 ml-auto">streaming...</span>
                   </div>
                   <div className="text-white whitespace-pre-wrap break-words">

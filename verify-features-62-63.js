@@ -37,7 +37,7 @@ console.log('Testing Features 62-63');
 console.log('========================================\n');
 
 // Feature 62: API authorization prevents access to other users' devices
-console.log('=== Feature 62: API authorization prevents access to other users\' devices ===\n');
+console.log("=== Feature 62: API authorization prevents access to other users' devices ===\n");
 
 try {
   console.log('Step 1: Create user A and user B');
@@ -93,10 +93,10 @@ try {
   const deviceId = deviceRes.data.device.id;
   console.log(`  ✅ Device created: ${deviceId}\n`);
 
-  console.log('Step 3: User B attempts to access user A\'s device');
+  console.log("Step 3: User B attempts to access user A's device");
 
   const accessAttempt = await request('GET', `/api/devices/${deviceId}`, null, {
-    'Authorization': `Bearer ${userBToken}`,
+    Authorization: `Bearer ${userBToken}`,
   });
 
   console.log(`  Response status: ${accessAttempt.status}`);
@@ -111,7 +111,10 @@ try {
   console.log('Step 5: Verify error indicates insufficient permissions');
 
   const errorMessage = accessAttempt.data.error || accessAttempt.data.message || '';
-  if (!errorMessage.toLowerCase().includes('permission') && !errorMessage.toLowerCase().includes('forbidden')) {
+  if (
+    !errorMessage.toLowerCase().includes('permission') &&
+    !errorMessage.toLowerCase().includes('forbidden')
+  ) {
     throw new Error(`Error message does not indicate insufficient permissions: ${errorMessage}`);
   }
   console.log(`  ✅ Error message: "${errorMessage}"\n`);
@@ -123,13 +126,12 @@ try {
   global.userAToken = userAToken;
   global.userBToken = userBToken;
   global.deviceId = deviceId;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 62 - ${error.message}\n`);
 }
 
 // Feature 63: API authorization prevents access to other users' sessions
-console.log('=== Feature 63: API authorization prevents access to other users\' sessions ===\n');
+console.log("=== Feature 63: API authorization prevents access to other users' sessions ===\n");
 
 try {
   console.log('Step 1: User A creates session');
@@ -151,10 +153,10 @@ try {
   const sessionId = sessionRes.data.session.id;
   console.log(`  ✅ Session created: ${sessionId}\n`);
 
-  console.log('Step 2: User B attempts to access user A\'s session');
+  console.log("Step 2: User B attempts to access user A's session");
 
   const accessAttempt = await request('GET', `/api/sessions/${sessionId}`, null, {
-    'Authorization': `Bearer ${global.userBToken}`,
+    Authorization: `Bearer ${global.userBToken}`,
   });
 
   console.log(`  Response status: ${accessAttempt.status}`);
@@ -176,7 +178,6 @@ try {
 
   console.log('✅ PASSED: Feature 63\n');
   results[63] = true;
-
 } catch (error) {
   console.log(`❌ FAILED: Feature 63 - ${error.message}\n`);
 }

@@ -1,10 +1,10 @@
 const fs = require('fs');
 
 const featureList = JSON.parse(fs.readFileSync('feature_list.json', 'utf8'));
-const failing = featureList.filter(f => !f.passes);
+const failing = featureList.filter((f) => !f.passes);
 
 console.log(`\n📊 Total Features: ${featureList.length}`);
-console.log(`✅ Passing: ${featureList.filter(f => f.passes).length}`);
+console.log(`✅ Passing: ${featureList.filter((f) => f.passes).length}`);
 console.log(`❌ Failing: ${failing.length}\n`);
 
 console.log('Next 10 failing features:\n');

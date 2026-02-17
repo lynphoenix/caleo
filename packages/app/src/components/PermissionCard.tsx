@@ -72,9 +72,7 @@ function PermissionCard({ permission, onApprove, onReject }: PermissionCardProps
 
   // Format action for display
   const formatAction = (action: string): string => {
-    return action
-      .replace(/_/g, ' ')
-      .replace(/\b\w/g, (char) => char.toUpperCase());
+    return action.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
   };
 
   // Format time remaining

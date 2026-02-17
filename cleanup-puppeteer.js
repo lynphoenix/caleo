@@ -10,7 +10,7 @@ try {
   const files = fs.readdirSync(tmpDir);
 
   let cleaned = 0;
-  files.forEach(file => {
+  files.forEach((file) => {
     if (file.startsWith('puppeteer-')) {
       const fullPath = path.join(tmpDir, file);
       try {

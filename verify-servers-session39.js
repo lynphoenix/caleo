@@ -7,12 +7,14 @@ async function checkEndpoint(host, port, path, name) {
       port: port,
       path: path,
       method: 'GET',
-      timeout: 5000
+      timeout: 5000,
     };
 
     const req = http.request(options, (res) => {
       let data = '';
-      res.on('data', (chunk) => { data += chunk; });
+      res.on('data', (chunk) => {
+        data += chunk;
+      });
       res.on('end', () => {
         console.log(`✅ ${name}: HTTP ${res.statusCode}`);
         resolve(true);

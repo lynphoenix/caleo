@@ -4,27 +4,29 @@ console.log('=== Session 37 Verification Test ===\n');
 
 async function testEndpoint(host, port, path, description) {
   return new Promise((resolve) => {
-    const req = http.get(`http://${host}:${port}${path}`, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode === 200) {
-          console.log(`✅ ${description}`);
-          console.log(`   Status: ${res.statusCode}`);
-          console.log(`   Response: ${data.substring(0, 100)}...`);
-          resolve(true);
-        } else {
-          console.log(`⚠️  ${description}`);
-          console.log(`   Status: ${res.statusCode}`);
-          resolve(false);
-        }
+    const req = http
+      .get(`http://${host}:${port}${path}`, (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            console.log(`✅ ${description}`);
+            console.log(`   Status: ${res.statusCode}`);
+            console.log(`   Response: ${data.substring(0, 100)}...`);
+            resolve(true);
+          } else {
+            console.log(`⚠️  ${description}`);
+            console.log(`   Status: ${res.statusCode}`);
+            resolve(false);
+          }
+        });
+      })
+      .on('error', (err) => {
+        console.log(`❌ ${description}`);
+        console.log(`   Error: ${err.message || err.code || JSON.stringify(err)}`);
+        console.log(`   Full error:`, err);
+        resolve(false);
       });
-    }).on('error', (err) => {
-      console.log(`❌ ${description}`);
-      console.log(`   Error: ${err.message || err.code || JSON.stringify(err)}`);
-      console.log(`   Full error:`, err);
-      resolve(false);
-    });
 
     req.setTimeout(5000, () => {
       req.destroy();

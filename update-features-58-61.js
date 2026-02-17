@@ -25,10 +25,10 @@ fs.writeFileSync('feature_list.json', JSON.stringify(features, null, 2));
 
 // Count stats
 const total = features.length;
-const passing = features.filter(f => f.passes).length;
+const passing = features.filter((f) => f.passes).length;
 const remaining = total - passing;
 
 console.log('\n✅ Updated feature_list.json');
 console.log(`Total features: ${total}`);
-console.log(`Passing: ${passing} (${((passing/total)*100).toFixed(1)}%)`);
+console.log(`Passing: ${passing} (${((passing / total) * 100).toFixed(1)}%)`);
 console.log(`Remaining: ${remaining}`);
