@@ -52,5 +52,23 @@ describe('Backend Configuration Validation', () => {
         config.DATABASE_URL.startsWith('file:') || config.DATABASE_URL.startsWith('postgresql://')
       ).toBe(true);
     });
+
+    test('NODE_ENV is a valid environment', () => {
+      const validEnvs = ['development', 'production', 'test'];
+      expect(validEnvs).toContain(config.NODE_ENV);
+    });
+
+    test('REDIS_URL is properly formatted', () => {
+      expect(config.REDIS_URL).toMatch(/^redis:\/\//);
+    });
+
+    test('SOCKET_IO_PATH starts with slash', () => {
+      expect(config.SOCKET_IO_PATH).toMatch(/^\//);
+    });
+
+    test('PORT is within valid range', () => {
+      expect(config.PORT).toBeGreaterThanOrEqual(1024);
+      expect(config.PORT).toBeLessThanOrEqual(65535);
+    });
   });
 });
