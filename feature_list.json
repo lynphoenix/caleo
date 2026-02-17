@@ -1605,7 +1605,7 @@
       "Step 3: Verify auth branches coverage >= 90%",
       "Step 4: Verify auth functions coverage >= 90%"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "category": "functional",
